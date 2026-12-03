@@ -1,0 +1,141 @@
+bash scripts/openlane/environment.sh install
+1.1.0: Pulling from isaiassh/unic-cass-tools
+96c832531c38: Pulling fs layer
+f0596ce71571: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+798de8a73e39: Pulling fs layer
+5a32a2a4e759: Pulling fs layer
+9d03b0138ebb: Pulling fs layer
+15ab4b9ef1c5: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+cd57e9e4f8b8: Pulling fs layer
+971f2a87473c: Pulling fs layer
+5ee085e07f08: Pulling fs layer
+df69f2f92a1d: Pulling fs layer
+142c712cea4f: Pulling fs layer
+52f36365efac: Pulling fs layer
+d3e525f30133: Pulling fs layer
+7c2802ba4456: Pulling fs layer
+341de9140e13: Pulling fs layer
+b35798fbc519: Pulling fs layer
+8cd3125fdda4: Pulling fs layer
+b79e22865252: Pulling fs layer
+ac1e9c5f33d4: Pulling fs layer
+df56eb2a8abd: Pulling fs layer
+754e0440ea06: Pulling fs layer
+36523f2697d0: Pulling fs layer
+4f05afa01009: Pulling fs layer
+90a575d53e88: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+abab9fee01a6: Pulling fs layer
+d645f5e31ffb: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+b86213fd3017: Pulling fs layer
+1d3e12bf3565: Pulling fs layer
+903b53e11198: Pulling fs layer
+d4f662e3004b: Pulling fs layer
+6013e0b98a3b: Pulling fs layer
+62d42586f702: Pulling fs layer
+fdf4b54d56b3: Pulling fs layer
+46f133a938b0: Pulling fs layer
+06343c7f5fcb: Pulling fs layer
+bcfcae176cc1: Pulling fs layer
+e4932e93ac39: Pulling fs layer
+4f4fb700ef54: Already exists
+798de8a73e39: Download complete
+5a32a2a4e759: Download complete
+96c832531c38: Download complete
+9d03b0138ebb: Download complete
+96c832531c38: Pull complete
+15ab4b9ef1c5: Download complete
+cd57e9e4f8b8: Download complete
+5ee085e07f08: Download complete
+f0596ce71571: Download complete
+52f36365efac: Download complete
+7c2802ba4456: Download complete
+df69f2f92a1d: Download complete
+971f2a87473c: Download complete
+df56eb2a8abd: Download complete
+341de9140e13: Download complete
+754e0440ea06: Download complete
+d3e525f30133: Download complete
+b35798fbc519: Download complete
+b79e22865252: Download complete
+36523f2697d0: Download complete
+90a575d53e88: Download complete
+903b53e11198: Download complete
+ac1e9c5f33d4: Download complete
+4f05afa01009: Download complete
+b86213fd3017: Download complete
+ac1e9c5f33d4: Pull complete
+341de9140e13: Pull complete
+1d3e12bf3565: Download complete
+abab9fee01a6: Download complete
+d645f5e31ffb: Download complete
+8cd3125fdda4: Download complete
+6013e0b98a3b: Download complete
+62d42586f702: Download complete
+46f133a938b0: Download complete
+fdf4b54d56b3: Download complete
+06343c7f5fcb: Download complete
+e4932e93ac39: Download complete
+36523f2697d0: Pull complete
+06343c7f5fcb: Pull complete
+9d03b0138ebb: Pull complete
+d4f662e3004b: Download complete
+d645f5e31ffb: Pull complete
+1d3e12bf3565: Pull complete
+abab9fee01a6: Pull complete
+df69f2f92a1d: Pull complete
+d4f662e3004b: Pull complete
+7c2802ba4456: Pull complete
+8cd3125fdda4: Pull complete
+b79e22865252: Pull complete
+df56eb2a8abd: Pull complete
+d3e525f30133: Pull complete
+754e0440ea06: Pull complete
+b35798fbc519: Pull complete
+4f05afa01009: Pull complete
+52f36365efac: Pull complete
+90a575d53e88: Pull complete
+bcfcae176cc1: Download complete
+142c712cea4f: Download complete
+142c712cea4f: Pull complete
+cd57e9e4f8b8: Pull complete
+903b53e11198: Pull complete
+f0596ce71571: Pull complete
+15ab4b9ef1c5: Pull complete
+5a32a2a4e759: Pull complete
+e4932e93ac39: Pull complete
+b86213fd3017: Pull complete
+6013e0b98a3b: Pull complete
+46f133a938b0: Pull complete
+fdf4b54d56b3: Pull complete
+971f2a87473c: Pull complete
+62d42586f702: Pull complete
+bcfcae176cc1: Pull complete
+4f4fb700ef54: Pull complete
+798de8a73e39: Pull complete
+5ee085e07f08: Pull complete
+Digest: sha256:09365f902699b6d4549ab51b5542bbcaa1d2b5f2a008228e40c6baa20b45f73f
+Status: Downloaded newer image for isaiassh/unic-cass-tools:1.1.0
+docker.io/isaiassh/unic-cass-tools:1.1.0
+PDK set to sky130A
+/home/designer/.nix-profile/bin/librelane
+/opt/openroad/ee97594/bin/openroad
+/opt/yosys/yosys-0.44/bin/yosys
+/opt/magic/8.3.613/bin/magic
+/opt/netgen/1.5.293/bin/netgen
+/usr/bin/klayout
+LibreLane v3.0.0rc1
+
+Copyright ©2025-2026 LibreLane Contributors
+
+Adapted from OpenLane 2.0
+Copyright ©2020-2025 Efabless Corporation
+
+Available under the Apache License, version 2. Included with the source code,
+but you can also get a copy at https://www.apache.org/licenses/LICENSE-2.0
+
+Included tools and utilities may be distributed under stricter licenses.
+AMBIENTE COMPLETO: LibreLane e SKY130A. Execute o smoke para validar o fluxo.

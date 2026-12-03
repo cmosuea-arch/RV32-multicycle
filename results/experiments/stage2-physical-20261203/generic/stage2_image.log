@@ -1,0 +1,2 @@
+$ /home/dgbot/eda/uniccass-icdesign-tools/shared_xserver/RV32-multicycle/.venv/bin/python scripts/sim/build_official.py
+READY official image: 259/512 words, 44 instruction types, commit edc7d599

@@ -1,0 +1,51 @@
+162. Printing statistics.
+
+=== cmos_stage2 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    24729 wires
+    33956 wire bits
+      307 public wires
+     9490 public wire bits
+        5 ports
+        5 port bits
+    33950 cells
+     4772   $_ANDNOT_
+      474   $_AND_
+     8224   $_DFFE_PP_
+       10   $_DFF_P_
+    11956   $_MUX_
+      286   $_NAND_
+      772   $_NOR_
+      405   $_NOT_
+      920   $_ORNOT_
+     2140   $_OR_
+       32   $_SDFFCE_PN0N_
+      992   $_SDFFCE_PN0P_
+       32   $_SDFFE_PP0N_
+       99   $_SDFFE_PP0P_
+        1   $_SDFFE_PP1P_
+       12   $_SDFF_PP0_
+     1150   $_XNOR_
+     1673   $_XOR_
+
+   Area for cell type $_ANDNOT_ is unknown!
+   Area for cell type $_AND_ is unknown!
+   Area for cell type $_DFFE_PP_ is unknown!
+   Area for cell type $_DFF_P_ is unknown!
+   Area for cell type $_MUX_ is unknown!
+   Area for cell type $_NAND_ is unknown!
+   Area for cell type $_NOR_ is unknown!
+   Area for cell type $_NOT_ is unknown!
+   Area for cell type $_ORNOT_ is unknown!
+   Area for cell type $_OR_ is unknown!
+   Area for cell type $_SDFFCE_PN0N_ is unknown!
+   Area for cell type $_SDFFCE_PN0P_ is unknown!
+   Area for cell type $_SDFFE_PP0N_ is unknown!
+   Area for cell type $_SDFFE_PP0P_ is unknown!
+   Area for cell type $_SDFFE_PP1P_ is unknown!
+   Area for cell type $_SDFF_PP0_ is unknown!
+   Area for cell type $_XNOR_ is unknown!
+   Area for cell type $_XOR_ is unknown!
+

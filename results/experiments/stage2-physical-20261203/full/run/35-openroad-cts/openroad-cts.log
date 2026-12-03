@@ -1,0 +1,184 @@
+Reading timing models for corner max_tt_025C_1v80…
+Reading timing library for the 'max_tt_025C_1v80' corner at '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+Reading timing models for corner min_ss_100C_1v60…
+Reading timing library for the 'min_ss_100C_1v60' corner at '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+Reading timing models for corner nom_tt_025C_1v80…
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+[WARNING STA-1140] /opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib line 1, library sky130_fd_sc_hd__tt_025C_1v80 already exists.
+Reading timing models for corner max_ff_n40C_1v95…
+Reading timing library for the 'max_ff_n40C_1v95' corner at '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+Reading timing models for corner nom_ff_n40C_1v95…
+Reading timing library for the 'nom_ff_n40C_1v95' corner at '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+[WARNING STA-1140] /opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib line 1, library sky130_fd_sc_hd__ff_n40C_1v95 already exists.
+Reading timing models for corner max_ss_100C_1v60…
+Reading timing library for the 'max_ss_100C_1v60' corner at '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+[WARNING STA-1140] /opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib line 1, library sky130_fd_sc_hd__ss_100C_1v60 already exists.
+Reading timing models for corner min_tt_025C_1v80…
+Reading timing library for the 'min_tt_025C_1v80' corner at '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+[WARNING STA-1140] /opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib line 1, library sky130_fd_sc_hd__tt_025C_1v80 already exists.
+Reading timing models for corner nom_ss_100C_1v60…
+Reading timing library for the 'nom_ss_100C_1v60' corner at '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib'…
+[WARNING STA-1140] /opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib line 1, library sky130_fd_sc_hd__ss_100C_1v60 already exists.
+Reading timing models for corner min_ff_n40C_1v95…
+Reading timing library for the 'min_ff_n40C_1v95' corner at '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib'…
+[WARNING STA-1140] /opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib line 1, library sky130_fd_sc_hd__ff_n40C_1v95 already exists.
+Reading OpenROAD database at '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/34-openroad-detailedplacement/cmos_stage2.odb'…
+Reading design constraints file at '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/openlane/cmos_stage2/constraints.sdc'…
+[INFO] Using clock clk_i…
+[INFO] Setting output delay to: 20
+[INFO] Setting input delay to: 20
+[INFO] Setting load to: 0.02
+[INFO] Setting clock uncertainty to: 0.5
+[INFO] Setting clock transition to: 0.2
+[INFO] Setting timing derate to: 5%
+[INFO] No information on clock propagation in input SDC file-- propagating all clocks.
+[INFO] Configuring cts characterization…
++ configure_cts_characterization 
+[INFO] Performing clock tree synthesis…
+[INFO] Looking for the following net(s): clk_i
+[INFO] Running Clock Tree Synthesis…
++ clock_tree_synthesis -buf_list sky130_fd_sc_hd__clkbuf_8 sky130_fd_sc_hd__clkbuf_4 sky130_fd_sc_hd__clkbuf_2 -root_buf sky130_fd_sc_hd__clkbuf_16 -sink_clustering_enable -apply_ndr half
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_8.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_2
+                    sky130_fd_sc_hd__clkbuf_4
+                    sky130_fd_sc_hd__clkbuf_8
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_8.
+[INFO CTS-0007] Net "clk_i" found for clock "clk_i".
+[INFO CTS-0010]  Clock net "clk_i" has 9402 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 3 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk_i.
+[INFO CTS-0028]  Total number of sinks: 9402.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0206] Best clustering solution was found from clustering size of 10 and clustering diameter of 50.
+[INFO CTS-0019]  Total number of sinks after clustering: 988.
+[INFO CTS-0024]  Normalized sink region: [(0.887623, 1.74395), (91.9577, 91.3884)].
+[INFO CTS-0025]     Width:  91.0701.
+[INFO CTS-0026]     Height: 89.6444.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 494
+    Sub-region size: 45.5350 X 89.6444
+[INFO CTS-0034]     Segment length (rounded): 22.
+ Level 2
+    Direction: Vertical
+    Sinks per sub-region: 247
+    Sub-region size: 45.5350 X 44.8222
+[INFO CTS-0034]     Segment length (rounded): 22.
+ Level 3
+    Direction: Horizontal
+    Sinks per sub-region: 124
+    Sub-region size: 22.7675 X 44.8222
+[INFO CTS-0034]     Segment length (rounded): 12.
+ Level 4
+    Direction: Vertical
+    Sinks per sub-region: 62
+    Sub-region size: 22.7675 X 22.4111
+[INFO CTS-0034]     Segment length (rounded): 12.
+ Level 5
+    Direction: Horizontal
+    Sinks per sub-region: 31
+    Sub-region size: 11.3838 X 22.4111
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 6
+    Direction: Vertical
+    Sinks per sub-region: 16
+    Sub-region size: 11.3838 X 11.2056
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 7
+    Direction: Horizontal
+    Sinks per sub-region: 8
+    Sub-region size: 5.6919 X 11.2056
+[INFO CTS-0034]     Segment length (rounded): 2.
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 10.
+[INFO CTS-0035]  Number of sinks covered: 988.
+[INFO CTS-0018]     Created 1192 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 5.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 6.
+[INFO CTS-0015]     Created 1192 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 4:1, 5:2, 6:8, 7:59, 8:204, 9:328, 10:330, 11:166, 12:17..
+[INFO CTS-0017]     Max level of the clock tree: 7.
+[INFO CTS-0098] Clock net "clk_i"
+[INFO CTS-0099]  Sinks 9922
+[INFO CTS-0100]  Leaf buffers 987
+[INFO CTS-0101]  Average sink wire length 2197.19 um
+[INFO CTS-0102]  Path depth 5 - 6
+[INFO CTS-0207]  Dummy loads inserted 520
+[INFO] Repairing long wires on clock nets…
+[INFO RSZ-0058] Using max wire length 6884um.
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+[INFO ODB-0403] 6848 connections made, 0 conflicts skipped.
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                               930    3490.85
+  Tap cell                              22883   28631.21
+  Buffer                                   32     120.12
+  Clock buffer                           1565   22378.96
+  Timing Repair Buffer                  10694   93171.86
+  Inverter                                454    1704.13
+  Clock inverter                          147    1391.33
+  Sequential cell                        9402  199984.30
+  Multi-Input combinational cell        32849  360076.59
+  Total                                 78956  710949.36
+Writing OpenROAD database to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/35-openroad-cts/cmos_stage2.odb'…
+Writing netlist to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/35-openroad-cts/cmos_stage2.nl.v'…
+Writing powered netlist to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/35-openroad-cts/cmos_stage2.pnl.v'…
+Writing layout to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/35-openroad-cts/cmos_stage2.def'…
+Writing timing constraints to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/35-openroad-cts/cmos_stage2.sdc'…
+[INFO] Legalizing…
++ detailed_placement -max_displacement  500 100 
+Placement Analysis
+---------------------------------
+total displacement       9151.2 u
+average displacement        0.1 u
+max displacement           10.5 u
+original HPWL         3001360.0 u
+legalized HPWL        3037829.2 u
+delta HPWL                    1 %
+
+[INFO DPL-0020] Mirrored 17699 instances
+[INFO DPL-0021] HPWL before          3037829.2 u
+[INFO DPL-0022] HPWL after           3004191.1 u
+[INFO DPL-0023] HPWL delta               -1.1 %
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+[INFO ODB-0403] 0 connections made, 0 conflicts skipped.
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                               930    3490.85
+  Tap cell                              22883   28631.21
+  Buffer                                   32     120.12
+  Clock buffer                           1565   22378.96
+  Timing Repair Buffer                  10694   93171.86
+  Inverter                                454    1704.13
+  Clock inverter                          147    1391.33
+  Sequential cell                        9402  199984.30
+  Multi-Input combinational cell        32849  360076.59
+  Total                                 78956  710949.36
+Writing OpenROAD database to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/35-openroad-cts/cmos_stage2.odb'…
+Writing netlist to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/35-openroad-cts/cmos_stage2.nl.v'…
+Writing powered netlist to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/35-openroad-cts/cmos_stage2.pnl.v'…
+Writing layout to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/35-openroad-cts/cmos_stage2.def'…
+Writing timing constraints to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/35-openroad-cts/cmos_stage2.sdc'…
+%OL_CREATE_REPORT cts.rpt
+Total number of Clock Roots: 1.
+Total number of Buffers Inserted: 1192.
+Total number of Clock Subnets: 1192.
+Total number of Sinks: 9402.
+Cells used:
+  sky130_fd_sc_hd__clkbuf_8: 1063
+  sky130_fd_sc_hd__clkbuf_16: 129
+Dummys used:
+  sky130_fd_sc_hd__bufinv_16: 25
+  sky130_fd_sc_hd__clkbuf_4: 98
+  sky130_fd_sc_hd__clkbuf_8: 275
+  sky130_fd_sc_hd__clkinv_2: 111
+  sky130_fd_sc_hd__clkinvlp_4: 9
+  sky130_fd_sc_hd__inv_6: 2
+%OL_END_REPORT

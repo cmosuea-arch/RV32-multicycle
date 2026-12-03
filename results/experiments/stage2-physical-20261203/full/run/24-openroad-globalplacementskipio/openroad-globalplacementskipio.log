@@ -1,0 +1,128 @@
+Reading timing models for corner nom_tt_025C_1v80…
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+Reading OpenROAD database at '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/21-openroad-generatepdn/cmos_stage2.odb'…
+Reading design constraints file at '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/openlane/cmos_stage2/constraints.sdc'…
+[INFO] Using clock clk_i…
+[INFO] Setting output delay to: 20
+[INFO] Setting input delay to: 20
+[INFO] Setting load to: 0.02
+[INFO] Setting clock uncertainty to: 0.5
+[INFO] Setting clock transition to: 0.2
+[INFO] Setting timing derate to: 5%
+[INFO] No information on clock propagation in input SDC file-- propagating all clocks.
++ global_placement -density 0.45 -skip_io -pad_right 0 -pad_left 0 -init_wirelength_coef 0.25
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+[INFO GPL-0004] CoreBBox: (  5.520 10.880 ) ( 1270.980 1275.680 ) um
+[INFO GPL-0036] Movable instances area:     560865.414 um^2
+[INFO GPL-0037] Total instances area:       592987.472 um^2
+[INFO GPL-0035] Pin density area adjust:     75561.076 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:             66550
+[INFO GPL-0007] Movable instances:               42737
+[INFO GPL-0008] Fixed instances:                 23813
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                  42739
+[INFO GPL-0011] Number of pins:                 183390
+[INFO GPL-0012] Die BBox:  (  0.000  0.000 ) ( 1276.930 1287.650 ) um
+[INFO GPL-0013] Core BBox: (  5.520 10.880 ) ( 1270.980 1275.680 ) um
+[INFO GPL-0016] Core area:                  1600553.808 um^2
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                1600553.808 um^2
+[INFO GPL-0017] Fixed instances area:        32122.058 um^2
+[INFO GPL-0018] Movable instances area:     636426.491 um^2
+[INFO GPL-0019] Utilization:                    40.577 %
+[INFO GPL-0020] Standard cells area:        636426.491 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 42737	Region center = 0
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.4500
+[INFO GPL-0024] Movable insts average area:     14.892 um^2
+[INFO GPL-0025] Ideal bin area:                 33.093 um^2
+[INFO GPL-0026] Ideal bin count:                 48365
+[INFO GPL-0027] Total bin area:             1600553.808 um^2
+[INFO GPL-0028] Bin count (X, Y):         128 ,    128
+[INFO GPL-0029] Bin size (W * H):       9.886 *  9.881 um
+[INFO GPL-0030] Number of bins:                  16384
+[INFO GPL-0007] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9996 |  1.342517e+05 |   +0.00% |  2.74e-16 |      
+       10 |   0.9993 |  7.451279e+04 |  -44.50% |  4.47e-16 |      
+       20 |   0.9993 |  7.386478e+04 |   -0.87% |  7.28e-16 |      
+       30 |   0.9993 |  7.387406e+04 |   +0.01% |  1.19e-15 |      
+       40 |   0.9993 |  7.378895e+04 |   -0.12% |  1.93e-15 |      
+       50 |   0.9993 |  7.381814e+04 |   +0.04% |  3.14e-15 |      
+       60 |   0.9993 |  7.378817e+04 |   -0.04% |  5.12e-15 |      
+       70 |   0.9993 |  7.377829e+04 |   -0.01% |  8.34e-15 |      
+       80 |   0.9993 |  7.380637e+04 |   +0.04% |  1.36e-14 |      
+       90 |   0.9993 |  7.394889e+04 |   +0.19% |  2.21e-14 |      
+      100 |   0.9993 |  7.452133e+04 |   +0.77% |  3.61e-14 |      
+      110 |   0.9990 |  7.677840e+04 |   +3.03% |  5.87e-14 |      
+      120 |   0.9985 |  8.471198e+04 |  +10.33% |  9.56e-14 |      
+      130 |   0.9975 |  1.039202e+05 |  +22.67% |  1.55e-13 |      
+      140 |   0.9954 |  1.333721e+05 |  +28.34% |  2.52e-13 |      
+      150 |   0.9926 |  1.686258e+05 |  +26.43% |  4.09e-13 |      
+      160 |   0.9885 |  2.073811e+05 |  +22.98% |  6.64e-13 |      
+      170 |   0.9826 |  2.541617e+05 |  +22.56% |  1.08e-12 |      
+      180 |   0.9745 |  3.071885e+05 |  +20.86% |  1.74e-12 |      
+      190 |   0.9639 |  3.660991e+05 |  +19.18% |  2.82e-12 |      
+      200 |   0.9516 |  4.345330e+05 |  +18.69% |  4.56e-12 |      
+      210 |   0.9350 |  5.165225e+05 |  +18.87% |  7.37e-12 |      
+      220 |   0.9126 |  6.133360e+05 |  +18.74% |  1.19e-11 |      
+      230 |   0.8853 |  7.199200e+05 |  +17.38% |  1.91e-11 |      
+      240 |   0.8556 |  8.264066e+05 |  +14.79% |  3.08e-11 |      
+      250 |   0.8233 |  9.279369e+05 |  +12.29% |  4.96e-11 |      
+      260 |   0.7879 |  1.018220e+06 |   +9.73% |  7.99e-11 |      
+      270 |   0.7517 |  1.098227e+06 |   +7.86% |  1.29e-10 |      
+      280 |   0.7131 |  1.171980e+06 |   +6.72% |  2.09e-10 |      
+      290 |   0.6741 |  1.234210e+06 |   +5.31% |  3.37e-10 |      
+      300 |   0.6331 |  1.273842e+06 |   +3.21% |  5.47e-10 |      
+      310 |   0.5929 |  1.313753e+06 |   +3.13% |  8.87e-10 |      
+      320 |   0.5515 |  1.329939e+06 |   +1.23% |  1.44e-09 |      
+      330 |   0.5097 |  1.348338e+06 |   +1.38% |  2.34e-09 |      
+      340 |   0.4666 |  1.360595e+06 |   +0.91% |  3.81e-09 |      
+      350 |   0.4271 |  1.375483e+06 |   +1.09% |  6.20e-09 |      
+      360 |   0.3834 |  1.392269e+06 |   +1.22% |  1.01e-08 |      
+      370 |   0.3404 |  1.399038e+06 |   +0.49% |  1.62e-08 |      
+      380 |   0.3061 |  1.399808e+06 |   +0.06% |  2.39e-08 |      
+      390 |   0.2733 |  1.400400e+06 |   +0.04% |  3.53e-08 |      
+      400 |   0.2413 |  1.398888e+06 |   -0.11% |  5.19e-08 |      
+      410 |   0.2113 |  1.397877e+06 |   -0.07% |  7.65e-08 |      
+      420 |   0.1846 |  1.397806e+06 |   -0.01% |  1.13e-07 |      
+      430 |   0.1604 |  1.397832e+06 |   +0.00% |  1.66e-07 |      
+      440 |   0.1381 |  1.399444e+06 |   +0.12% |  2.44e-07 |      
+      450 |   0.1176 |  1.402186e+06 |   +0.20% |  3.60e-07 |      
+      460 |   0.1014 |  1.405898e+06 |   +0.26% |  5.30e-07 |      
+      461 |   0.0998 |  1.406243e+06 |          |  5.73e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 461
+[INFO GPL-1002] Placed Cell Area            636426.4907
+[INFO GPL-1003] Available Free Area         1568431.7504
+[INFO GPL-1004] Minimum Feasible Density        0.4100 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.4509
+[INFO GPL-1008]     - For 80% usage of free space: 0.5072
+[INFO GPL-1009]     - For 50% usage of free space: 0.8115
+[INFO GPL-1014] Final placement area: 636426.49 (+0.00%)
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+[INFO ODB-0403] 0 connections made, 0 conflicts skipped.
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                               930    3490.85
+  Tap cell                              22883   28631.21
+  Buffer                                   32     120.12
+  Inverter                                454    1704.13
+  Sequential cell                        9402  199984.30
+  Multi-Input combinational cell        32849  359056.86
+  Total                                 66550  592987.47
+Writing OpenROAD database to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/24-openroad-globalplacementskipio/cmos_stage2.odb'…
+Writing netlist to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/24-openroad-globalplacementskipio/cmos_stage2.nl.v'…
+Writing powered netlist to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/24-openroad-globalplacementskipio/cmos_stage2.pnl.v'…
+Writing layout to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/24-openroad-globalplacementskipio/cmos_stage2.def'…
+Writing timing constraints to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/24-openroad-globalplacementskipio/cmos_stage2.sdc'…

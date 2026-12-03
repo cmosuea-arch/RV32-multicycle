@@ -1,0 +1,45 @@
+Reading timing models for corner nom_tt_025C_1v80…
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+Reading OpenROAD database at '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/39-openroad-globalrouting/cmos_stage2.odb'…
+Reading design constraints file at '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/openlane/cmos_stage2/constraints.sdc'…
+[INFO] Using clock clk_i…
+[INFO] Setting output delay to: 20
+[INFO] Setting input delay to: 20
+[INFO] Setting load to: 0.02
+[INFO] Setting clock uncertainty to: 0.5
+[INFO] Setting clock transition to: 0.2
+[INFO] Setting timing derate to: 5%
+[INFO] No information on clock propagation in input SDC file-- propagating all clocks.
++ repair_antennas sky130_fd_sc_hd__diode_2 -iterations 3 -ratio_margin 10
+[INFO GRT-0012] Found 1077 antenna violations.
+[INFO GRT-0302] Inserted 1401 jumpers for 996 nets.
+[INFO GRT-0012] Found 278 antenna violations.
+[WARNING GRT-0243] Unable to repair antennas on net with diodes.
+[INFO GRT-0015] Inserted 610 diodes.
+[INFO GRT-0012] Found 286 antenna violations.
+[INFO GRT-0302] Inserted 348 jumpers for 276 nets.
+[INFO GRT-0012] Found 26 antenna violations.
+[WARNING GRT-0243] Unable to repair antennas on net with diodes.
+[INFO GRT-0015] Inserted 37 diodes.
+[INFO GRT-0012] Found 25 antenna violations.
+[INFO GRT-0302] Inserted 31 jumpers for 25 nets.
+[INFO GRT-0012] Found 1 antenna violations.
+[INFO GRT-0015] Inserted 1 diodes.
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+[INFO ODB-0403] 2592 connections made, 0 conflicts skipped.
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                               930    3490.85
+  Tap cell                              22883   28631.21
+  Antenna cell                            648    1621.56
+  Buffer                                   32     120.12
+  Clock buffer                           1565   22378.96
+  Timing Repair Buffer                  20103  187349.68
+  Inverter                                454    1704.13
+  Clock inverter                          147    1391.33
+  Sequential cell                        9402  199984.30
+  Multi-Input combinational cell        32849  360076.59
+  Total                                 89013  806748.74
+Writing OpenROAD database to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/42-openroad-repairantennas/1-openroad-diodeinsertion/cmos_stage2.odb'…
+Writing layout to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/42-openroad-repairantennas/1-openroad-diodeinsertion/cmos_stage2.def'…

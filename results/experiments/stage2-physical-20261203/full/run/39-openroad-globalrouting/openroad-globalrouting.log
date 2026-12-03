@@ -1,0 +1,87 @@
+Reading timing models for corner nom_tt_025C_1v80…
+Reading timing library for the 'nom_tt_025C_1v80' corner at '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+Reading OpenROAD database at '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/37-openroad-resizertimingpostcts/cmos_stage2.odb'…
+Reading design constraints file at '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/openlane/cmos_stage2/constraints.sdc'…
+[INFO] Using clock clk_i…
+[INFO] Setting output delay to: 20
+[INFO] Setting input delay to: 20
+[INFO] Setting load to: 0.02
+[INFO] Setting clock uncertainty to: 0.5
+[INFO] Setting clock transition to: 0.2
+[INFO] Setting timing derate to: 5%
+[INFO] No information on clock propagation in input SDC file-- propagating all clocks.
+[INFO] Setting signal min routing layer to: met1 and clock min routing layer to met1. 
+[INFO] Setting signal max routing layer to: met5 and clock max routing layer to met5. 
++ global_route -congestion_iterations 50 -verbose
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met5
+[INFO GRT-0022] Global adjustment: 30%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 1.0400
+[INFO GRT-0088] Layer met5    Track-Pitch = 3.4000  line-2-Via Pitch: 3.1100
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 162858
+[INFO GRT-0019] Found 1193 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 13
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal     471169        313094          33.55%
+met2       Vertical       500128        332683          33.48%
+met3       Horizontal     343920        236263          31.30%
+met4       Vertical       249604        149873          39.96%
+met5       Horizontal      65504         33856          48.31%
+---------------------------------------------------------------
+
+[INFO GRT-0101] Running extra iterations to remove overflow.
+[INFO GRT-0102] Start extra iteration 1/50
+[INFO GRT-0102] Start extra iteration 2/50
+[INFO GRT-0102] Start extra iteration 3/50
+[INFO GRT-0102] Start extra iteration 4/50
+[INFO GRT-0102] Start extra iteration 5/50
+[INFO GRT-0197] Via related to pin nodes: 406055
+[INFO GRT-0198] Via related Steiner nodes: 13122
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 534139
+[INFO GRT-0112] Final usage 3D: 2100125
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+---------------------------------------------------------------------------------------
+li1                  0             0            0.00%             0 /  0 /  0
+met1            313094        172078           54.96%             0 /  0 /  0
+met2            332683        200434           60.25%             0 /  0 /  0
+met3            236263         63737           26.98%             0 /  0 /  0
+met4            149873         59452           39.67%             0 /  0 /  0
+met5             33856          2007            5.93%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total          1065769        497708           46.70%             0 /  0 /  0
+
+[INFO GRT-0018] Total wirelength: 4730764 um
+[INFO GRT-0014] Routed nets: 64034
+[INFO GRT-0303] Global routing runtime = 00:00:12
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+[INFO ODB-0403] 0 connections made, 0 conflicts skipped.
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                               930    3490.85
+  Tap cell                              22883   28631.21
+  Buffer                                   32     120.12
+  Clock buffer                           1565   22378.96
+  Timing Repair Buffer                  20103  187349.68
+  Inverter                                454    1704.13
+  Clock inverter                          147    1391.33
+  Sequential cell                        9402  199984.30
+  Multi-Input combinational cell        32849  360076.59
+  Total                                 88365  805127.18
+Writing OpenROAD database to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/39-openroad-globalrouting/cmos_stage2.odb'…
+Writing layout to '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/39-openroad-globalrouting/cmos_stage2.def'…

@@ -1,0 +1,28 @@
+2026-12-03T10:04:19-04:00
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NUC11TNHi7
+Architecture:                            x86_64
+CPU(s):                                  8
+Model name:                              11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      4
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       8.0Gi       471Mi       474Mi        23Gi        22Gi
+Swap:          8.0Gi       628Ki       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2       218G  114G   94G  55% /
+Docker version 29.10.1, build c48360f
+.venv/bin/python scripts/setup/check.py
+Python: 3.12.3 (/home/dgbot/eda/uniccass-icdesign-tools/shared_xserver/RV32-multicycle/.venv/bin/python)
+git: git version 2.43.0 [/usr/bin/git]
+make: GNU Make 4.3 [/usr/bin/make]
+iverilog: Icarus Verilog version 12.0 (stable) () [/usr/bin/iverilog]
+vvp: Icarus Verilog runtime version 12.0 (stable) () [/usr/bin/vvp]
+verilator: Verilator 5.020 2024-01-01 rev (Debian 5.020-1) [/usr/bin/verilator]
+yosys: Yosys 0.33 (git sha1 2584903a060) [/usr/bin/yosys]
+riscv64-unknown-elf-gcc: riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0 [/usr/bin/riscv64-unknown-elf-gcc]
+riscv64-unknown-elf-objcopy: GNU objcopy (2.42-1ubuntu1+6) 2.42 [/usr/bin/riscv64-unknown-elf-objcopy]
+riscv64-unknown-elf-objdump: GNU objdump (2.42-1ubuntu1+6) 2.42 [/usr/bin/riscv64-unknown-elf-objdump]
+riscv64-unknown-elf-size: GNU size (2.42-1ubuntu1+6) 2.42 [/usr/bin/riscv64-unknown-elf-size]
+PASS: compilação RV32I_Zmmul/ILP32
+PASS: ambiente de simulação e firmware. Validação funcional: make regression.

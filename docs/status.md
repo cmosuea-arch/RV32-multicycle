@@ -1,10 +1,10 @@
-# Estado do projeto — 2026-12-01
+# Estado do projeto — 2026-12-03
 
 **47/47 instruções (100%)**, com Xicrc habilitado por padrão. Matriz:
 [coverage.md](isa/coverage.md) / [Excel](isa/coverage.xlsx).
 [Rodada identificada de 27/10](../results/experiments/isa-47-20261027/README.md).
-O projeto completo permanece NOT DONE: interface final, diagramas, resultados
-físicos e fechamento da entrega ainda faltam. Sistema/sincronização passa sob o
+O projeto completo permanece NOT DONE. Interface final, diagramas, fechamento
+de timing e consolidação da entrega seguem pendentes. Sistema/sincronização passa sob o
 [contrato EEI CMOS](architecture/system.md), sem arquitetura privilegiada.
 
 O top da rodada física é `cmos_stage2`, com clock/reset, três saídas de estado,
@@ -29,8 +29,8 @@ EXPERIMENTAL_XICRC agora vale 1 por padrão; 0 preserva o subconjunto sem CRC.
 | M8 — ISA completa | PASS funcional no EEI CMOS | FENCE ordenada e traps precisos ECALL/EBREAK; 47/47 sob o contrato documentado |
 | M9 — firmware oficial publicado | PASS na simulação RTL | 252 aposentadorias, 1026 ciclos, 16 CRCs, 44 tipos exercitados |
 | M10 — RTL final | NOT DONE | Interface final, diagramas e tag final da entrega pendentes |
-| M11/M12 — fluxo físico/GDSII | NOT DONE | Síntese da versão atual reservada ao usuário |
-| Ambiente físico | PASS histórico | Smoke LibreLane do circuito de exemplo, sem validar o processador |
+| M11/M12 — fluxo físico/GDSII | GDSII exportado, hold FAIL | DRC, LVS e antena sem violações. Pior hold −0,301 ns |
+| Ambiente físico | PASS no NUC | Checagem SKY130A e smoke LibreLane do circuito de exemplo |
 | simple_system | PASS em RTL | 9 cenários, firmware próprio ajustado; netlist anterior é histórica |
 
 Regressão atual: **34 TBs PASS (14 unitários + 20 integrações) e lint dos três tops PASS**.
@@ -64,11 +64,10 @@ usou inicialmente uma cópia isolada; o fechamento `isa-47-v1` possui rodada
 própria arquivada, com os hashes dos arquivos realmente executados.
 As evidências e tags anteriores continuam históricas e não substituem essa rodada.
 
-A síntese genérica antiga (32922 células/dois boots) é da versão anterior do CRC.
-Não foi repetida, conforme orientação do usuário. Para a nova versão, o usuário
-poderá executar `make stage2-synth` e depois `make stage2-openlane-synth` e
-`make stage2-openlane`. O roteiro explica etapas intermediárias e os arquivos
-necessários para registrar a rodada. [Roteiro cmos_stage2](../openlane/cmos_stage2/README.md).
+A rodada de 03/12 validou `cmos_stage2` com a ROM oficial no RTL e em dois boots
+na netlist genérica de 33.751 células. A síntese mapeada com `DELAY 0` obteve
+42.737 instâncias em SKY130A, sem células não mapeadas.
+[Evidências da rodada](../results/experiments/stage2-physical-20261203/README.md).
 
 ## Pendências da entrega
 
@@ -78,8 +77,8 @@ necessários para registrar a rodada. [Roteiro cmos_stage2](../openlane/cmos_sta
 2. Confirmar aceitação da interface CMOS de cinco sinais frente à descrição de
    GPIO/serial. Medir área e timing da ROM embutida e RAM inferida escolhidas.
 3. Incorporar os diagramas ChipInventor, a cargo do outro colaborador.
-4. Executar/revisar síntese e fluxo físico da versão escolhida; obter área/densidade,
-   timing, DRC/LVS/antena e GDSII identificados.
+4. Fechar hold, revisar avisos de slew e capacitância e repetir as verificações
+   físicas sobre um novo GDSII.
 5. Fechar relatório, autoria, vídeo de 5–7 minutos, pacote e tag final.
 
 O relatório preliminar v0.7 incorpora 47/47, contrato EEI e execução oficial, preservando espaço

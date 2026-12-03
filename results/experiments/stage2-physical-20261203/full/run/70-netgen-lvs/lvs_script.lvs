@@ -1,0 +1,15 @@
+set circuit1 [readnet spice /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/68-magic-spiceextraction/cmos_stage2.spice]
+set circuit2 [readnet verilog /dev/null]
+puts "Reading SPICE netlist file '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__decap_12.spice'..."
+readnet spice /opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__decap_12.spice $circuit2
+puts "Reading SPICE netlist file '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_12.spice'..."
+readnet spice /opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_12.spice $circuit2
+puts "Reading SPICE netlist file '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_4.spice'..."
+readnet spice /opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_4.spice $circuit2
+puts "Reading SPICE netlist file '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_8.spice'..."
+readnet spice /opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_ef_sc_hd__fill_8.spice $circuit2
+puts "Reading SPICE netlist file '/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice'..."
+readnet spice /opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice $circuit2
+puts "Reading Verilog netlist file '/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/52-openroad-fillinsertion/cmos_stage2.pnl.v'..."
+readnet verilog /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/52-openroad-fillinsertion/cmos_stage2.pnl.v $circuit2
+lvs "$circuit1 cmos_stage2" "$circuit2 cmos_stage2" /nix/store/00bhxv2bix0rv6lm4qlsyj0bva6cl0nn-python3.13-librelane-3.0.0rc1/lib/python3.13/site-packages/librelane/scripts/netgen/setup.tcl /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130935906351Z/design/runs/run/70-netgen-lvs/reports/lvs.netgen.rpt -blackbox -json

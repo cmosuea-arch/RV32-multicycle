@@ -1,9 +1,9 @@
 # CMOS RISC-V — Relatório técnico da Fase 2
 
-**Versão preliminar 0.7 — 27 de outubro de 2026**
+**Versão preliminar 0.8 — 3 de dezembro de 2026**
 
 Equipe: CMOS. Integrantes, instituição e orientador: **a preencher**.
-Repositório: cmosuea-arch/RV32-multicycle. Rodada atual: 27/10, hashes em [R4].
+Repositório: cmosuea-arch/RV32-multicycle. A rodada de 03/12 usou o RTL `b161d64`.
 Captura própria histórica: RTL `7ddc6bf`, identificada em [R6].
 Estrutura conforme os tópicos 1–6 do Guia de Submissão [R1].
 
@@ -50,10 +50,9 @@ coordena os comandos. Logs e hashes SHA-256 identificam o conteúdo verificado.
 Os vetores são determinísticos; firmware compilado complementa os programas
 gerados pelo modelo Python [R2, R4].
 
-A rodada de 27/10 aprovou 33 TBs e lint dos dois tops. O firmware oficial
-concluiu a validação e sua captura VCD foi conferida. A síntese genérica
-histórica antecede a correção do CRC; a nova síntese e o fluxo físico ficam
-para execução pelo usuário [R3–R7].
+A rodada de 03/12 aprovou 34 TBs e lint dos três módulos de topo. O firmware
+oficial chegou ao loop terminal em RTL e em dois boots na netlist genérica.
+A seção 5 registra os resultados de síntese do `cmos_stage2`.
 
 <!-- pagebreak -->
 
@@ -280,23 +279,28 @@ oficial de dados/acumulador e o simple_system deve ser identificado como experim
 
 ## 5. Resultados OpenLane
 
-**Fluxo físico do processador pendente.** O ambiente LibreLane/SKY130A foi
-verificado com um exemplo até GDSII; os resultados desse exemplo não representam
-o CMOS RISC-V [R5]. Preencher a tabela com uma única execução final identificada.
+Em 03/12/2026, o Intel NUC11TNHi7 executou a rodada do `cmos_stage2` com o RTL
+`b161d64` e a ROM oficial `edc7d599`. O Yosys 0.33 gerou uma netlist de 33.751
+células genéricas. Sua simulação executou dois boots do firmware oficial em
+1026 ciclos cada. A síntese mapeada com LibreLane v3.0.0rc1, Yosys 0.62 e
+SKY130A (`sky130_fd_sc_hd`) usou `DELAY 0` e clock de 100 ns. Ela mapeou
+42.737 instâncias com 560.865,4144 µm² de área de células [R8].
 
-| Campo | Resultado do processador |
+O fluxo físico exportou GDSII, netlist em nível de portas e relatórios na
+rodada `20261203T130935906351Z`. O LibreLane deu a rodada como falha por hold
+em sete cantos. DRC, LVS e antena ficaram sem violações [R8].
+
+| Medida pós-roteamento | Resultado |
 |---|---|
-| Commit RTL, top e configuração | Pendente |
-| Ferramentas/PDK, clock e restrições | Pendente |
-| Área total e densidade final | Não medidas |
-| Timing, DRC/LVS e antena | Não avaliados |
-| GDSII, GL, config.json e imagem F19 | Pendentes |
+| Área do die e do core | 1,64424 mm² e 1,60055 mm² |
+| Área de células padrão e ocupação final | 0,804584 mm² e 50,27% |
+| Pior folga de setup a 100 ns | +46,196 ns |
+| Pior folga de hold | −0,301 ns, no canto `max_tt_025C_1v80` |
+| DRC, LVS e antena | 0 no roteador, Magic e KLayout, 0 erros de LVS e 0 violações de antena |
+| Avisos elétricos | Até 22.298 violações de slew e 235 de capacitância por canto |
 
-**Síntese preparatória histórica (CRC anterior):** simple_system passou no Yosys 0.39+124 (`d73f71e81`),
-com 32.922 células genéricas e dois boots simulados na netlist. ROM virou
-constantes; RAM, registradores/muxes. A inicialização da IMEM foi corrigida para
-selecionar arquivo OU zeros após detectar ROM zerada na síntese. O teste da
-netlist confirmou a correção. Não há área física ou timing medidos nessa rodada [R5].
+O fechamento físico depende de corrigir hold e reavaliar os limites elétricos.
+O GDSII exportado e a netlist correspondem a esta tentativa de implementação [R8].
 
 ## 6. Firmware Demo
 
@@ -385,8 +389,7 @@ requisitos: [conformidade.md](conformidade.md).
 
 Os manifestos comprovam os conteúdos das respectivas rodadas. O fechamento da
 entrega deve vincular código, testes, firmware e resultados físicos ao commit
-final. Autoria, diagramas ChipInventor e resultados físicos ainda devem ser
-incorporados e revisados antes da submissão.
+final. A submissão ainda exige autoria, diagramas ChipInventor e revisão de aceite.
 
 **[R7] Firmware oficial e validação, 27/10/2026.**
 [Origem/revisão/hashes](../../firmware/official/source.json),
@@ -394,3 +397,6 @@ incorporados e revisados antes da submissão.
 [log oficial](../../results/experiments/isa-47-20261027/logs/tb_official_firmware.log),
 [verificação do VCD](../../results/experiments/isa-47-20261027/waveform.json) e
 [VCD comprimido](../../results/experiments/isa-47-20261027/official.vcd.gz).
+
+**[R8] Síntese e implementação física do cmos_stage2, 03/12/2026.**
+[Registro da rodada, configurações, relatórios, artefatos e hashes](../../results/experiments/stage2-physical-20261203/README.md).

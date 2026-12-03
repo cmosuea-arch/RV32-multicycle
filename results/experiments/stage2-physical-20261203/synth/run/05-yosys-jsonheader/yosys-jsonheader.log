@@ -1,0 +1,1140 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+
+1. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/runs/run/tmp/944f407102dd47e8b54d066118f7276f.bb.v
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/runs/run/tmp/944f407102dd47e8b54d066118f7276f.bb.v' to AST representation.
+Generating RTLIL representation for module `\sky130_ef_sc_hd__decap_12'.
+Generating RTLIL representation for module `\sky130_ef_sc_hd__fill_12'.
+Generating RTLIL representation for module `\sky130_ef_sc_hd__fill_4'.
+Generating RTLIL representation for module `\sky130_ef_sc_hd__fill_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2111o_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2111o_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2111o_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2111oi_0'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2111oi_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2111oi_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2111oi_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a211o_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a211o_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a211o_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a211oi_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a211oi_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a211oi_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21bo_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21bo_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21bo_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21boi_0'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21boi_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21boi_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21boi_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21o_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21o_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21o_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21oi_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21oi_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a21oi_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a221o_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a221o_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a221o_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a221oi_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a221oi_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a221oi_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a222oi_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a22o_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a22o_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a22o_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a22oi_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a22oi_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a22oi_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2bb2o_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2bb2o_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2bb2o_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2bb2oi_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2bb2oi_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a2bb2oi_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a311o_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a311o_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a311o_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a311oi_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a311oi_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a311oi_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a31o_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a31o_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a31o_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a31oi_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a31oi_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a31oi_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a32o_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a32o_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a32o_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a32oi_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a32oi_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a32oi_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a41o_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a41o_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a41o_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a41oi_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a41oi_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__a41oi_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and2_0'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and2_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and2_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and2_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and2b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and2b_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and2b_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and3_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and3_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and3_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and3b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and3b_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and3b_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4b_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4b_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4bb_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4bb_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__and4bb_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__buf_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__buf_12'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__buf_16'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__buf_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__buf_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__buf_6'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__buf_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__bufbuf_16'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__bufbuf_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__bufinv_16'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__bufinv_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkbuf_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkbuf_16'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkbuf_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkbuf_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkbuf_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkdlybuf4s15_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkdlybuf4s15_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkdlybuf4s18_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkdlybuf4s18_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkdlybuf4s25_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkdlybuf4s25_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkdlybuf4s50_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkdlybuf4s50_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkinv_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkinv_16'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkinv_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkinv_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkinv_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkinvlp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__clkinvlp_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__conb_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__decap_12'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__decap_3'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__decap_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__decap_6'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__decap_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfbbn_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfbbn_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfbbp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfrbp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfrbp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfrtn_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfrtp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfrtp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfrtp_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfsbp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfsbp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfstp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfstp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfstp_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfxbp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfxbp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfxtp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfxtp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dfxtp_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__diode_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlclkp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlclkp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlclkp_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrbn_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrbn_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrbp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrbp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrtn_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrtn_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrtn_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrtp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrtp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlrtp_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlxbn_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlxbn_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlxbp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlxtn_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlxtn_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlxtn_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlxtp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlygate4sd1_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlygate4sd2_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlygate4sd3_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlymetal6s2s_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlymetal6s4s_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__dlymetal6s6s_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__ebufn_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__ebufn_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__ebufn_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__ebufn_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__edfxbp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__edfxtp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvn_0'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvn_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvn_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvn_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvn_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvp_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__einvp_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fa_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fa_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fa_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fah_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fahcin_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fahcon_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fill_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fill_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fill_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__fill_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__ha_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__ha_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__ha_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__inv_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__inv_12'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__inv_16'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__inv_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__inv_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__inv_6'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__inv_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_bleeder_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_16'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_clkbufkapwr_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_16'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_clkinvkapwr_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_decapkapwr_12'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_decapkapwr_3'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_decapkapwr_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_decapkapwr_6'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_decapkapwr_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_inputiso0n_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_inputiso0p_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_inputiso1n_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_inputiso1p_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_inputisolatch_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_isobufsrc_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_isobufsrc_16'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_isobufsrc_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_isobufsrc_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_isobufsrc_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_isobufsrckapwr_16'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_hl_isowell_tap_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__lpflow_lsbuf_lh_isowell_tap_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__macro_sparecell'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__maj3_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__maj3_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__maj3_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux2_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux2_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux2_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux2_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux2i_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux2i_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux2i_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux4_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux4_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__mux4_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand2_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand2_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand2_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand2_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand2b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand2b_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand2b_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand3_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand3_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand3_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand3b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand3b_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand3b_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4b_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4b_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4bb_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4bb_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nand4bb_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor2_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor2_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor2_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor2_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor2b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor2b_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor2b_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor3_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor3_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor3_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor3b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor3b_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor3b_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4b_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4b_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4bb_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4bb_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__nor4bb_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2111a_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2111a_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2111a_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2111ai_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2111ai_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2111ai_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o211a_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o211a_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o211a_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o211ai_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o211ai_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o211ai_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21a_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21a_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21a_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21ai_0'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21ai_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21ai_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21ai_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21ba_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21ba_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21ba_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21bai_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21bai_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o21bai_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o221a_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o221a_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o221a_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o221ai_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o221ai_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o221ai_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o22a_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o22a_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o22a_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o22ai_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o22ai_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o22ai_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2bb2a_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2bb2a_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2bb2a_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2bb2ai_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2bb2ai_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o2bb2ai_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o311a_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o311a_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o311a_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o311ai_0'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o311ai_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o311ai_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o311ai_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o31a_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o31a_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o31a_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o31ai_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o31ai_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o31ai_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o32a_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o32a_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o32a_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o32ai_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o32ai_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o32ai_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o41a_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o41a_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o41a_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o41ai_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o41ai_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__o41ai_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or2_0'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or2_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or2_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or2_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or2b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or2b_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or2b_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or3_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or3_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or3_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or3b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or3b_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or3b_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4b_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4b_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4b_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4bb_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4bb_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__or4bb_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__probe_p_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__probec_p_8'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfbbn_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfbbn_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfbbp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfrbp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfrbp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfrtn_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfrtp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfrtp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfrtp_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfsbp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfsbp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfstp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfstp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfstp_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfxbp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfxbp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfxtp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfxtp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdfxtp_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdlclkp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdlclkp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sdlclkp_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sedfxbp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sedfxbp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sedfxtp_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sedfxtp_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__sedfxtp_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__tap_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__tap_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__tapvgnd2_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__tapvgnd_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__tapvpwrvgnd_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xnor2_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xnor2_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xnor2_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xnor3_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xnor3_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xnor3_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xor2_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xor2_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xor2_4'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xor3_1'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xor3_2'.
+Generating RTLIL representation for module `\sky130_fd_sc_hd__xor3_4'.
+Successfully finished Verilog frontend.
+wtaf
+
+2. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/address_decoder.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/address_decoder.sv' to AST representation.
+Storing AST representation for module `$abstract\address_decoder'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv' to AST representation.
+Storing AST representation for module `$abstract\alu'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv' to AST representation.
+Storing AST representation for module `$abstract\branch_comp'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/control_unit.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/control_unit.sv' to AST representation.
+Storing AST representation for module `$abstract\control_unit'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/crc.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/crc.sv' to AST representation.
+Storing AST representation for module `$abstract\crc'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv' to AST representation.
+Storing AST representation for module `$abstract\decoder'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv' to AST representation.
+Storing AST representation for module `$abstract\dmem'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imem.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imem.sv' to AST representation.
+Storing AST representation for module `$abstract\imem'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imm_ext.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imm_ext.sv' to AST representation.
+Storing AST representation for module `$abstract\imm_ext'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/ir.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/ir.sv' to AST representation.
+Storing AST representation for module `$abstract\ir'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/lsu.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/lsu.sv' to AST representation.
+Storing AST representation for module `$abstract\lsu'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/multiplier.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/multiplier.sv' to AST representation.
+Storing AST representation for module `$abstract\multiplier'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/pc.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/pc.sv' to AST representation.
+Storing AST representation for module `$abstract\pc'.
+Successfully finished Verilog frontend.
+
+15. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv' to AST representation.
+Storing AST representation for module `$abstract\regfile'.
+Successfully finished Verilog frontend.
+
+16. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/riscv_core.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/riscv_core.sv' to AST representation.
+Storing AST representation for module `$abstract\riscv_core'.
+Successfully finished Verilog frontend.
+
+17. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/riscv_top.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/riscv_top.sv' to AST representation.
+Storing AST representation for module `$abstract\riscv_top'.
+Successfully finished Verilog frontend.
+
+18. Executing Verilog-2005 frontend: /home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/cmos_stage2.sv
+Parsing SystemVerilog input from `/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/cmos_stage2.sv' to AST representation.
+Storing AST representation for module `$abstract\cmos_stage2'.
+Successfully finished Verilog frontend.
+Parameter \ROM_FILE = 824'00101111011010000110111101101101011001010010111101100100011001010111001101101001011001110110111001100101011100100010111101110011011010000110000101110010011001010110010000101111011000110110110101101111011100110010110101110010011010010111001101100011011101100010111101100010011101010110100101101100011001000010111101101111011100000110010101101110011011000110000101101110011001010010110101110011011101000110000101100111011001010011001000101111001100100011000000110010001101100011000100110010001100000011001101010100001100010011001100110000001110000011001000110010001110010011100000110011001101000011010000110101010110100010111101100100011001010111001101101001011001110110111000101111011000100111010101101001011011000110010000101111011011110110011001100110011010010110001101101001011000010110110000101110011010000110010101111000
+
+19. Executing AST frontend in derive mode using pre-parsed AST for module `\cmos_stage2'.
+Parameter \ROM_FILE = 824'00101111011010000110111101101101011001010010111101100100011001010111001101101001011001110110111001100101011100100010111101110011011010000110000101110010011001010110010000101111011000110110110101101111011100110010110101110010011010010111001101100011011101100010111101100010011101010110100101101100011001000010111101101111011100000110010101101110011011000110000101101110011001010010110101110011011101000110000101100111011001010011001000101111001100100011000000110010001101100011000100110010001100000011001101010100001100010011001100110000001110000011001000110010001110010011100000110011001101000011010000110101010110100010111101100100011001010111001101101001011001110110111000101111011000100111010101101001011011000110010000101111011011110110011001100110011010010110001101101001011000010110110000101110011010000110010101111000
+Generating RTLIL representation for module `$paramod$005194ea0abb59ccb26054fe5e73257b0590c6a1\cmos_stage2'.
+
+20. Executing HIERARCHY pass (managing design hierarchy).
+
+21. Executing AST frontend in derive mode using pre-parsed AST for module `\cmos_stage2'.
+Generating RTLIL representation for module `\cmos_stage2'.
+
+21.1. Analyzing design hierarchy..
+Top module:  \cmos_stage2
+Parameter \IMEM_WORDS = 512
+Parameter \DMEM_WORDS = 256
+Parameter \IMEM_FILE = 824'00101111011010000110111101101101011001010010111101100100011001010111001101101001011001110110111001100101011100100010111101110011011010000110000101110010011001010110010000101111011000110110110101101111011100110010110101110010011010010111001101100011011101100010111101100010011101010110100101101100011001000010111101101111011100000110010101101110011011000110000101101110011001010010110101110011011101000110000101100111011001010011001000101111001100100011000000110010001101100011000100110010001100000011001101010100001100010011001100110000001110000011001000110010001110010011100000110011001101000011010000110101010110100010111101100100011001010111001101101001011001110110111000101111011000100111010101101001011011000110010000101111011011110110011001100110011010010110001101101001011000010110110000101110011010000110010101111000
+
+21.2. Executing AST frontend in derive mode using pre-parsed AST for module `\riscv_top'.
+Parameter \IMEM_WORDS = 512
+Parameter \DMEM_WORDS = 256
+Parameter \IMEM_FILE = 824'00101111011010000110111101101101011001010010111101100100011001010111001101101001011001110110111001100101011100100010111101110011011010000110000101110010011001010110010000101111011000110110110101101111011100110010110101110010011010010111001101100011011101100010111101100010011101010110100101101100011001000010111101101111011100000110010101101110011011000110000101101110011001010010110101110011011101000110000101100111011001010011001000101111001100100011000000110010001101100011000100110010001100000011001101010100001100010011001100110000001110000011001000110010001110010011100000110011001101000011010000110101010110100010111101100100011001010111001101101001011001110110111000101111011000100111010101101001011011000110010000101111011011110110011001100110011010010110001101101001011000010110110000101110011010000110010101111000
+Generating RTLIL representation for module `$paramod$fe43f2d4adeda9bb2c8378686f45d1c88dcec862\riscv_top'.
+
+21.3. Analyzing design hierarchy..
+Top module:  \cmos_stage2
+Used module:     $paramod$fe43f2d4adeda9bb2c8378686f45d1c88dcec862\riscv_top
+Parameter \WORDS = 256
+
+21.4. Executing AST frontend in derive mode using pre-parsed AST for module `\dmem'.
+Parameter \WORDS = 256
+Generating RTLIL representation for module `$paramod\dmem\WORDS=s32'00000000000000000000000100000000'.
+Parameter \WORDS = 512
+Parameter \INIT_FILE = 824'00101111011010000110111101101101011001010010111101100100011001010111001101101001011001110110111001100101011100100010111101110011011010000110000101110010011001010110010000101111011000110110110101101111011100110010110101110010011010010111001101100011011101100010111101100010011101010110100101101100011001000010111101101111011100000110010101101110011011000110000101101110011001010010110101110011011101000110000101100111011001010011001000101111001100100011000000110010001101100011000100110010001100000011001101010100001100010011001100110000001110000011001000110010001110010011100000110011001101000011010000110101010110100010111101100100011001010111001101101001011001110110111000101111011000100111010101101001011011000110010000101111011011110110011001100110011010010110001101101001011000010110110000101110011010000110010101111000
+
+21.5. Executing AST frontend in derive mode using pre-parsed AST for module `\imem'.
+Parameter \WORDS = 512
+Parameter \INIT_FILE = 824'00101111011010000110111101101101011001010010111101100100011001010111001101101001011001110110111001100101011100100010111101110011011010000110000101110010011001010110010000101111011000110110110101101111011100110010110101110010011010010111001101100011011101100010111101100010011101010110100101101100011001000010111101101111011100000110010101101110011011000110000101101110011001010010110101110011011101000110000101100111011001010011001000101111001100100011000000110010001101100011000100110010001100000011001101010100001100010011001100110000001110000011001000110010001110010011100000110011001101000011010000110101010110100010111101100100011001010111001101101001011001110110111000101111011000100111010101101001011011000110010000101111011011110110011001100110011010010110001101101001011000010110110000101110011010000110010101111000
+Generating RTLIL representation for module `$paramod$0e890bfc4936d15e07164b55a0500e28ec03ff40\imem'.
+Parameter \IMEM_WORDS = 512
+Parameter \DMEM_WORDS = 256
+
+21.6. Executing AST frontend in derive mode using pre-parsed AST for module `\address_decoder'.
+Parameter \IMEM_WORDS = 512
+Parameter \DMEM_WORDS = 256
+Generating RTLIL representation for module `$paramod$0cb4403844cdde1f2cbbf8773616d69f7bc2c039\address_decoder'.
+Parameter \EXPERIMENTAL_XICRC = 1'1
+
+21.7. Executing AST frontend in derive mode using pre-parsed AST for module `\riscv_core'.
+Parameter \EXPERIMENTAL_XICRC = 1'1
+Generating RTLIL representation for module `$paramod\riscv_core\EXPERIMENTAL_XICRC=1'1'.
+
+21.8. Analyzing design hierarchy..
+Top module:  \cmos_stage2
+Used module:     $paramod$fe43f2d4adeda9bb2c8378686f45d1c88dcec862\riscv_top
+Used module:         $paramod\dmem\WORDS=s32'00000000000000000000000100000000
+Used module:         $paramod$0e890bfc4936d15e07164b55a0500e28ec03ff40\imem
+Used module:         $paramod$0cb4403844cdde1f2cbbf8773616d69f7bc2c039\address_decoder
+Used module:         $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1
+
+21.9. Executing AST frontend in derive mode using pre-parsed AST for module `\crc'.
+Generating RTLIL representation for module `\crc'.
+
+21.10. Executing AST frontend in derive mode using pre-parsed AST for module `\multiplier'.
+Generating RTLIL representation for module `\multiplier'.
+
+21.11. Executing AST frontend in derive mode using pre-parsed AST for module `\lsu'.
+Generating RTLIL representation for module `\lsu'.
+
+21.12. Executing AST frontend in derive mode using pre-parsed AST for module `\branch_comp'.
+Generating RTLIL representation for module `\branch_comp'.
+
+21.13. Executing AST frontend in derive mode using pre-parsed AST for module `\alu'.
+Generating RTLIL representation for module `\alu'.
+
+21.14. Executing AST frontend in derive mode using pre-parsed AST for module `\regfile'.
+Generating RTLIL representation for module `\regfile'.
+
+21.15. Executing AST frontend in derive mode using pre-parsed AST for module `\imm_ext'.
+Generating RTLIL representation for module `\imm_ext'.
+
+21.16. Executing AST frontend in derive mode using pre-parsed AST for module `\ir'.
+Generating RTLIL representation for module `\ir'.
+
+21.17. Executing AST frontend in derive mode using pre-parsed AST for module `\pc'.
+Generating RTLIL representation for module `\pc'.
+Parameter \EXPERIMENTAL_XICRC = 1'1
+
+21.18. Executing AST frontend in derive mode using pre-parsed AST for module `\decoder'.
+Parameter \EXPERIMENTAL_XICRC = 1'1
+Generating RTLIL representation for module `$paramod\decoder\EXPERIMENTAL_XICRC=1'1'.
+
+21.19. Executing AST frontend in derive mode using pre-parsed AST for module `\control_unit'.
+Generating RTLIL representation for module `\control_unit'.
+
+21.20. Analyzing design hierarchy..
+Top module:  \cmos_stage2
+Used module:     $paramod$fe43f2d4adeda9bb2c8378686f45d1c88dcec862\riscv_top
+Used module:         $paramod\dmem\WORDS=s32'00000000000000000000000100000000
+Used module:         $paramod$0e890bfc4936d15e07164b55a0500e28ec03ff40\imem
+Used module:         $paramod$0cb4403844cdde1f2cbbf8773616d69f7bc2c039\address_decoder
+Used module:         $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1
+Used module:             \crc
+Used module:             \multiplier
+Used module:             \lsu
+Used module:             \branch_comp
+Used module:             \alu
+Used module:             \regfile
+Used module:             \imm_ext
+Used module:             \ir
+Used module:             \pc
+Used module:             $paramod\decoder\EXPERIMENTAL_XICRC=1'1
+Used module:             \control_unit
+
+21.21. Analyzing design hierarchy..
+Top module:  \cmos_stage2
+Used module:     $paramod$fe43f2d4adeda9bb2c8378686f45d1c88dcec862\riscv_top
+Used module:         $paramod\dmem\WORDS=s32'00000000000000000000000100000000
+Used module:         $paramod$0e890bfc4936d15e07164b55a0500e28ec03ff40\imem
+Used module:         $paramod$0cb4403844cdde1f2cbbf8773616d69f7bc2c039\address_decoder
+Used module:         $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1
+Used module:             \crc
+Used module:             \multiplier
+Used module:             \lsu
+Used module:             \branch_comp
+Used module:             \alu
+Used module:             \regfile
+Used module:             \imm_ext
+Used module:             \ir
+Used module:             \pc
+Used module:             $paramod\decoder\EXPERIMENTAL_XICRC=1'1
+Used module:             \control_unit
+Removing unused module `$abstract\cmos_stage2'.
+Removing unused module `$abstract\riscv_top'.
+Removing unused module `$abstract\riscv_core'.
+Removing unused module `$abstract\regfile'.
+Removing unused module `$abstract\pc'.
+Removing unused module `$abstract\multiplier'.
+Removing unused module `$abstract\lsu'.
+Removing unused module `$abstract\ir'.
+Removing unused module `$abstract\imm_ext'.
+Removing unused module `$abstract\imem'.
+Removing unused module `$abstract\dmem'.
+Removing unused module `$abstract\decoder'.
+Removing unused module `$abstract\crc'.
+Removing unused module `$abstract\control_unit'.
+Removing unused module `$abstract\branch_comp'.
+Removing unused module `$abstract\alu'.
+Removing unused module `$abstract\address_decoder'.
+Removed 17 unused modules.
+Mapping positional arguments of cell $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.gen_crc.checksum (crc).
+Mapping positional arguments of cell $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.multiply (multiplier).
+Mapping positional arguments of cell $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.load_store (lsu).
+Mapping positional arguments of cell $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.branch_compare (branch_comp).
+Mapping positional arguments of cell $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.arithmetic (alu).
+Mapping positional arguments of cell $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.register_file (regfile).
+Mapping positional arguments of cell $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.immediate_ext (imm_ext).
+Mapping positional arguments of cell $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.instruction_register (ir).
+Mapping positional arguments of cell $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.program_counter (pc).
+Mapping positional arguments of cell $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.decode ($paramod\decoder\EXPERIMENTAL_XICRC=1'1).
+Mapping positional arguments of cell $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.control (control_unit).
+Mapping positional arguments of cell $paramod$fe43f2d4adeda9bb2c8378686f45d1c88dcec862\riscv_top.data_memory ($paramod\dmem\WORDS=s32'00000000000000000000000100000000).
+Mapping positional arguments of cell $paramod$fe43f2d4adeda9bb2c8378686f45d1c88dcec862\riscv_top.instruction_memory ($paramod$0e890bfc4936d15e07164b55a0500e28ec03ff40\imem).
+Mapping positional arguments of cell $paramod$fe43f2d4adeda9bb2c8378686f45d1c88dcec862\riscv_top.bus_decoder ($paramod$0cb4403844cdde1f2cbbf8773616d69f7bc2c039\address_decoder).
+Mapping positional arguments of cell $paramod$fe43f2d4adeda9bb2c8378686f45d1c88dcec862\riscv_top.core ($paramod\riscv_core\EXPERIMENTAL_XICRC=1'1).
+Renaming module cmos_stage2 to cmos_stage2.
+
+22. Executing PROC pass (convert processes to netlists).
+
+22.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod$0e890bfc4936d15e07164b55a0500e28ec03ff40\imem.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imem.sv:15$100'.
+Removing empty process `$paramod$0e890bfc4936d15e07164b55a0500e28ec03ff40\imem.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imem.sv:15$100'.
+Cleaned up 1 empty switch.
+
+22.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 6 switch rules as full_case in process $proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/cmos_stage2.sv:32$23 in module cmos_stage2.
+Removed 2 dead cases from process $proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574 in module $paramod\decoder\EXPERIMENTAL_XICRC=1'1.
+Marked 18 switch rules as full_case in process $proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574 in module $paramod\decoder\EXPERIMENTAL_XICRC=1'1.
+Marked 1 switch rules as full_case in process $proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/pc.sv:10$572 in module pc.
+Marked 1 switch rules as full_case in process $proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/ir.sv:6$571 in module ir.
+Marked 1 switch rules as full_case in process $proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imm_ext.sv:19$566 in module imm_ext.
+Marked 2 switch rules as full_case in process $proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484 in module regfile.
+Marked 1 switch rules as full_case in process $proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv:31$435 in module alu.
+Marked 1 switch rules as full_case in process $proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv:17$420 in module branch_comp.
+Marked 1 switch rules as full_case in process $proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/lsu.sv:36$412 in module lsu.
+Marked 5 switch rules as full_case in process $proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/crc.sv:11$198 in module crc.
+Marked 1 switch rules as full_case in process $proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/riscv_core.sv:68$155 in module $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.
+Marked 5 switch rules as full_case in process $proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49 in module $paramod\dmem\WORDS=s32'00000000000000000000000100000000.
+Marked 7 switch rules as full_case in process $proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/control_unit.sv:10$611 in module control_unit.
+Removed a total of 2 dead cases.
+
+22.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 83 assignments to connections.
+
+22.4. Executing PROC_INIT pass (extract init attributes).
+
+22.5. Executing PROC_ARST pass (detect async resets in processes).
+
+22.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~56 debug messages>
+
+22.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\cmos_stage2.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/cmos_stage2.sv:32$23'.
+     1/4: $0\loop_commits[1:0]
+     2/4: $0\final_write[0:0]
+     3/4: $0\success_o[0:0]
+     4/4: $0\done_o[0:0]
+Creating decoders for process `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574'.
+     1/58: $3\trap_o[0:0]
+     2/58: $7\crc_o[0:0]
+     3/58: $6\mul_o[0:0]
+     4/58: $2\store_o[0:0]
+     5/58: $2\load_o[0:0]
+     6/58: $2\jalr_o[0:0]
+     7/58: $2\jal_o[0:0]
+     8/58: $2\branch_o[0:0]
+     9/58: $2\reg_we_o[0:0]
+    10/58: $2\b_imm_o[0:0]
+    11/58: $2\a_pc_o[0:0]
+    12/58: $10\alu_op_o[3:0]
+    13/58: $2\trap_o[0:0]
+    14/58: $16\illegal_o[0:0]
+    15/58: $15\illegal_o[0:0]
+    16/58: $14\illegal_o[0:0]
+    17/58: $13\illegal_o[0:0]
+    18/58: $12\illegal_o[0:0]
+    19/58: $11\illegal_o[0:0]
+    20/58: $9\alu_op_o[3:0]
+    21/58: $10\illegal_o[0:0]
+    22/58: $8\alu_op_o[3:0]
+    23/58: $9\illegal_o[0:0]
+    24/58: $8\illegal_o[0:0]
+    25/58: $7\alu_op_o[3:0]
+    26/58: $7\illegal_o[0:0]
+    27/58: $6\crc_o[0:0]
+    28/58: $6\illegal_o[0:0]
+    29/58: $6\alu_op_o[3:0]
+    30/58: $5\mul_o[0:0]
+    31/58: $5\crc_o[0:0]
+    32/58: $5\illegal_o[0:0]
+    33/58: $5\alu_op_o[3:0]
+    34/58: $4\crc_o[0:0]
+    35/58: $4\illegal_o[0:0]
+    36/58: $4\mul_o[0:0]
+    37/58: $4\alu_op_o[3:0]
+    38/58: $3\crc_o[0:0]
+    39/58: $3\illegal_o[0:0]
+    40/58: $3\mul_o[0:0]
+    41/58: $3\alu_op_o[3:0]
+    42/58: $2\alu_op_o[3:0]
+    43/58: $2\crc_o[0:0]
+    44/58: $2\illegal_o[0:0]
+    45/58: $2\mul_o[0:0]
+    46/58: $1\crc_o[0:0]
+    47/58: $1\illegal_o[0:0]
+    48/58: $1\mul_o[0:0]
+    49/58: $1\alu_op_o[3:0]
+    50/58: $1\reg_we_o[0:0]
+    51/58: $1\jalr_o[0:0]
+    52/58: $1\jal_o[0:0]
+    53/58: $1\branch_o[0:0]
+    54/58: $1\b_imm_o[0:0]
+    55/58: $1\a_pc_o[0:0]
+    56/58: $1\store_o[0:0]
+    57/58: $1\load_o[0:0]
+    58/58: $1\trap_o[0:0]
+Creating decoders for process `\pc.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/pc.sv:10$572'.
+     1/1: $0\pc_o[31:0]
+Creating decoders for process `\ir.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/ir.sv:6$571'.
+     1/1: $0\instr_o[31:0]
+Creating decoders for process `\imm_ext.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imm_ext.sv:19$566'.
+     1/1: $1\extend$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imm_ext.sv:19$565.$result[31:0]$570
+Creating decoders for process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+     1/38: $2$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:16$483_EN[31:0]$557
+     2/38: $2$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:16$483_DATA[31:0]$556
+     3/38: $2$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:16$483_ADDR[4:0]$555
+     4/38: $1\i[31:0]
+     5/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$482_EN[31:0]$549
+     6/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$481_EN[31:0]$548
+     7/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$480_EN[31:0]$547
+     8/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$479_EN[31:0]$546
+     9/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$478_EN[31:0]$545
+    10/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$477_EN[31:0]$544
+    11/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$476_EN[31:0]$543
+    12/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$475_EN[31:0]$542
+    13/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$474_EN[31:0]$541
+    14/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$473_EN[31:0]$540
+    15/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$472_EN[31:0]$539
+    16/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$471_EN[31:0]$538
+    17/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$470_EN[31:0]$537
+    18/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$469_EN[31:0]$536
+    19/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$468_EN[31:0]$535
+    20/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$467_EN[31:0]$534
+    21/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$466_EN[31:0]$533
+    22/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$465_EN[31:0]$532
+    23/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$464_EN[31:0]$531
+    24/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$463_EN[31:0]$530
+    25/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$462_EN[31:0]$529
+    26/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$461_EN[31:0]$528
+    27/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$460_EN[31:0]$527
+    28/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$459_EN[31:0]$526
+    29/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$458_EN[31:0]$525
+    30/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$457_EN[31:0]$524
+    31/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$456_EN[31:0]$523
+    32/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$455_EN[31:0]$522
+    33/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$454_EN[31:0]$521
+    34/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$453_EN[31:0]$520
+    35/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$452_EN[31:0]$519
+    36/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:16$483_EN[31:0]$552
+    37/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:16$483_DATA[31:0]$551
+    38/38: $1$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:16$483_ADDR[4:0]$550
+Creating decoders for process `\alu.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv:31$435'.
+     1/1: $1\evaluate$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv:31$434.$result[31:0]$441
+Creating decoders for process `\branch_comp.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv:17$420'.
+     1/1: $1\compare$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv:17$419.$result[0:0]$426
+Creating decoders for process `\lsu.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/lsu.sv:36$412'.
+     1/1: $1\extend$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/lsu.sv:36$367.$result[31:0]$417
+Creating decoders for process `\crc.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/crc.sv:11$198'.
+     1/9: $4\bit_index[31:0]
+     2/9: $4\remainder[15:0]
+     3/9: $3\bit_index[31:0]
+     4/9: $3\remainder[15:0]
+     5/9: $2\bit_index[31:0]
+     6/9: $2\remainder[15:0]
+     7/9: $1\bit_index[31:0]
+     8/9: $1\remainder[15:0]
+     9/9: $1\byte_count[31:0]
+Creating decoders for process `$paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/riscv_core.sv:68$155'.
+     1/2: $0\next_pc_q[31:0]
+     2/2: $0\result_q[31:0]
+Creating decoders for process `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+     1/26: $2$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$41_EN[31:0]$88
+     2/26: $2$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$41_DATA[31:0]$87
+     3/26: $2$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$41_ADDR[7:0]$86
+     4/26: $2$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$40_EN[31:0]$85
+     5/26: $2$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$40_DATA[31:0]$84
+     6/26: $2$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$40_ADDR[7:0]$83
+     7/26: $2$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$39_EN[31:0]$82
+     8/26: $2$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$39_DATA[31:0]$81
+     9/26: $2$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$39_ADDR[7:0]$80
+    10/26: $2$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$38_EN[31:0]$79
+    11/26: $2$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$38_DATA[31:0]$78
+    12/26: $2$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$38_ADDR[7:0]$77
+    13/26: $1\lane[31:0]
+    14/26: $1$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$41_EN[31:0]$76
+    15/26: $1$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$41_DATA[31:0]$75
+    16/26: $1$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$41_ADDR[7:0]$74
+    17/26: $1$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$40_EN[31:0]$73
+    18/26: $1$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$40_DATA[31:0]$72
+    19/26: $1$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$40_ADDR[7:0]$71
+    20/26: $1$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$39_EN[31:0]$70
+    21/26: $1$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$39_DATA[31:0]$69
+    22/26: $1$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$39_ADDR[7:0]$68
+    23/26: $1$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$38_EN[31:0]$67
+    24/26: $1$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$38_DATA[31:0]$66
+    25/26: $1$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$38_ADDR[7:0]$65
+    26/26: $0\data_o[31:0]
+Creating decoders for process `\control_unit.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/control_unit.sv:10$611'.
+     1/1: $0\state_o[2:0]
+
+22.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.\trap_o' from process `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574'.
+No latch inferred for signal `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.\load_o' from process `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574'.
+No latch inferred for signal `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.\store_o' from process `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574'.
+No latch inferred for signal `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.\alu_op_o' from process `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574'.
+No latch inferred for signal `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.\a_pc_o' from process `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574'.
+No latch inferred for signal `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.\b_imm_o' from process `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574'.
+No latch inferred for signal `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.\reg_we_o' from process `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574'.
+No latch inferred for signal `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.\branch_o' from process `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574'.
+No latch inferred for signal `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.\jal_o' from process `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574'.
+No latch inferred for signal `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.\jalr_o' from process `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574'.
+No latch inferred for signal `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.\mul_o' from process `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574'.
+No latch inferred for signal `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.\illegal_o' from process `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574'.
+No latch inferred for signal `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.\crc_o' from process `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574'.
+No latch inferred for signal `\imm_ext.\extend$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imm_ext.sv:19$564.$result' from process `\imm_ext.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imm_ext.sv:19$566'.
+No latch inferred for signal `\imm_ext.\extend$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imm_ext.sv:19$565.$result' from process `\imm_ext.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imm_ext.sv:19$566'.
+No latch inferred for signal `\imm_ext.\extend$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imm_ext.sv:19$565.ins' from process `\imm_ext.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imm_ext.sv:19$566'.
+No latch inferred for signal `\alu.\evaluate$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv:31$433.$result' from process `\alu.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv:31$435'.
+No latch inferred for signal `\alu.\evaluate$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv:31$434.$result' from process `\alu.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv:31$435'.
+No latch inferred for signal `\alu.\evaluate$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv:31$434.a' from process `\alu.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv:31$435'.
+No latch inferred for signal `\alu.\evaluate$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv:31$434.b' from process `\alu.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv:31$435'.
+No latch inferred for signal `\alu.\evaluate$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv:31$434.op' from process `\alu.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv:31$435'.
+No latch inferred for signal `\branch_comp.\compare$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv:17$418.$result' from process `\branch_comp.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv:17$420'.
+No latch inferred for signal `\branch_comp.\compare$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv:17$419.$result' from process `\branch_comp.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv:17$420'.
+No latch inferred for signal `\branch_comp.\compare$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv:17$419.a' from process `\branch_comp.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv:17$420'.
+No latch inferred for signal `\branch_comp.\compare$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv:17$419.b' from process `\branch_comp.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv:17$420'.
+No latch inferred for signal `\branch_comp.\compare$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv:17$419.f' from process `\branch_comp.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv:17$420'.
+No latch inferred for signal `\lsu.\extend$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/lsu.sv:36$366.$result' from process `\lsu.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/lsu.sv:36$412'.
+No latch inferred for signal `\lsu.\extend$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/lsu.sv:36$367.$result' from process `\lsu.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/lsu.sv:36$412'.
+No latch inferred for signal `\lsu.\extend$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/lsu.sv:36$367.value' from process `\lsu.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/lsu.sv:36$412'.
+No latch inferred for signal `\lsu.\extend$func$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/lsu.sv:36$367.f' from process `\lsu.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/lsu.sv:36$412'.
+No latch inferred for signal `\crc.\result_o' from process `\crc.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/crc.sv:11$198'.
+No latch inferred for signal `\crc.\remainder' from process `\crc.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/crc.sv:11$198'.
+No latch inferred for signal `\crc.\byte_index' from process `\crc.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/crc.sv:11$198'.
+No latch inferred for signal `\crc.\byte_count' from process `\crc.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/crc.sv:11$198'.
+Latch inferred for signal `\crc.\bit_index' from process `\crc.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/crc.sv:11$198': $auto$proc_dlatch.cc:432:proc_dlatch$1809
+
+22.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\cmos_stage2.\done_o' using process `\cmos_stage2.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/cmos_stage2.sv:32$23'.
+  created $dff cell `$procdff$1844' with positive edge clock.
+Creating register for signal `\cmos_stage2.\success_o' using process `\cmos_stage2.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/cmos_stage2.sv:32$23'.
+  created $dff cell `$procdff$1845' with positive edge clock.
+Creating register for signal `\cmos_stage2.\final_write' using process `\cmos_stage2.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/cmos_stage2.sv:32$23'.
+  created $dff cell `$procdff$1846' with positive edge clock.
+Creating register for signal `\cmos_stage2.\loop_commits' using process `\cmos_stage2.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/cmos_stage2.sv:32$23'.
+  created $dff cell `$procdff$1847' with positive edge clock.
+Creating register for signal `\pc.\pc_o' using process `\pc.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/pc.sv:10$572'.
+  created $dff cell `$procdff$1848' with positive edge clock.
+Creating register for signal `\ir.\instr_o' using process `\ir.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/ir.sv:6$571'.
+  created $dff cell `$procdff$1849' with positive edge clock.
+Creating register for signal `\regfile.\i' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1850' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$452_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1851' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$453_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1852' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$454_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1853' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$455_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1854' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$456_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1855' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$457_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1856' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$458_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1857' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$459_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1858' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$460_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1859' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$461_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1860' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$462_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1861' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$463_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1862' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$464_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1863' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$465_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1864' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$466_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1865' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$467_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1866' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$468_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1867' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$469_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1868' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$470_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1869' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$471_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1870' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$472_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1871' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$473_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1872' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$474_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1873' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$475_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1874' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$476_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1875' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$477_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1876' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$478_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1877' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$479_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1878' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$480_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1879' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$481_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1880' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:15$482_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1881' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:16$483_ADDR' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1882' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:16$483_DATA' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1883' with positive edge clock.
+Creating register for signal `\regfile.$memwr$\regs$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:16$483_EN' using process `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+  created $dff cell `$procdff$1884' with positive edge clock.
+Creating register for signal `$paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.\result_q' using process `$paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/riscv_core.sv:68$155'.
+  created $dff cell `$procdff$1885' with positive edge clock.
+Creating register for signal `$paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.\next_pc_q' using process `$paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/riscv_core.sv:68$155'.
+  created $dff cell `$procdff$1886' with positive edge clock.
+Creating register for signal `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.\data_o' using process `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+  created $dff cell `$procdff$1887' with positive edge clock.
+Creating register for signal `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.\lane' using process `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+  created $dff cell `$procdff$1888' with positive edge clock.
+Creating register for signal `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$38_ADDR' using process `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+  created $dff cell `$procdff$1889' with positive edge clock.
+Creating register for signal `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$38_DATA' using process `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+  created $dff cell `$procdff$1890' with positive edge clock.
+Creating register for signal `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$38_EN' using process `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+  created $dff cell `$procdff$1891' with positive edge clock.
+Creating register for signal `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$39_ADDR' using process `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+  created $dff cell `$procdff$1892' with positive edge clock.
+Creating register for signal `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$39_DATA' using process `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+  created $dff cell `$procdff$1893' with positive edge clock.
+Creating register for signal `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$39_EN' using process `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+  created $dff cell `$procdff$1894' with positive edge clock.
+Creating register for signal `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$40_ADDR' using process `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+  created $dff cell `$procdff$1895' with positive edge clock.
+Creating register for signal `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$40_DATA' using process `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+  created $dff cell `$procdff$1896' with positive edge clock.
+Creating register for signal `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$40_EN' using process `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+  created $dff cell `$procdff$1897' with positive edge clock.
+Creating register for signal `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$41_ADDR' using process `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+  created $dff cell `$procdff$1898' with positive edge clock.
+Creating register for signal `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$41_DATA' using process `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+  created $dff cell `$procdff$1899' with positive edge clock.
+Creating register for signal `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$memwr$\mem$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:23$41_EN' using process `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+  created $dff cell `$procdff$1900' with positive edge clock.
+Creating register for signal `\control_unit.\state_o' using process `\control_unit.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/control_unit.sv:10$611'.
+  created $dff cell `$procdff$1901' with positive edge clock.
+
+22.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+22.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 9 empty switches in `\cmos_stage2.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/cmos_stage2.sv:32$23'.
+Removing empty process `cmos_stage2.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/cmos_stage2.sv:32$23'.
+Found and cleaned up 18 empty switches in `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574'.
+Removing empty process `$paramod\decoder\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/decoder.sv:15$574'.
+Found and cleaned up 2 empty switches in `\pc.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/pc.sv:10$572'.
+Removing empty process `pc.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/pc.sv:10$572'.
+Found and cleaned up 2 empty switches in `\ir.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/ir.sv:6$571'.
+Removing empty process `ir.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/ir.sv:6$571'.
+Found and cleaned up 1 empty switch in `\imm_ext.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imm_ext.sv:19$566'.
+Removing empty process `imm_ext.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/imm_ext.sv:19$566'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+Removing empty process `regfile.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/regfile.sv:13$484'.
+Found and cleaned up 1 empty switch in `\alu.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv:31$435'.
+Removing empty process `alu.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/alu.sv:31$435'.
+Found and cleaned up 1 empty switch in `\branch_comp.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv:17$420'.
+Removing empty process `branch_comp.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/branch_comp.sv:17$420'.
+Found and cleaned up 1 empty switch in `\lsu.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/lsu.sv:36$412'.
+Removing empty process `lsu.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/lsu.sv:36$412'.
+Found and cleaned up 5 empty switches in `\crc.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/crc.sv:11$198'.
+Removing empty process `crc.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/crc.sv:11$198'.
+Found and cleaned up 2 empty switches in `$paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/riscv_core.sv:68$155'.
+Removing empty process `$paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/riscv_core.sv:68$155'.
+Found and cleaned up 6 empty switches in `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+Removing empty process `$paramod\dmem\WORDS=s32'00000000000000000000000100000000.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/dmem.sv:18$49'.
+Found and cleaned up 7 empty switches in `\control_unit.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/control_unit.sv:10$611'.
+Removing empty process `control_unit.$proc$/home/designer/shared/cmos-riscv/build/openlane-stage2/20261203T130822983445Z/design/rtl/control_unit.sv:10$611'.
+Cleaned up 57 empty switches.
+
+22.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module cmos_stage2.
+<suppressed ~6 debug messages>
+Optimizing module $paramod\decoder\EXPERIMENTAL_XICRC=1'1.
+<suppressed ~11 debug messages>
+Optimizing module pc.
+Optimizing module ir.
+Optimizing module imm_ext.
+Optimizing module regfile.
+<suppressed ~3 debug messages>
+Optimizing module alu.
+<suppressed ~1 debug messages>
+Optimizing module branch_comp.
+<suppressed ~1 debug messages>
+Optimizing module lsu.
+<suppressed ~5 debug messages>
+Optimizing module multiplier.
+<suppressed ~1 debug messages>
+Optimizing module crc.
+<suppressed ~112 debug messages>
+Optimizing module $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.
+<suppressed ~6 debug messages>
+Optimizing module $paramod$0cb4403844cdde1f2cbbf8773616d69f7bc2c039\address_decoder.
+<suppressed ~2 debug messages>
+Optimizing module $paramod$0e890bfc4936d15e07164b55a0500e28ec03ff40\imem.
+<suppressed ~2 debug messages>
+Optimizing module $paramod\dmem\WORDS=s32'00000000000000000000000100000000.
+<suppressed ~2 debug messages>
+Optimizing module $paramod$fe43f2d4adeda9bb2c8378686f45d1c88dcec862\riscv_top.
+Optimizing module control_unit.
+<suppressed ~1 debug messages>
+
+23. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\decoder\EXPERIMENTAL_XICRC=1'1.
+Deleting now unused module pc.
+Deleting now unused module ir.
+Deleting now unused module imm_ext.
+Deleting now unused module regfile.
+Deleting now unused module alu.
+Deleting now unused module branch_comp.
+Deleting now unused module lsu.
+Deleting now unused module multiplier.
+Deleting now unused module crc.
+Deleting now unused module $paramod\riscv_core\EXPERIMENTAL_XICRC=1'1.
+Deleting now unused module $paramod$0cb4403844cdde1f2cbbf8773616d69f7bc2c039\address_decoder.
+Deleting now unused module $paramod$0e890bfc4936d15e07164b55a0500e28ec03ff40\imem.
+Deleting now unused module $paramod\dmem\WORDS=s32'00000000000000000000000100000000.
+Deleting now unused module $paramod$fe43f2d4adeda9bb2c8378686f45d1c88dcec862\riscv_top.
+Deleting now unused module control_unit.
+<suppressed ~16 debug messages>
+
+24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \cmos_stage2..
+Removed 79 unused cells and 788 unused wires.
+<suppressed ~224 debug messages>

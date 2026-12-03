@@ -1,0 +1,1 @@
+$ iverilog -g2012 -DSTAGE2_NETLIST -s tb_stage2 -o build/tb_stage2_netlist build/stage2_netlist.v tb/integration/tb_stage2.sv

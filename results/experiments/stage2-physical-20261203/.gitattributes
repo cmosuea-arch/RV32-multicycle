@@ -1,0 +1,2 @@
+# Preserve os bytes da rodada para que o SHA-256 também confira em clones Windows.
+** -text

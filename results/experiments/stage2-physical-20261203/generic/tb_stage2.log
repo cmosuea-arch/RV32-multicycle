@@ -1,0 +1,4 @@
+$ vvp /home/dgbot/eda/uniccass-icdesign-tools/shared_xserver/RV32-multicycle/build/tb_stage2
+PASS stage2 negative: official failure path, incorrect loop, illegal instruction
+PASS stage2: two official boots, 1026 cycles each, x4 and terminal loop verified by pins
+/home/dgbot/eda/uniccass-icdesign-tools/shared_xserver/RV32-multicycle/tb/integration/tb_stage2.sv:87: $finish called at 31546000 (1ps)

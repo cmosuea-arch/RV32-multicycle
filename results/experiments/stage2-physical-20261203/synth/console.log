@@ -1,0 +1,124 @@
+PDK set to sky130A
+[13:08:24] INFO     Starting a new run of the 'Classic' flow with    flow.py:654
+                    the tag 'run'.                                              
+[13:08:24] INFO     Starting…                                  sequential.py:339
+──────────────────────────────── Verilator Lint ────────────────────────────────
+────────────────────────── Lint Timing Errors Checker ──────────────────────────
+[13:08:25] INFO     Check for Lint Timing Errors clear.           checker.py:412
+───────────────────────────── Lint Errors Checker ──────────────────────────────
+[13:08:25] INFO     Check for Lint errors clear.                  checker.py:131
+──────────────────────────── Lint Warnings Checker ─────────────────────────────
+[13:08:25] INFO     Check for Lint warnings clear.                checker.py:131
+───────────────────────────── Generate JSON Header ─────────────────────────────
+────────────────────────────────── Synthesis ───────────────────────────────────
+──────────────────────────── Unmapped Cells Checker ────────────────────────────
+[13:09:18] INFO     Check for Unmapped Yosys instances clear.     checker.py:131
+────────────────────────────── Yosys Synth Checks ──────────────────────────────
+[13:09:18] INFO     Check for Yosys check errors clear.           checker.py:131
+─────────────────────── Netlist Assign Statement Checker ───────────────────────
+[13:09:18] INFO     Skipping step 'Check SDC Files'…           sequential.py:370
+[13:09:18] INFO     Skipping step 'Check Macro Instances'…     sequential.py:370
+[13:09:18] INFO     Skipping step 'STA (Pre-PnR)'…             sequential.py:370
+[13:09:18] INFO     Skipping step 'Floorplan Init'…            sequential.py:370
+[13:09:18] INFO     Skipping step 'Dump RC Values'…            sequential.py:370
+[13:09:18] INFO     Skipping step 'Check Antenna Properties of sequential.py:370
+                    Macros Pins in Their LEF Views'…                            
+[13:09:18] INFO     Skipping step 'Set Power Connections'…     sequential.py:370
+[13:09:18] INFO     Skipping step 'Manual Macro Placement'…    sequential.py:370
+[13:09:18] INFO     Skipping step 'Cut Rows'…                  sequential.py:370
+[13:09:18] INFO     Skipping step 'Tap/Decap Insertion'…       sequential.py:370
+[13:09:18] INFO     Skipping step 'Add PDN obstructions'…      sequential.py:370
+[13:09:18] INFO     Skipping step 'Generate PDN'…              sequential.py:370
+[13:09:18] INFO     Skipping step 'Remove PDN obstructions'…   sequential.py:370
+[13:09:18] INFO     Skipping step 'Add Obstructions'…          sequential.py:370
+[13:09:18] INFO     Skipping step 'Global Placement Skip IO'…  sequential.py:370
+[13:09:18] INFO     Skipping step 'I/O Placement'…             sequential.py:370
+[13:09:18] INFO     Skipping step 'Custom I/O Placement'…      sequential.py:370
+[13:09:18] INFO     Skipping step 'Apply DEF Template'…        sequential.py:370
+[13:09:18] INFO     Skipping step 'Global Placement'…          sequential.py:370
+[13:09:18] INFO     Skipping step 'Write Verilog Header'…      sequential.py:370
+[13:09:18] INFO     Skipping step 'Power Grid Violation        sequential.py:370
+                    Checker'…                                                   
+[13:09:18] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[13:09:18] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:370
+                    Placement)'…                                                
+[13:09:18] INFO     Skipping step 'Manual Global Placement'…   sequential.py:370
+[13:09:18] INFO     Skipping step 'Detailed Placement'…        sequential.py:370
+[13:09:18] INFO     Skipping step 'Clock Tree Synthesis'…      sequential.py:370
+[13:09:18] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[13:09:18] INFO     Skipping step 'Resizer Timing              sequential.py:370
+                    Optimizations (Post-Clock Tree                              
+                    Synthesis)'…                                                
+[13:09:18] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[13:09:18] INFO     Skipping step 'Global Routing'…            sequential.py:370
+[13:09:18] INFO     Skipping step 'Check Antennas'…            sequential.py:370
+[13:09:18] INFO     Gating variable for step                   sequential.py:362
+                    'OpenROAD.RepairDesignPostGRT' set to                       
+                    'False'- the step will be skipped.                          
+[13:09:18] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:370
+                    Routing)'…                                                  
+[13:09:18] INFO     Skipping step 'Diodes on Ports'…           sequential.py:370
+[13:09:18] INFO     Gating variable for step                   sequential.py:362
+                    'Odb.HeuristicDiodeInsertion' set to                        
+                    'False'- the step will be skipped.                          
+[13:09:18] INFO     Skipping step 'Heuristic Diode Insertion'… sequential.py:370
+[13:09:18] INFO     Skipping step 'Antenna Repair'…            sequential.py:370
+[13:09:18] INFO     Gating variable for step                   sequential.py:362
+                    'OpenROAD.ResizerTimingPostGRT' set to                      
+                    'False'- the step will be skipped.                          
+[13:09:18] INFO     Skipping step 'Resizer Timing              sequential.py:370
+                    Optimizations (Post-Global Routing)'…                       
+[13:09:18] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[13:09:18] INFO     Skipping step 'Detailed Routing'…          sequential.py:370
+[13:09:18] INFO     Skipping step 'Remove Obstructions'…       sequential.py:370
+[13:09:18] INFO     Skipping step 'Check Antennas'…            sequential.py:370
+[13:09:18] INFO     Skipping step 'Routing DRC Checker'…       sequential.py:370
+[13:09:18] INFO     Skipping step 'Report Disconnected Pins'…  sequential.py:370
+[13:09:18] INFO     Skipping step 'Disconnected Pins Checker'… sequential.py:370
+[13:09:18] INFO     Skipping step 'Report Wire Length'…        sequential.py:370
+[13:09:18] INFO     Skipping step 'Wire Length Threshold       sequential.py:370
+                    Checker'…                                                   
+[13:09:18] INFO     Skipping step 'Fill Insertion'…            sequential.py:370
+[13:09:18] INFO     Skipping step 'Generate Cell Frequency     sequential.py:370
+                    Tables'…                                                    
+[13:09:18] INFO     Skipping step 'Parasitics (RC)             sequential.py:370
+                    Extraction'…                                                
+[13:09:18] INFO     Skipping step 'STA (Post-PnR)'…            sequential.py:370
+[13:09:18] INFO     Skipping step 'IR Drop Report'…            sequential.py:370
+[13:09:18] INFO     Skipping step 'GDSII Stream Out (Magic)'…  sequential.py:370
+[13:09:18] INFO     Skipping step 'GDSII Stream Out            sequential.py:370
+                    (KLayout)'…                                                 
+[13:09:18] INFO     Skipping step 'Render Image (w/ KLayout)'… sequential.py:370
+[13:09:18] INFO     Skipping step 'Write LEF (Magic)'…         sequential.py:370
+[13:09:18] INFO     Skipping step 'Check Antenna Properties of sequential.py:370
+                    Pins in The Generated Design LEF view'…                     
+[13:09:18] INFO     Skipping step 'KLayout vs. Magic XOR'…     sequential.py:370
+[13:09:18] INFO     Skipping step 'XOR Difference Checker'…    sequential.py:370
+[13:09:18] INFO     Skipping step 'DRC'…                       sequential.py:370
+[13:09:18] INFO     Skipping step 'Design Rule Check           sequential.py:370
+                    (KLayout)'…                                                 
+[13:09:18] INFO     Skipping step 'Magic DRC Checker'…         sequential.py:370
+[13:09:18] INFO     Skipping step 'KLayout DRC Checker'…       sequential.py:370
+[13:09:18] INFO     Skipping step 'SPICE Extraction'…          sequential.py:370
+[13:09:18] INFO     Skipping step 'Illegal Overlap Checker'…   sequential.py:370
+[13:09:18] INFO     Skipping step 'Netgen LVS'…                sequential.py:370
+[13:09:18] INFO     Skipping step 'LVS Error Checker'…         sequential.py:370
+[13:09:18] INFO     Gating variable for step 'Yosys.EQY' set   sequential.py:362
+                    to 'False'- the step will be skipped.                       
+[13:09:18] INFO     Skipping step 'Equivalence Check'…         sequential.py:370
+[13:09:18] INFO     Skipping step 'Setup Timing Violations     sequential.py:370
+                    Checker'…                                                   
+[13:09:18] INFO     Skipping step 'Hold Timing Violations      sequential.py:370
+                    Checker'…                                                   
+[13:09:18] INFO     Skipping step 'Max Slew Violations         sequential.py:370
+                    Checker'…                                                   
+[13:09:18] INFO     Skipping step 'Max Cap Violations          sequential.py:370
+                    Checker'…                                                   
+[13:09:18] INFO     Skipping step 'Report Manufacturability'…  sequential.py:370
+[13:09:18] INFO     Saving views to                                 state.py:209
+                    '/home/designer/shared/cmos-riscv/build/openlan             
+                    e-stage2/20261203T130822983445Z/design/runs/run             
+                    /final'…                                                    
+[13:09:18] INFO     Flow complete.                             sequential.py:413
+
+

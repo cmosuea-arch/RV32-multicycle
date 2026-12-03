@@ -1,0 +1,3 @@
+$ vvp build/tb_stage2_netlist
+PASS stage2: two official boots, 1026 cycles each, x4 and terminal loop verified by pins
+tb/integration/tb_stage2.sv:87: $finish called at 20786000 (1ps)

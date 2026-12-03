@@ -1,0 +1,4 @@
+.venv/bin/python scripts/synth/simple.py --design stage2
+PASS stage2: two official boots, 1026 cycles each, x4 and terminal loop verified by pins
+tb/integration/tb_stage2.sv:87: $finish called at 20786000 (1ps)
+PASS stage2 synthesis: 33751 generic cells, mapped memories, no register init

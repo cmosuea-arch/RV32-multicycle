@@ -1,0 +1,4 @@
+.venv/bin/python scripts/regression/run.py --test tb_stage2
+PASS stage2 negative: official failure path, incorrect loop, illegal instruction
+PASS stage2: two official boots, 1026 cycles each, x4 and terminal loop verified by pins
+PASS regression: 1 testbenches

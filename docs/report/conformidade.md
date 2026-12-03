@@ -25,13 +25,13 @@ geral ou retificações que não estejam nesse arquivo.
 | R06 | §4, p. 3 | Explicação de cada módulo desenvolvido | §§4.1–4.2 | 17 módulos descritos, incluindo tops e experimento |
 | R07 | §4, p. 3 | Diagrama por módulo feito no ChipInventor | §§4.1–4.2 | F02–F18 pendentes, sob responsabilidade de outro colaborador |
 | R08 | §4, p. 3 | Testbenches individuais | §4 e código da entrega | 14 unitários e 19 integrações identificados; anexar todo o código no pacote |
-| R09 | §5, p. 4 | Área total e densidade após fluxo OpenLane | §5 | Pendentes; células genéricas não preenchem área física |
-| R10 | §5, p. 4 | Imagem do GDSII final | §5 | F19 pendente; GDS do exemplo da ferramenta não serve como resultado do processador |
+| R09 | §5, p. 4 | Área total e densidade após fluxo OpenLane | §5 | Die de 1,64424 mm² e ocupação de 50,27% na rodada de 03/12 |
+| R10 | §5, p. 4 | Imagem do GDSII final | §5 | A rodada de 03/12 exportou GDSII e ficou pendente por hold. F19 de submissão pendente |
 | R11 | §6, p. 4 | Waveforms comprovando execução do firmware de validação | §6 | F21 oficial no PDF; F20-A/B próprios preservados no repositório |
 | R12 | §6, p. 4 | Logs do TB mostrando conclusão sem erros | §6 | Execução oficial de 27/10: x4=0, 252 commits/1026 ciclos, log/VCD/hashes |
 | R13 | §7, p. 4 | Vídeo de 5–7 min no YouTube cobrindo os seis temas indicados | Entregável separado | Pendente |
-| R14 | §8, p. 4 | Relatório PDF contendo tópicos 1–6, máximo 20 páginas | PDF preliminar | Formato e tópicos presentes; 12 páginas; oito disponíveis para diagramas/resultados; conteúdo final incompleto |
-| R15 | §9, p. 4 | Relatório, GDSII, GL, config.json e todo o código, incluindo TBs | Pacote de submissão | Código existente; PDF preliminar; resultados físicos ausentes |
+| R14 | §8, p. 4 | Relatório PDF contendo tópicos 1–6, máximo 20 páginas | PDF preliminar | Tópicos presentes na v0.8. Diagramas e revisão de submissão pendentes |
+| R15 | §9, p. 4 | Relatório, GDSII, GL, config.json e todo o código, incluindo TBs | Pacote de submissão | A rodada de 03/12 arquiva GDSII, GL e configuração. O PDF é preliminar e hold segue pendente |
 
 O guia menciona a GL em `results/final/verilog/gl`. Verificar a localização
 equivalente na versão do fluxo usada e separar o arquivo correto da execução
@@ -105,7 +105,8 @@ a ponto de comprometer a leitura para manter a contagem.
 - [ ] Conferir tabelas ISA com o RTL final, testes e firmware oficial.
 - [x] Incorporar datapath/controle da versão atual (três painéis, revisados em 17/10/2026).
 - [ ] Rever as figuras após mudanças de RTL e incorporar diagramas ChipInventor de cada módulo.
-- [ ] Preencher área/densidade e inserir imagem do GDSII do processador.
+- [x] Registrar área e densidade medidas na rodada de 03/12.
+- [ ] Fechar hold e inserir imagem do GDSII de submissão.
 - [x] Incluir waveform de término/log do firmware próprio e arquivar boot, VCD e hashes (17/10/2026).
 - [x] Incluir waveform e logs oficiais: simulação RTL completa em 27/10, sem declaração de timing físico.
 - [ ] Vincular relatório, RTL, testes, firmware e resultados físicos ao commit de entrega.

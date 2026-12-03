@@ -12,9 +12,11 @@ aposentadorias e 1026 ciclos; [logs/VCD e figura](results/experiments/isa-47-202
 estão arquivados com hashes. O zero inicial de x4 não é aceito como sucesso.
 
 FENCE, ECALL e EBREAK foram implementadas e verificadas sob o
-[contrato de execução CMOS](docs/architecture/system.md). A interface final e
-os resultados físicos continuam pendentes. O `cmos_stage2` já integra o core,
-a imagem oficial e as memórias da rodada física. [Comandos e logs da Fase 2](openlane/cmos_stage2/README.md).
+[contrato de execução CMOS](docs/architecture/system.md). O `cmos_stage2` integra
+o core, a imagem oficial e as memórias da rodada física. A interface final da
+submissão depende da confirmação sobre GPIO e serial.
+[Resultados da rodada no NUC](results/experiments/stage2-physical-20261203/README.md).
+[Comandos da Fase 2](openlane/cmos_stage2/README.md).
 Consulte [o estado detalhado](docs/status.md) e
 [as definições restantes](docs/architecture/official_questions.md).
 A origem do firmware está fixada por [revisão e SHA-256](firmware/official/source.json).

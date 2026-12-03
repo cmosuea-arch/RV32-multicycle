@@ -4,14 +4,14 @@
 - [Prévia PDF](relatorio-preliminar.pdf): versão preliminar, não pronta para submissão.
 - [Conferência dos requisitos](conformidade.md): exigência, página de origem e pendência.
 
+**Versão 0.8, 03/12.** A seção 5 reúne as medições e os artefatos do
+`cmos_stage2` em SKY130A, vinculados ao RTL `b161d64` e à ROM oficial.
+[Relatório da rodada e arquivos](../../results/experiments/stage2-physical-20261203/README.md).
+
 **Versão 0.7, 27/10:** 47/47 sob o EEI CMOS, 33 TBs/lint e firmware
 oficial PASS. O PDF inclui a figura F21 real, conferida com log/VCD, mantendo
 12 páginas e espaço para diagramas/resultados físicos.
 [Evidências da rodada](../../results/experiments/isa-47-20261027/README.md).
-A síntese da nova versão não foi executada, conforme orientação do usuário.
-Em 01/12, o `cmos_stage2` foi preparado para produzir os resultados da seção 5.
-Use o mesmo diretório de rodada para associar área, densidade, timing, verificações
-e layout ao commit e à configuração. [Comandos e evidências para o relatório](../../openlane/cmos_stage2/README.md).
 Os comentários e as aulas receberam uma
 [revisão editorial posterior](../../results/experiments/documentation-20261027/README.md),
 sem alterar a implementação, as figuras ou o PDF v0.7. O guia detalhado para
@@ -110,7 +110,6 @@ texto/figuras. A quantidade acima não garante encaixe de imagens ainda não
 recebidas. Evitar repetir a descrição do módulo na legenda.
 
 Na revisão 0.6 houve correção do CRC, nova regressão e execução oficial no RTL.
-A síntese e o fluxo físico continuam reservados ao usuário.
 
 As figuras F20-A/B e seus logs/VCD/hashes estão em
 [results/experiments/firmware-wave](../../results/experiments/firmware-wave/README.md).
