@@ -96,7 +96,7 @@ make official-run
 `tb_isa` é a verificação integrada mais abrangente. `tb_firmware` usa o firmware
 próprio e a assinatura `0x600dc0de`; ele não substitui o firmware oficial.
 
-Para executar os 19 testbenches de integração em uma chamada:
+Para executar os 20 testbenches de integração em uma chamada:
 
 ```sh
 make integration
@@ -147,7 +147,7 @@ make regression
 git status --short
 ```
 
-`make regression` recompõe vetores e firmware, executa os 33 testbenches, roda
+`make regression` recompõe vetores e firmware, executa os 34 testbenches, roda
 lint, atualiza a matriz de cobertura e grava hashes em
 `results/logs/regression.json`. Somente esse resultado completo deve ser usado
 como evidência de fechamento.
@@ -188,7 +188,7 @@ python3 -m json.tool results/logs/simple_synth.json
 ```
 
 Gera `build/simple_netlist.v` com Yosys e simula dois boots nessa netlist.
-O resumo deve registrar status/simulação PASS. A execução é adicional aos 33 TBs;
+O resumo deve registrar status/simulação PASS. A execução é adicional aos 34 TBs;
 não envolve PDK, timing físico ou GDSII. Tutorial e comandos manuais:
 [aula 7](../labs/rtl-to-gds/07-sintese.md); consulta: [synthesis.md](synthesis.md).
 

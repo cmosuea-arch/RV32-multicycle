@@ -66,8 +66,9 @@ Execute os comandos da tabela, de cima para baixo, na raiz do projeto:
 | `make tb TB=tb_core_crc` | trace Xicrc oficial, dependências e armazenamento |
 | `make simple-system` | sistema pequeno: firmware com CRC, reset, sucesso e falha |
 | `make official-run` | imagem oficial, 44 tipos, x4 final e loop de término |
+| `make stage2-rtl` | imagem oficial no top da rodada física, com dois boots observados por pinos |
 
-Com `tb_rf_alu`, são os 19 testes da suíte. Antes da primeira execução oficial,
+Com `tb_rf_alu`, são os 20 testes da suíte. Antes da primeira execução oficial,
 use `make official-fetch` para obter a imagem fixada por SHA-256. Depois,
 `make integration` executa todos em ordem alfabética e prepara entradas offline.
 
@@ -108,7 +109,7 @@ verifica boot, reset, assinatura ruim e instrução inválida. A baseline contin
 47/47 sob o EEI CMOS, com o CRC validado conforme [contrato oficial](../../docs/architecture/crc.md).
 
 O sistema já testado será a entrada da [aula de síntese](07-sintese.md).
-O teste da netlist é adicional às 19 integrações RTL.
+O teste da netlist é adicional às 20 integrações RTL.
 
 ## FENCE e pedidos de trap
 

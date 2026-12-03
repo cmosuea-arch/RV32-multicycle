@@ -18,6 +18,57 @@ da síntese, a netlist produzida, o teste que a verifica e o relatório da rodad
 | [tb_simple_netlist.sv](../../scripts/synth/tb_simple_netlist.sv) | verifica a netlist observando seus pinos |
 | [Makefile](../../Makefile) | organiza essas chamadas em alvos |
 
+## Fase 2 em uma máquina nova
+
+Para gerar os resultados da competição, use o top [`cmos_stage2`](../../docs/modules/cmos_stage2.md) com o firmware oficial. Execute esta etapa no terminal Ubuntu 24.04, nativo ou WSL2, na raiz do projeto. No WSL2, mantenha o clone dentro do sistema de arquivos Linux, por exemplo em `~/RV32-multicycle`. A síntese genérica usa as ferramentas instaladas nesse terminal. O Docker entra na [aula 8](08-introducao-openlane.md#fluxo-físico-da-fase-2).
+
+### 1. Transferir a revisão da Fase 2
+
+Para reproduzir a revisão local de 3 de dezembro de 2026, copie `stage2-maquina-nova-20261203.patch` para o diretório pessoal da máquina de destino. O patch contém as alterações da Fase 2 sobre o commit indicado abaixo. Em um clone que já contém o top, a configuração e os alvos `stage2-*`, prossiga com a instalação.
+
+```bash
+cd ~
+git clone https://github.com/cmosuea-arch/RV32-multicycle.git
+cd RV32-multicycle
+git switch --detach f8dcbe10cbf46a0e442684b77752b9869c749047
+git apply --check "$HOME/stage2-maquina-nova-20261203.patch" && git apply "$HOME/stage2-maquina-nova-20261203.patch"
+git status --short
+```
+
+O `git status` mostra as mudanças aplicadas sobre o commit de base. O Git é necessário para o clone. A instalação abaixo recria as dependências locais e o firmware é recuperado a partir da revisão fixada. [Instalação e plataformas suportadas](../../docs/setup.md)
+
+### 2. Instalar, testar e sintetizar
+
+Execute um comando por vez no mesmo terminal e avance após cada sucesso.
+
+```bash
+bash scripts/setup/install.sh
+make -n stage2-synth stage2-openlane-synth stage2-openlane
+mkdir -p results/logs
+set -o pipefail
+make doctor 2>&1 | tee results/logs/stage2-doctor-terminal.log
+make official-fetch 2>&1 | tee results/logs/stage2-official-fetch-terminal.log
+make regression 2>&1 | tee results/logs/stage2-regression-terminal.log
+make stage2-rtl 2>&1 | tee results/logs/stage2-rtl-terminal.log
+make stage2-synth 2>&1 | tee results/logs/stage2-synth-terminal.log
+```
+
+| Comando | Resultado esperado |
+|---|---|
+| `make doctor` | ferramentas disponíveis e compilador aceitando `rv32i_zmmul` com `ilp32` |
+| `make official-fetch` | `READY official image` e `build/official.hex` |
+| `make regression` | `PASS regression: 34 testbenches`, lint PASS e cobertura 47/47 |
+| `make stage2-rtl` | `PASS stage2` com dois boots do firmware oficial |
+| `make stage2-synth` | `PASS stage2` na netlist e `PASS stage2 synthesis` |
+
+```bash
+cat results/logs/stage2_netlist.log
+python3 -m json.tool results/logs/stage2_synth.json
+ls -lh build/official.hex build/stage2_netlist.v build/stage2_netlist.json
+```
+
+Confira `status: PASS`, `netlist_simulation: PASS` e `top: cmos_stage2`. O executor da aula 8 confere os hashes desse manifesto contra as entradas atuais. Execute `make stage2-synth` novamente se mudar o RTL ou a ROM, ou se forem removidas as saídas genéricas. Preserve `results/logs/stage2_synth.json`, `stage2_netlist.log` e `stage2_synth.log` para o relatório. [Comandos de mapeamento, floorplan e fluxo físico](08-introducao-openlane.md#fluxo-físico-da-fase-2)
+
 ## O que entra e o que sai
 
 Na simulação RTL, o simulador interpreta os módulos originais. Na síntese,
@@ -63,7 +114,8 @@ assinatura incorreta e instrução inválida. O CRC usado aqui segue o
 [contrato oficial Xicrc](../../docs/architecture/crc.md).
 
 Para fechar uma alteração funcional antes de sintetizar, use também
-`make regression`: são 33 TBs e lint. Fazer esta aula não exige reescrever os módulos.
+`make regression`: são 34 TBs e lint. Fazer esta aula não exige reescrever os módulos.
+Para sintetizar o top que usa o firmware oficial, use a [seção da Fase 2](#fase-2-em-uma-máquina-nova).
 
 ## Execução automática
 

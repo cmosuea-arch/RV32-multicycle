@@ -35,6 +35,9 @@ Referências a páginas físicas de `Champion-chip-guia-fase-2.pdf` (arquivo de 
 4. **Top físico — pp.9–10.** A figura mostra UART/GPIO, enquanto a tabela de
    portas lista apenas clock/reset. Confirmar interface exigida, periféricos,
    mapa de registradores e contratos elétricos/lógicos antes do top de submissão.
+   Em 01/12, a rodada física foi preparada com clock/reset e observação de
+   término pelos pinos do `cmos_stage2`. O contrato CMOS registra as escolhas
+   de ROM e RAM, a prova RTL e o limite da interface. [Contrato do top](../modules/cmos_stage2.md).
 
 Consulta pública feita em 2026-09-11 com termos ChampionCHIP/ChipInventor/Xicrc/
 firmware não encontrou complemento oficial. Isso não prova inexistência de

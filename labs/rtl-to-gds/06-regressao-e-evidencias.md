@@ -20,7 +20,7 @@ git status --short
 ```
 
 O smoke deve informar quatro bancadas aprovadas. A regressão completa deve informar
-33 testbenches, lint PASS, firmware próprio com assinatura `600dc0de` e cobertura
+34 testbenches, lint PASS, firmware próprio com assinatura `600dc0de` e cobertura
 47/47. Se qualquer etapa falhar, investigue antes de aceitar a rodada.
 
 ## Leia as evidências

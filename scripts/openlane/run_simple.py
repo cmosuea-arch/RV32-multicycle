@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Executa o simple_system experimental em entradas congeladas no Docker."""
+"""Executa o fluxo do laboratório ou da Fase 2 com entradas congeladas."""
 import argparse
 from datetime import datetime, timezone
 import hashlib
@@ -12,6 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = Path('openlane/simple_system/config.json')
+STAGE2_CONFIG = Path('openlane/cmos_stage2/config.json')
 MOUNT = Path('/home/designer/shared/cmos-riscv')
 STAGES = {'synth': 'Checker.NetlistAssignStatements',
           'floorplan': 'OpenROAD.Floorplan', 'full': None}
@@ -23,23 +24,28 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def prepare():
+def prepare(design_name='simple'):
+    stage2 = design_name == 'stage2'
+    config_path = STAGE2_CONFIG if stage2 else CONFIG
+    rom = Path('build/official.hex' if stage2 else 'build/simple.hex')
     # Exige a síntese genérica e os dois boots da MESMA ROM/RTL antes de mapear no PDK.
-    proof_path = ROOT / 'results/logs/simple_synth.json'
+    proof_path = ROOT / f'results/logs/{design_name}_synth.json'
     if not proof_path.is_file():
-        raise RuntimeError('Execute make simple-synth antes de iniciar o fluxo físico.')
+        raise RuntimeError(f'Execute make {design_name}-synth antes de iniciar o fluxo físico.')
     proof = json.loads(proof_path.read_text())
     if proof.get('status') != 'PASS' or proof.get('netlist_simulation') != 'PASS':
         raise RuntimeError('A síntese genérica/netlist anterior não possui PASS.')
     if not isinstance(proof.get('sha256'), dict) or not proof['sha256']:
-        raise RuntimeError('Manifesto genérico incompleto; execute make simple-synth.')
+        raise RuntimeError(f'Manifesto genérico incompleto. Execute make {design_name}-synth.')
     for name, expected in proof['sha256'].items():
         path = ROOT / name
         if not path.is_file() or sha256(path) != expected:
-            raise RuntimeError(f'Evidência desatualizada: {name}; execute make simple-synth.')
-    config = json.loads((ROOT / CONFIG).read_text())
+            raise RuntimeError(f'Evidência desatualizada: {name}. Execute make {design_name}-synth.')
+    config = json.loads((ROOT / config_path).read_text())
+    if stage2 and (proof.get('top') != 'cmos_stage2' or config.get('DESIGN_NAME') != 'cmos_stage2'):
+        raise RuntimeError('A configuração e a síntese genérica da Fase 2 devem usar cmos_stage2.')
     # Copia apenas os arquivos usados. O run não depende de edições posteriores no RTL.
-    sources = [CONFIG, Path('build/simple.hex')]
+    sources = [config_path, rom]
     for key in ('VERILOG_FILES', 'PNR_SDC_FILE', 'SIGNOFF_SDC_FILE'):
         values = config[key] if isinstance(config[key], list) else [config[key]]
         for value in values:
@@ -49,11 +55,11 @@ def prepare():
             if name.is_absolute() or '..' in name.parts:
                 raise RuntimeError(f'Caminho fora do projeto: {name}')
             sources.append(name)
-    required = {'build/simple.hex', *(str(name) for name in sources if name.suffix == '.sv')}
+    required = {str(rom), *(str(name) for name in sources if name.suffix == '.sv')}
     if not required.issubset(proof.get('sha256', {})):
-        raise RuntimeError('Manifesto genérico incompleto; execute make simple-synth.')
+        raise RuntimeError(f'Manifesto genérico incompleto. Execute make {design_name}-synth.')
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
-    work = ROOT / 'build/openlane-simple' / stamp
+    work = ROOT / f'build/openlane-{design_name}' / stamp
     design = work / 'design'
     design.mkdir(parents=True)
     hashes = {}
@@ -66,14 +72,17 @@ def prepare():
             raise RuntimeError(f'Fonte mudou durante a cópia: {name}')
     # O Yosys roda em outro diretório: a ROM usa um caminho absoluto DENTRO da montagem.
     container_design = MOUNT / design.relative_to(ROOT)
-    config['SYNTH_PARAMETERS'] = [f'ROM_FILE="{container_design / "build/simple.hex"}"']
-    (design / CONFIG).write_text(json.dumps(config, indent=2) + '\n')
+    config['SYNTH_PARAMETERS'] = [f'ROM_FILE="{container_design / rom}"']
+    (design / config_path).write_text(json.dumps(config, indent=2) + '\n')
+    if stage2:
+        shutil.copyfile(proof_path, work / 'stage2_synth.json')
     return work, container_design, hashes
 
 
 def main():
     # Preflight e cópia vêm antes do Docker; o fluxo só usa as entradas congeladas.
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--design', choices=('simple', 'stage2'), default='simple')
     parser.add_argument('--stage', choices=STAGES, default='synth')
     parser.add_argument('--jobs', type=int, default=2)
     args = parser.parse_args()
@@ -81,8 +90,13 @@ def main():
         parser.error('--jobs deve ser positivo')
     logs = ROOT / 'results/logs'
     logs.mkdir(parents=True, exist_ok=True)
-    report_path = logs / 'simple_openlane.json'
-    summary = {'status': 'RUNNING', 'scope': 'experimental simple_system; own firmware; official Xicrc contract',
+    stage2 = args.design == 'stage2'
+    config = STAGE2_CONFIG if stage2 else CONFIG
+    report_path = logs / f'{args.design}_openlane.json'
+    summary = {'status': 'RUNNING',
+               'top': 'cmos_stage2' if stage2 else 'simple_system',
+               'scope': 'Phase 2 physical candidate with pinned official firmware' if stage2
+                        else 'experimental simple_system; own firmware; official Xicrc contract',
                'stage_requested': args.stage, 'stop_after': STAGES[args.stage],
                'utc': datetime.now(timezone.utc).isoformat(),
                'responsible': os.environ.get('USER', 'unknown'),
@@ -92,9 +106,13 @@ def main():
     work = None
     try:
         report_path.write_text(json.dumps(summary, indent=2) + '\n')
-        work, design, hashes = prepare()
+        work, design, hashes = prepare(args.design)
         summary.update(work=str(work.relative_to(ROOT)), source_sha256=hashes,
-                       resolved_config_sha256=sha256(work / 'design' / CONFIG))
+                       resolved_config_sha256=sha256(work / 'design' / config))
+        if stage2:
+            generic_proof = work / 'stage2_synth.json'
+            summary['generic_synthesis_sha256'] = sha256(generic_proof)
+            summary['firmware'] = json.loads(generic_proof.read_text()).get('firmware')
         commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT,
                                 capture_output=True, text=True)
         summary['base_commit'] = commit.stdout.strip() if commit.returncode == 0 else None
@@ -110,7 +128,7 @@ def main():
                    '--hide-progress-bar', '--log-level', 'INFO']
         if STAGES[args.stage]:
             command += ['--to', STAGES[args.stage]]
-        command += [str(design / CONFIG)]
+        command += [str(design / config)]
         summary['command'] = command
         report_path.write_text(json.dumps(summary, indent=2) + '\n')
         print(f'Entradas e resultados isolados: {work.relative_to(ROOT)}', flush=True)
@@ -124,10 +142,25 @@ def main():
                 output.flush()
             if process.wait():
                 raise RuntimeError(f'LibreLane falhou; consulte {work.relative_to(ROOT)}/console.log')
-        final = work / 'design/runs/run/final/metrics.json'
-        summary['metrics'] = json.loads(final.read_text()) if final.is_file() else {}
+        final_dir = work / 'design/runs/run/final'
+        metrics_path = final_dir / 'metrics.json'
+        summary['metrics'] = json.loads(metrics_path.read_text()) if metrics_path.is_file() else {}
+        if stage2:
+            summary['final_artifacts'] = {
+                str(path.relative_to(work)): sha256(path)
+                for path in sorted(final_dir.rglob('*'))
+                if path.is_file() and path.name.endswith(('.gds', '.gds.gz', '.nl.v', 'metrics.json'))
+            }
+            if args.stage == 'full':
+                gds = any(Path(name).name.endswith(('.gds', '.gds.gz'))
+                          for name in summary['final_artifacts'])
+                netlist = any(Path(name).name.endswith('.nl.v')
+                              for name in summary['final_artifacts'])
+                if not (gds and netlist and summary['metrics']):
+                    raise RuntimeError('A rodada completa não exportou GDSII, netlist ou métricas. '
+                                       f'Confira {work.relative_to(ROOT)}/console.log.')
         summary['status'] = 'PASS'
-        print(f'PASS fluxo experimental: etapa {args.stage}; confira métricas e limites do run.')
+        print(f'PASS fluxo {args.design}: etapa {args.stage}. Confira as métricas do run.')
     except (OSError, RuntimeError, ValueError) as error:
         summary.update(status='FAIL', error=str(error))
         raise

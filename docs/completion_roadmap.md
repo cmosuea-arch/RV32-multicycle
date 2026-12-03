@@ -1,6 +1,6 @@
 # Roteiro de conclusão e submissão
 
-Atualizado em **2026-10-27**. Acompanhamento da ordem acordada com a equipe.
+Atualizado em **2026-12-01**. Acompanhamento da ordem acordada com a equipe.
 Perfil atual: **47/47 (100%)**, CRC oficial e firmware publicado PASS em RTL.
 O fechamento oficial depende das definições registradas em
 [official_questions.md](architecture/official_questions.md).
@@ -10,11 +10,11 @@ O fechamento oficial depende das definições registradas em
 | 1 | Definições oficiais | CRC e término identificados; RV32I identifica FENCE/ECALL/EBREAK; EEI CMOS implementado; top final pendente |
 | 2 | CRC oficial, 44/47 | Concluído funcionalmente: unidade/core/ISA/firmware e regressão PASS |
 | 3 | Sistema/sincronização, até 47/47 | Concluído funcionalmente sob o [EEI CMOS](architecture/system.md): FENCE e traps precisos; 33 TBs/lint PASS |
-| 4 | Top final | Integração atual funcional; fechar pinos/periféricos/capacidades e implementação das memórias |
+| 4 | Top da rodada física | `cmos_stage2` funcional em RTL, com ROM oficial de 2 KiB e RAM de 1 KiB. A interface de submissão ainda depende da confirmação sobre GPIO e serial |
 | 5 | Firmware oficial | PASS na revisão edc7d59: 252 aposentadorias/1026 ciclos, x4 e loop final; log/VCD/figura arquivados |
 | 6 | Congelamento RTL | Regressão final, evidências, cobertura e tag da versão de entrega |
 | 7 | Desenhos | Datapath+controle atuais prontos no relatório; diagramas ChipInventor com outro colaborador |
-| 8 | Fluxo físico | Configuração experimental preparada para execução manual; faltam rodada concluída, revisão e resultados finais |
+| 8 | Fluxo físico | Alvos `stage2-synth` e `stage2-openlane*` preparados para execução pelo usuário. [Comandos e logs](../openlane/cmos_stage2/README.md) |
 | 9 | Relatório final | v0.7 com 47/47 e execução oficial de 27/10; manter reserva de diagramas/resultados e completar autoria e resultados oficiais/físicos |
 | 10 | Vídeo | Produzir 5–7 minutos, disponibilizar no YouTube e conferir os seis temas do guia |
 | 11 | Submissão | Conferir regras atuais e reunir PDF, GDSII, GL, config.json, código/TBs e link do vídeo |

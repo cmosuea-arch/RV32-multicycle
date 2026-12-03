@@ -17,7 +17,7 @@ make wave
 O roteiro completo, incluindo execução individual e a ordem incremental, está
 em [testing_roadmap.md](testing_roadmap.md).
 
-`make regression` gera os vetores, compila os firmwares próprios, executa 33 TBs e faz
+`make regression` gera os vetores, compila os firmwares próprios, executa 34 TBs e faz
 lint. Falhas, timeouts (120 s por processo), qualquer diagnóstico de compilação
 e ausência de PASS interrompem o comando com código diferente de zero.
 `results/logs/regression.json` registra estado, testbenches, lint e SHA-256 de
@@ -47,6 +47,7 @@ Uma execução iniciada sem terminar conserva RUNNING; não é evidência PASS.
 | simple_system | 9 cenários de boot/reset/assinatura/fault; firmware exercita os três CRCs |
 | Sistema/sincronização | 512 FENCE, 256 ECALL e 256 EBREAK; PC/motivo, ordem, ausência de efeitos posteriores e reset |
 | Firmware oficial | 252 aposentadorias, 1026 ciclos, 16 CRCs e 44 tipos; x4 e três commits do loop final |
+| `cmos_stage2` | Dois boots da ROM oficial por pinos, reset, caminho de falha, loop errado e instrução ilegal |
 
 `make simple-synth` é uma checagem adicional, fora da regressão RTL: síntese
 genérica Yosys, memória mapeada, ausência de inicialização de registradores e
@@ -68,7 +69,9 @@ de memórias/CRC. Nenhuma supressão de latch, largura ou loop combinacional.
 
 ## Evidências
 
-Rodada atual: [47/47 e firmware oficial de 27/10](../results/experiments/isa-47-20261027/README.md).
+Rodada atual: [34 bancadas e top da Fase 2](../results/experiments/stage2-top-20261201/README.md).
+O [marco de 47/47 de 27/10](../results/experiments/isa-47-20261027/README.md)
+preserva a captura oficial e as evidências que acompanham a matriz publicada.
 O teste negativo com o CRC anterior permanece na rodada histórica CRC/firmware.
 A síntese genérica de referência abaixo é histórica, anterior à correção do CRC.
 

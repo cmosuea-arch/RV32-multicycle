@@ -27,7 +27,9 @@ o registro de saídas limpas descreve a preparação inicial da prática.
 | 5 | [Makefile](05-makefile.md) | explicar alvos, receitas, variáveis e os comandos disponíveis |
 | 6 | [Regressão e evidências](06-regressao-e-evidencias.md) | fechar uma rodada e interpretar logs, hashes e cobertura |
 | 7 | [Síntese](07-sintese.md) | gerar a netlist com Yosys, simulá-la e interpretar relatórios |
-| 8 | [Introdução ao OpenLane](08-introducao-openlane.md) | verificar o ambiente físico e preparar a próxima etapa |
+| 8 | [OpenLane](08-introducao-openlane.md) | verificar o ambiente, sintetizar para SKY130A e executar o fluxo até GDSII |
+
+Para gerar os resultados da competição em outra máquina, comece pela [Fase 2 na aula de síntese](07-sintese.md#fase-2-em-uma-máquina-nova) e siga a [rodada física da Fase 2](08-introducao-openlane.md#fluxo-físico-da-fase-2).
 
 ## Preparação
 
@@ -85,7 +87,7 @@ simula sua netlist. `make help` descreve todos os comandos.
 ## Alcance
 
 O perfil atual tem **47/47 instruções (100%)**. A regressão atual tem 14 TBs unitários
-e 19 de integração, incluindo Xicrc, firmware oficial e simple_system. O teste da netlist
+e 20 de integração, incluindo Xicrc, firmware oficial, simple_system e cmos_stage2. O teste da netlist
 é adicional, executado por `make simple-synth`. FENCE/ECALL/EBREAK passam sob o [EEI CMOS](../../docs/architecture/system.md);
 o top físico final tem [pendências registradas](../../docs/architecture/official_questions.md).
 O [simple_system](../../docs/modules/simple_system.md) já possui RTL, firmware,
@@ -103,7 +105,9 @@ comentários foram alinhados ao contrato atual. A
 [revisão editorial](../../results/experiments/documentation-20261027/README.md)
 confirmou receitas/lógica preservadas e 33 TBs/lint PASS em cópia isolada.
 
-A rodada atual registra [33 TBs/lint, 47/47 e firmware oficial PASS](../../results/experiments/isa-47-20261027/README.md).
+A rodada atual registra [34 TBs/lint, 47/47 e firmware oficial PASS](../../results/experiments/stage2-top-20261201/README.md).
+Os comandos da rodada física da entrega estão no
+[roteiro do cmos_stage2](../../openlane/cmos_stage2/README.md).
 O registro histórico de 13/10 do sistema experimental aprovou 31 TBs/lint,
 síntese genérica e dois boots na netlist: [rodada do simple_system](../../results/experiments/simple/README.md).
 O comando `make run` foi validado após a reorganização do Makefile, com assinatura

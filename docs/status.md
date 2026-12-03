@@ -1,4 +1,4 @@
-# Estado do projeto — 2026-10-27
+# Estado do projeto — 2026-12-01
 
 **47/47 instruções (100%)**, com Xicrc habilitado por padrão. Matriz:
 [coverage.md](isa/coverage.md) / [Excel](isa/coverage.xlsx).
@@ -6,6 +6,11 @@
 O projeto completo permanece NOT DONE: interface final, diagramas, resultados
 físicos e fechamento da entrega ainda faltam. Sistema/sincronização passa sob o
 [contrato EEI CMOS](architecture/system.md), sem arquitetura privilegiada.
+
+O top da rodada física é `cmos_stage2`, com clock/reset, três saídas de estado,
+ROM de 2 KiB com a imagem oficial e RAM de 1 KiB inferida. Passou em RTL. A
+aceitação dessa interface para a submissão está sujeita ao esclarecimento de
+GPIO/serial. [Contrato do top](modules/cmos_stage2.md) · [Comandos e logs](../openlane/cmos_stage2/README.md).
 
 ## Resultado atual
 
@@ -28,7 +33,9 @@ EXPERIMENTAL_XICRC agora vale 1 por padrão; 0 preserva o subconjunto sem CRC.
 | Ambiente físico | PASS histórico | Smoke LibreLane do circuito de exemplo, sem validar o processador |
 | simple_system | PASS em RTL | 9 cenários, firmware próprio ajustado; netlist anterior é histórica |
 
-Regressão atual: **33 TBs PASS (14 unitários + 19 integrações) e lint dos dois tops PASS**.
+Regressão atual: **34 TBs PASS (14 unitários + 20 integrações) e lint dos três tops PASS**.
+A bancada do top confirmou dois boots oficiais de 1026 ciclos e trechos de falha.
+[Evidência da validação em RTL](../results/experiments/stage2-top-20261201/README.md).
 ISA: 88.794 aposentadorias, 46 stores físicos e 12 bytes finais comparados.
 CRC: 18.304 vetores e 2.146 operações em 32.930 aposentadorias no teste dedicado.
 O decoder verifica 131.138 palavras (varredura de campos, SYSTEM exatas e vizinhas) com CRC habilitado e desabilitado.
@@ -59,16 +66,17 @@ As evidências e tags anteriores continuam históricas e não substituem essa ro
 
 A síntese genérica antiga (32922 células/dois boots) é da versão anterior do CRC.
 Não foi repetida, conforme orientação do usuário. Para a nova versão, o usuário
-poderá executar make simple-synth e depois as etapas de exploração preparadas em
-[openlane/simple_system](../openlane/simple_system/README.md). O experimento não
-fecha automaticamente os requisitos físicos da competição.
+poderá executar `make stage2-synth` e depois `make stage2-openlane-synth` e
+`make stage2-openlane`. O roteiro explica etapas intermediárias e os arquivos
+necessários para registrar a rodada. [Roteiro cmos_stage2](../openlane/cmos_stage2/README.md).
 
 ## Pendências da entrega
 
 1. Conferir eventual protocolo adicional de traps exigido pela competição; o
    [EEI CMOS](architecture/system.md) está implementado e testado. O firmware
    publicado cobre 44 tipos; as três de sistema têm testes próprios.
-2. Fechar interface do top final, pinos/periféricos e estratégia física das memórias.
+2. Confirmar aceitação da interface CMOS de cinco sinais frente à descrição de
+   GPIO/serial. Medir área e timing da ROM embutida e RAM inferida escolhidas.
 3. Incorporar os diagramas ChipInventor, a cargo do outro colaborador.
 4. Executar/revisar síntese e fluxo físico da versão escolhida; obter área/densidade,
    timing, DRC/LVS/antena e GDSII identificados.

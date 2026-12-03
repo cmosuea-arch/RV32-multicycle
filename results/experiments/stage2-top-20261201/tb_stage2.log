@@ -1,0 +1,4 @@
+$ vvp /tmp/cmos-stage2-rtl-u7kfjudp/build/tb_stage2
+PASS stage2 negative: official failure path, incorrect loop, illegal instruction
+PASS stage2: two official boots, 1026 cycles each, x4 and terminal loop verified by pins
+/tmp/cmos-stage2-rtl-u7kfjudp/tb/integration/tb_stage2.sv:87: $finish called at 31546000 (1ps)

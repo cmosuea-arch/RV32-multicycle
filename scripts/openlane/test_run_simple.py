@@ -75,6 +75,29 @@ class FlowInputs(unittest.TestCase):
                 flow.main()
         self.assertEqual(json.loads(report.read_text())['status'], 'FAIL')
 
+    def test_stage2_uses_official_rom_and_stage2_proof(self):
+        top = 'rtl/cmos_stage2.sv'
+        rom = 'build/official.hex'
+        (self.root / top).write_text('module cmos_stage2; endmodule\n')
+        (self.root / rom).write_text('123452b7\n')
+        config_path = self.root / flow.STAGE2_CONFIG
+        config_path.parent.mkdir(parents=True)
+        config = json.loads((self.root / flow.CONFIG).read_text())
+        config.update(DESIGN_NAME='cmos_stage2', VERILOG_FILES=[f'dir::{top}'])
+        config_path.write_text(json.dumps(config))
+        with self.assertRaisesRegex(RuntimeError, 'make stage2-synth'):
+            flow.prepare('stage2')
+        proof = self.proof.with_name('stage2_synth.json')
+        proof.write_text(json.dumps({
+            'status': 'PASS', 'netlist_simulation': 'PASS', 'top': 'cmos_stage2',
+            'sha256': {name: flow.sha256(self.root / name) for name in (top, rom)}
+        }))
+        work, container, hashes = flow.prepare('stage2')
+        resolved = json.loads((work / 'design' / flow.STAGE2_CONFIG).read_text())
+        self.assertEqual(resolved['SYNTH_PARAMETERS'], [f'ROM_FILE="{container / rom}"'])
+        self.assertEqual((work / 'stage2_synth.json').read_bytes(), proof.read_bytes())
+        self.assertEqual(flow.sha256(work / 'design' / rom), hashes[rom])
+
 
 if __name__ == '__main__':
     unittest.main()

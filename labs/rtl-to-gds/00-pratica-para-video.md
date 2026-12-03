@@ -19,11 +19,11 @@ as sessões abaixo e as aulas explicam os arquivos e cada comparação.
 | 2 | Prática manual da [aula 2](02-testes-unitarios.md), depois `make tb TB=tb_alu` | ALU/TB/vetores compreendidos; simulação manual e automatizada PASS |
 | 3 | `make unit` | 14 testbenches dos blocos isolados PASS |
 | 4 | `make official-fetch` | Imagem oficial da revisão fixada verificada e preparada; uma vez por clone |
-| 5 | Práticas da [aula 3](03-testes-integracao.md), depois `make integration` | 19 integrações PASS: blocos conectados, core, memória, CRC, sistema e firmwares |
+| 5 | Práticas da [aula 3](03-testes-integracao.md), depois `make integration` | 20 integrações PASS, incluindo o top da Fase 2 |
 | 6 | `make system` | Entender FENCE e os traps ECALL/EBREAK, sem confundir trap com aposentadoria |
 | 7 | `make run`, depois `make wave` | Firmware próprio até a assinatura; identificar boot/execução/término no VCD |
 | 8 | `make official-run`, depois `make official-wave` | Firmware oficial até x4 final e loop; log/VCD da própria execução |
-| 9 | `make regression` | 33 TBs e lint PASS; manifesto da rodada e cobertura 47/47 sob o EEI CMOS |
+| 9 | `make regression` | 34 TBs e lint PASS, com manifesto da rodada e cobertura 47/47 sob o EEI CMOS |
 | 10 | `make simple-system` | Sistema reduzido e firmware que serão usados na síntese passam em RTL |
 | 11 | `make -n simple-synth`, depois `make simple-synth` | ROM recompilada, síntese Yosys e dois boots da netlist PASS |
 | 12 | Ler `build/simple_netlist.v`, `results/logs/simple_synth.log`, `simple_netlist.log` e `simple_synth.json` | Localizar circuito gerado, checagens, contagem de células e hashes |
@@ -143,7 +143,7 @@ O download é explícito e validado por SHA-256; as execuções seguintes usam o
 retorna ao terminal? O que muda entre teste individual, suíte e regressão completa?
 Qual é o papel dos hashes e da cobertura por instrução?
 
-**Critério:** 33 TBs e lint PASS na configuração atual, manifesto da sua rodada
+**Critério:** 34 TBs e lint PASS na configuração atual, manifesto da sua rodada
 com estado PASS e cobertura **47/47** no EEI CMOS. Use `make system` para
 explicar FENCE e os traps de ECALL/EBREAK; estes não aposentam.
 
@@ -182,6 +182,8 @@ ressíntese nesse experimento.
 A [aula 8](08-introducao-openlane.md) verifica ferramentas/PDK e explica o
 percurso físico. O exemplo LibreLane valida o ambiente. A configuração/restrições
 do `simple_system` estão [preparadas para sua execução](../../openlane/simple_system/README.md).
+A rodada física para o relatório usa `cmos_stage2` e a ROM oficial.
+[Comandos e arquivos da rodada](../../openlane/cmos_stage2/README.md).
 Ainda precisamos da rodada física do projeto, interface final, diagramas e
 resultados revisados para fechar a submissão. O firmware oficial já passou em RTL.
 Em 20/10, a execução da síntese ficou reservada

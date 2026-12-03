@@ -1212,6 +1212,44 @@ regressão PASS
 firmware validado
 ```
 
+## 33.1 Rodada da Fase 2 em outra máquina
+
+Use `cmos_stage2`, a ROM oficial fixada por revisão e SHA-256 e a configuração em `openlane/cmos_stage2/config.json`. Em um clone novo, confirme que o top, o testbench e os alvos `stage2-*` estão disponíveis antes de instalar. A aula 7 descreve como aplicar o patch de transferência quando a revisão ainda estiver local. Recrie dependências e resultados na máquina de destino. [Preparação do clone e síntese genérica](labs/rtl-to-gds/07-sintese.md#fase-2-em-uma-máquina-nova)
+
+Na raiz do projeto, no terminal Ubuntu 24.04 nativo ou WSL2, execute um comando por vez. Avance para a próxima etapa quando a anterior passar. A síntese genérica roda no Ubuntu. Os alvos OpenLane iniciam o Docker com a imagem UNIC-CASS e o PDK SKY130A.
+
+```bash
+bash scripts/setup/install.sh
+make doctor
+make official-fetch
+make regression
+make stage2-rtl
+make stage2-synth
+free -h
+swapon --show
+df -h .
+docker info
+make setup-openlane
+make openlane-env-check
+make openlane-env-smoke
+mkdir -p results/logs
+set -o pipefail
+make stage2-openlane-synth 2>&1 | tee results/logs/stage2-openlane-synth-delay0-terminal.log
+```
+
+Depois de `PASS fluxo stage2: etapa synth`, execute o floorplan se precisar inspecionar o resultado intermediário. Execute o fluxo completo para obter o layout e as verificações.
+
+```bash
+make stage2-openlane-floorplan 2>&1 | tee results/logs/stage2-openlane-floorplan-terminal.log
+make stage2-openlane 2>&1 | tee results/logs/stage2-openlane-terminal.log
+```
+
+Confira a RAM visível dentro do Ubuntu ou WSL2 e o swap antes da síntese mapeada. A rodada com `AREA 0` de 2 de dezembro de 2026 foi encerrada por falta de memória no ABC. A configuração atual usa `DELAY 0`. Se o processo voltar a registrar `Killed` ou código `137`, preserve os logs da rodada e confirme a causa com `journalctl -k --no-pager -g 'Out of memory|oom-kill|Killed process'`. [Recursos, execução e coleta dos arquivos](labs/rtl-to-gds/08-introducao-openlane.md#fluxo-físico-da-fase-2)
+
+## 33.2 Evidências da rodada
+
+Cada alvo físico cria uma rodada em `build/openlane-stage2/<data-UTC>/`. Use o `summary.json`, o `console.log`, o snapshot da configuração e os resultados dessa mesma rodada. Preserve também o manifesto da síntese genérica com os hashes da ROM, RTL e netlist. Antes de declarar signoff, confira GDSII, netlist mapeada, métricas, timing, DRC, LVS e antena na rodada completa. [Locais dos artefatos](openlane/cmos_stage2/README.md#o-que-enviar-para-o-relatório)
+
 Cada run deve registrar:
 
 - data;

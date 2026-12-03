@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Síntese lógica genérica e teste da netlist; não executa fluxo físico/GDSII."""
 # Entrada: RTL + build/simple.hex. Saída: netlist Verilog/JSON, logs e manifesto.
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -24,27 +25,48 @@ def run(args,log):
     return p.stdout+p.stderr
 
 
-def main():
+def main(design):
     logs=ROOT/'results/logs'
     logs.mkdir(parents=True,exist_ok=True)
     for tool in ('yosys','iverilog','vvp'):
         if not shutil.which(tool):
             raise RuntimeError(f'{tool} ausente; execute scripts/setup/install.sh')
-    if not (ROOT/'build/simple.hex').is_file():
-        raise RuntimeError('execute make simple-firmware primeiro')
+    if design == 'stage2':
+        top_name = 'cmos_stage2'
+        rom = 'build/official.hex'
+        bench = 'tb_stage2'
+        bench_source = 'tb/integration/tb_stage2.sv'
+        bench_defines = ['-DSTAGE2_NETLIST']
+        # Revalida a imagem fixada, inclusive se já houver um .hex em build/.
+        run([sys.executable, 'scripts/sim/build_official.py'], logs/'stage2_image.log')
+        inputs = ['scripts/sim/build_official.py', 'scripts/sim/isa.py',
+                  'firmware/official/source.json', 'docs/isa/enabled.json']
+    else:
+        top_name = 'simple_system'
+        rom = 'build/simple.hex'
+        bench = 'tb_simple_netlist'
+        bench_source = 'scripts/synth/tb_simple_netlist.sv'
+        bench_defines = []
+        inputs = []
+        if not (ROOT/rom).is_file():
+            raise RuntimeError('execute make simple-firmware primeiro')
+
+    stem = f'{design}_netlist'
+    netlist = f'build/{stem}.v'
+    netlist_json = f'build/{stem}.json'
     rtl=sorted(str(p.relative_to(ROOT)) for p in (ROOT/'rtl').glob('*.sv'))
     # Lê módulos sem elaborar, escolhe o top, sintetiza/achata hierarquia e exporta.
     # As células são genéricas: este comando não fornece PDK, placement ou routing.
     flow='; '.join([
         'read_verilog -sv -defer '+' '.join(rtl),
-        'hierarchy -check -top simple_system',
-        'synth -top simple_system -flatten',
+        f'hierarchy -check -top {top_name}',
+        f'synth -top {top_name} -flatten',
         'check -assert', 'stat',
-        'write_verilog -noattr build/simple_netlist.v',
-        'write_json build/simple_netlist.json'])
-    run(['yosys','-p',flow],logs/'simple_synth.log')
+        f'write_verilog -noattr {netlist}',
+        f'write_json {netlist_json}'])
+    run(['yosys','-p',flow],logs/f'{design}_synth.log')
     # Inspeciona a estrutura produzida: memórias mapeadas e ausência de estado inicial.
-    top=json.loads((ROOT/'build/simple_netlist.json').read_text())['modules']['simple_system']
+    top=json.loads((ROOT/netlist_json).read_text())['modules'][top_name]
     cells=top.get('cells',{})
     if top.get('memories') or any('$mem' in c['type'] for c in cells.values()):
         raise RuntimeError('memória não mapeada na netlist')
@@ -59,28 +81,37 @@ def main():
         if not all(isinstance(bit,int) for bit in top['ports'][name]['bits']):
             raise RuntimeError(f'saída constante inesperada: {name}')
     # Compila somente a netlist com seu TB; os arquivos RTL originais não entram aqui.
-    run(['iverilog','-g2012','-s','tb_simple_netlist','-o','build/tb_simple_netlist',
-         'build/simple_netlist.v','scripts/synth/tb_simple_netlist.sv'],logs/'simple_netlist.compile.log')
-    output=run(['vvp','build/tb_simple_netlist'],logs/'simple_netlist.log')
+    executable = f'build/tb_{stem}'
+    run(['iverilog','-g2012',*bench_defines,'-s',bench,'-o',executable,
+         netlist,bench_source],logs/f'{stem}.compile.log')
+    output=run(['vvp',executable],logs/f'{stem}.log')
     if 'PASS' not in output:
         raise RuntimeError('netlist sem PASS')
-    version=run(['yosys','-V'],logs/'yosys_version.log').strip()
-    files=rtl+['build/simple.hex','build/simple_netlist.v','scripts/synth/simple.py','scripts/synth/tb_simple_netlist.sv']
+    version_log = 'yosys_version.log' if design == 'simple' else 'stage2_yosys_version.log'
+    version=run(['yosys','-V'],logs/version_log).strip()
+    files=rtl+[rom,netlist,'scripts/synth/simple.py',bench_source,*inputs]
     # O manifesto vincula os resultados aos hashes desta ROM, RTL e netlist.
-    summary={'status':'PASS','scope':'generic synthesis; no PDK/timing/physical signoff',
+    summary={'status':'PASS','scope':'generic synthesis; no PDK/timing/physical signoff','top':top_name,
              'yosys':version,'cells':len(cells),'cell_types':counts,'netlist_simulation':'PASS',
              'sha256':{p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in files}}
-    (logs/'simple_synth.json').write_text(json.dumps(summary,indent=2)+'\n')
+    if design == 'stage2':
+        image = json.loads((ROOT/'build/official_image.json').read_text())
+        summary['firmware'] = {key: image[key] for key in ('commit', 'source_sha256', 'image_sha256')}
+    (logs/f'{design}_synth.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(output.strip())
-    print(f'PASS simple synthesis: {len(cells)} generic cells, mapped memories, no register init')
+    print(f'PASS {design} synthesis: {len(cells)} generic cells, mapped memories, no register init')
 
 
 if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--design', choices=('simple', 'stage2'), default='simple')
+    args = parser.parse_args()
+    path=ROOT/f'results/logs/{args.design}_synth.json'
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps({'status':'RUNNING'},indent=2)+'\n')
     try:
-        main()
-    except (RuntimeError,OSError) as error:
+        main(args.design)
+    except (RuntimeError,OSError,ValueError,KeyError) as error:
         # Uma execução falha não deixa manifesto PASS antigo para esta etapa.
-        path=ROOT/'results/logs/simple_synth.json'
-        path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(json.dumps({'status':'FAIL','error':str(error)},indent=2)+'\n')
         sys.exit(str(error))

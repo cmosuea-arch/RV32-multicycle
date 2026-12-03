@@ -32,10 +32,10 @@ def lint(rtl, logs):
     # Analisa o RTL sem simular estímulos; diagnósticos também reprovam a checagem.
     if not rtl:
         raise RuntimeError('no RTL to lint')
-    # Elabora separadamente as duas configurações reais de parâmetros/memórias.
+    # Elabora separadamente os tops de teste, laboratório e entrega.
     # Todos os blocos estão conectados em pelo menos um destes tops (incluindo CRC).
     combined=[]
-    for top in ('riscv_top','simple_system'):
+    for top in ('riscv_top','simple_system','cmos_stage2'):
         log=logs / f'lint_{top}.log'
         diagnostics = run(['verilator', '--lint-only', '-Wall', '-Wno-DECLFILENAME',
                           '-Wno-UNUSEDSIGNAL', '-Wno-UNUSEDPARAM', '--top-module',top,
@@ -44,7 +44,7 @@ def lint(rtl, logs):
         (logs/'lint.log').write_text('\n'.join(combined))
         if diagnostics.strip():
             raise RuntimeError(f'lint diagnostics: {diagnostics}')
-    print('PASS lint (Verilator): riscv_top + simple_system')
+    print('PASS lint (Verilator): riscv_top + simple_system + cmos_stage2')
 
 
 def main():
@@ -91,10 +91,11 @@ def main():
         run([sys.executable, str(firmware)], logs / 'firmware.log')
     if full or args.suite == 'integration' or selected_test == 'tb_simple_system':
         run([sys.executable, str(ROOT/'scripts/sim/build_simple.py')], logs / 'simple_firmware.log')
-    needs_official = full or args.suite == 'integration' or selected_test == 'tb_official_firmware'
+    needs_official = full or args.suite == 'integration' or selected_test in ('tb_official_firmware', 'tb_stage2')
     if needs_official:
         # A cópia original é obtida explicitamente por make official-fetch, fora da regressão.
-        (logs/'official_firmware.json').write_text(json.dumps({'status': 'RUNNING'})+'\n')
+        if selected_test != 'tb_stage2':
+            (logs/'official_firmware.json').write_text(json.dumps({'status': 'RUNNING'})+'\n')
         run([sys.executable, str(ROOT/'scripts/sim/build_official.py')], logs/'official_image.log')
     needs_system = full or args.suite == 'integration' or selected_test == 'tb_core_system'
     # Evidência de trap é separada: gerar ECALL/EBREAK não equivale a aposentá-las.

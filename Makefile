@@ -17,7 +17,8 @@ PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
         firmware run wave simple-firmware simple-system simple-synth \
         official-fetch official-image official-run official-wave \
         openlane-env-check openlane-env-smoke openlane-shell \
-        simple-openlane-synth simple-openlane-floorplan simple-openlane
+        simple-openlane-synth simple-openlane-floorplan simple-openlane \
+        stage2-rtl stage2-synth stage2-openlane-synth stage2-openlane-floorplan stage2-openlane
 
 # Ajuda gerada a partir das descrições após ##; $$ passa um $ literal ao awk.
 help: ## Lista os comandos disponíveis e sua finalidade.
@@ -47,7 +48,7 @@ tb: ## Executa uma bancada: make tb TB=tb_alu
 unit: ## Testa os 14 blocos isolados, incluindo Xicrc.
 	$(PYTHON) scripts/regression/run.py --suite unit
 
-integration: ## Executa as 19 bancadas de integração, incluindo sistema e firmware oficial.
+integration: ## Executa as 20 bancadas de integração, incluindo o top da Fase 2.
 	$(PYTHON) scripts/regression/run.py --suite integration
 
 smoke: ## Executa quatro integrações rápidas para conferir o básico.
@@ -56,7 +57,7 @@ smoke: ## Executa quatro integrações rápidas para conferir o básico.
 lint: ## Analisa o RTL com Verilator, sem executar simulação.
 	$(PYTHON) scripts/regression/run.py --lint-only
 
-test: ## Executa todos os 33 testbenches, sem lint; é o comando padrão.
+test: ## Executa todos os 34 testbenches, sem lint; é o comando padrão.
 	$(PYTHON) scripts/regression/run.py
 
 regression: ## Executa todos os testes e lint; use para validar uma alteração.
@@ -130,3 +131,19 @@ simple-openlane-floorplan: simple-synth ## Executa síntese e floorplan experime
 
 simple-openlane: simple-synth ## Inicia o fluxo experimental completo até verificações/GDSII.
 	$(PYTHON) scripts/openlane/run_simple.py --stage full
+
+# 7. Top da Fase 2, com a imagem oficial. Cada run físico usa o PASS de stage2-synth.
+stage2-rtl: ## Simula o top da Fase 2 com firmware oficial e testa seus pinos.
+	$(PYTHON) scripts/regression/run.py --test tb_stage2
+
+stage2-synth: ## Converte a imagem oficial, sintetiza o top e testa dois boots da netlist.
+	$(PYTHON) scripts/synth/simple.py --design stage2
+
+stage2-openlane-synth: ## Mapeia o top da Fase 2 para células SKY130A.
+	$(PYTHON) scripts/openlane/run_simple.py --design stage2 --stage synth
+
+stage2-openlane-floorplan: ## Executa a rodada da Fase 2 até floorplan.
+	$(PYTHON) scripts/openlane/run_simple.py --design stage2 --stage floorplan
+
+stage2-openlane: ## Executa o fluxo físico completo do top da Fase 2.
+	$(PYTHON) scripts/openlane/run_simple.py --design stage2 --stage full
