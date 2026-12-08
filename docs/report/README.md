@@ -4,6 +4,11 @@
 - [Prévia PDF](relatorio-preliminar.pdf): versão preliminar, não pronta para submissão.
 - [Conferência dos requisitos](conformidade.md): exigência, página de origem e pendência.
 
+**Versão 0.9, 08/12.** A seção 5 registra a transição de `AREA 0`, interrompida
+no ABC, para a síntese mapeada aprovada com `DELAY 0` no NUC. Registra também
+o diagnóstico de hold em `rst_i` e os ajustes pós-roteamento global,
+com nova execução em SKY130A pendente.
+
 **Versão 0.8, 03/12.** A seção 5 reúne as medições e os artefatos do
 `cmos_stage2` em SKY130A, vinculados ao RTL `b161d64` e à ROM oficial.
 [Relatório da rodada e arquivos](../../results/experiments/stage2-physical-20261203/README.md).

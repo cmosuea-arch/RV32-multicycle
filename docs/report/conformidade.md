@@ -15,7 +15,7 @@ geral ou retificações que não estejam nesse arquivo.
 
 ## Requisitos expressos do guia
 
-| ID | Origem | Exigência | Local no relatório | Situação da versão 0.7 |
+| ID | Origem | Exigência | Local no relatório | Situação da versão 0.9 |
 |---|---|---|---|---|
 | R01 | §1, p. 2 | Objetivo, arquitetura, módulos, funcionamento e funcionalidades | §1 | Redigido para o escopo atual |
 | R02 | §2, pp. 2–3 | Quantidades esperadas/implementadas e percentual por categoria | §2.1 | 47/47; CRC e sistema integrados; EEI CMOS documentado |
@@ -30,7 +30,7 @@ geral ou retificações que não estejam nesse arquivo.
 | R11 | §6, p. 4 | Waveforms comprovando execução do firmware de validação | §6 | F21 oficial no PDF; F20-A/B próprios preservados no repositório |
 | R12 | §6, p. 4 | Logs do TB mostrando conclusão sem erros | §6 | Execução oficial de 27/10: x4=0, 252 commits/1026 ciclos, log/VCD/hashes |
 | R13 | §7, p. 4 | Vídeo de 5–7 min no YouTube cobrindo os seis temas indicados | Entregável separado | Pendente |
-| R14 | §8, p. 4 | Relatório PDF contendo tópicos 1–6, máximo 20 páginas | PDF preliminar | Tópicos presentes na v0.8. Diagramas e revisão de submissão pendentes |
+| R14 | §8, p. 4 | Relatório PDF contendo tópicos 1–6, máximo 20 páginas | PDF preliminar | Tópicos presentes na v0.9. Diagramas e revisão de submissão pendentes |
 | R15 | §9, p. 4 | Relatório, GDSII, GL, config.json e todo o código, incluindo TBs | Pacote de submissão | A rodada de 03/12 arquiva GDSII, GL e configuração. O PDF é preliminar e hold segue pendente |
 
 O guia menciona a GL em `results/final/verilog/gl`. Verificar a localização

@@ -1214,6 +1214,8 @@ firmware validado
 
 ## 33.1 Rodada da Fase 2 em outra máquina
 
+Se a máquina já executou a rodada de 03/12, siga a [seção de correção física](#332-rodada-de-correção-física-na-máquina-de-0312).
+
 Use `cmos_stage2`, a ROM oficial fixada por revisão e SHA-256 e a configuração em `openlane/cmos_stage2/config.json`. Em um clone novo, confirme que o top, o testbench e os alvos `stage2-*` estão disponíveis antes de instalar. A aula 7 descreve como aplicar o patch de transferência quando a revisão ainda estiver local. Recrie dependências e resultados na máquina de destino. [Preparação do clone e síntese genérica](labs/rtl-to-gds/07-sintese.md#fase-2-em-uma-máquina-nova)
 
 Na raiz do projeto, no terminal Ubuntu 24.04 nativo ou WSL2, execute um comando por vez. Avance para a próxima etapa quando a anterior passar. A síntese genérica roda no Ubuntu. Os alvos OpenLane iniciam o Docker com a imagem UNIC-CASS e o PDK SKY130A.
@@ -1246,7 +1248,66 @@ make stage2-openlane 2>&1 | tee results/logs/stage2-openlane-terminal.log
 
 Confira a RAM visível dentro do Ubuntu ou WSL2 e o swap antes da síntese mapeada. A rodada com `AREA 0` de 2 de dezembro de 2026 foi encerrada por falta de memória no ABC. A configuração atual usa `DELAY 0`. Se o processo voltar a registrar `Killed` ou código `137`, preserve os logs da rodada e confirme a causa com `journalctl -k --no-pager -g 'Out of memory|oom-kill|Killed process'`. [Recursos, execução e coleta dos arquivos](labs/rtl-to-gds/08-introducao-openlane.md#fluxo-físico-da-fase-2)
 
-## 33.2 Evidências da rodada
+## 33.2 Rodada de correção física na máquina de 03/12
+
+A rodada `20261203T130935906351Z` gerou GDSII, com DRC, LVS e antena zerados.
+O STA pós-roteamento registrou hold negativo em sete dos nove cantos, com
+pior folga de −0,301 ns. As 50 ocorrências somadas entre cantos partiram de
+`rst_i`. A pior folga de setup a 100 ns foi +46,196 ns. O máximo por canto foi
+22.298 violações de slew e 235 de capacitância.
+[Resultados e relatórios de referência](results/experiments/stage2-physical-20261203/README.md)
+
+A configuração em `openlane/cmos_stage2/config.json` habilita
+`RUN_POST_GRT_DESIGN_REPAIR` para slew e capacitância e
+`RUN_POST_GRT_RESIZER_TIMING` para timing após o roteamento global. A margem
+`GRT_RESIZER_HOLD_SLACK_MARGIN=0.35` ns é o alvo inicial de folga positiva no
+reparo, escolhido na ordem de grandeza da pior folga negativa medida. O
+critério de validação é o STA com parasitas extraídos depois do roteamento
+detalhado. Preserve o clock de 100 ns, o SDC de 03/12 e as checagens ativas
+para comparar as rodadas.
+[Fechamento de timing no LibreLane](https://librelane.readthedocs.io/en/stable/usage/timing_closure/index.html)
+
+Na máquina da rodada anterior, aplique a revisão com essa configuração e
+execute na raiz do clone, em Bash. Use a mesma imagem UNIC-CASS e o PDK SKY130A.
+O alvo completo já inclui síntese mapeada e implementação física. Para um
+clone novo, siga primeiro a preparação da seção 33.1. Se a checagem indicar
+que a imagem está ausente, execute `make setup-openlane`.
+
+```bash
+git rev-parse --short HEAD
+make openlane-env-check
+mkdir -p results/logs
+set -o pipefail
+make stage2-openlane 2>&1 | tee "results/logs/stage2-post-grt-$(date -u +%Y%m%dT%H%M%SZ)-terminal.log"
+```
+
+O executor reaproveita o PASS genérico se os hashes do manifesto ainda
+corresponderem ao RTL, à ROM e à netlist locais. Caso a preparação informe que
+a evidência está ausente ou desatualizada, execute `make stage2-synth`, confira
+o PASS dos dois boots e repita o comando físico. Se faltar o firmware no
+cache, execute `make official-fetch` antes da síntese genérica.
+
+Use o caminho impresso em `Entradas e resultados isolados` para conferir a
+execução. Em `design/runs/run/`, verifique `resolved.json` e os logs de
+`OpenROAD.RepairDesignPostGRT` e `OpenROAD.ResizerTimingPostGRT`. Compare
+`final/metrics.json` e o `summary.rpt` do STA pós-roteamento com a rodada de
+03/12. Para fechar a rodada, confirme zero violações de setup e hold em todos
+os cantos, zero violações de slew e capacitância e DRC, LVS e antena zerados.
+Use o GDSII e a netlist final da mesma rodada.
+
+Se hold persistir, abra os `min.rpt` nos cantos com falha e confira se
+`rst_i` ainda é a origem. Use o log do reparo pós-GRT para verificar se ele
+atingiu a margem ou esgotou os recursos de reparo. Se atingiu a margem e a
+folga voltou a ficar negativa após a extração, teste uma margem maior em uma
+rodada isolada e compare setup, área e ocupação. Se ainda houver slew ou
+capacitância, use `checks.rpt` para localizar as redes e ajustar as margens
+`GRT_DESIGN_REPAIR_MAX_SLEW_PCT` e `GRT_DESIGN_REPAIR_MAX_CAP_PCT` em função
+das violações medidas. Qualquer mudança no atraso externo de `rst_i` exige
+um contrato que descreva como o reset chega ao chip. Se uma etapa abortar
+antes do STA final, preserve os logs e diagnostique o primeiro erro antes de
+repetir o fluxo.
+
+## 33.3 Evidências da rodada
 
 Cada alvo físico cria uma rodada em `build/openlane-stage2/<data-UTC>/`. Use o `summary.json`, o `console.log`, o snapshot da configuração e os resultados dessa mesma rodada. Preserve também o manifesto da síntese genérica com os hashes da ROM, RTL e netlist. Antes de declarar signoff, confira GDSII, netlist mapeada, métricas, timing, DRC, LVS e antena na rodada completa. [Locais dos artefatos](openlane/cmos_stage2/README.md#o-que-enviar-para-o-relatório)
 

@@ -1,6 +1,6 @@
 # CMOS RISC-V — Relatório técnico da Fase 2
 
-**Versão preliminar 0.8 — 3 de dezembro de 2026**
+**Versão preliminar 0.9 — 8 de dezembro de 2026**
 
 Equipe: CMOS. Integrantes, instituição e orientador: **a preencher**.
 Repositório: cmosuea-arch/RV32-multicycle. A rodada de 03/12 usou o RTL `b161d64`.
@@ -279,12 +279,16 @@ oficial de dados/acumulador e o simple_system deve ser identificado como experim
 
 ## 5. Resultados OpenLane
 
+Em 02/12/2026, a síntese mapeada com `AREA 0` foi interrompida na etapa ABC
+com código 137. Para a rodada seguinte, a equipe adotou `DELAY 0` e usou um
+host com 31 GiB de RAM e 8 GiB de swap [R8, R9].
+
 Em 03/12/2026, o Intel NUC11TNHi7 executou a rodada do `cmos_stage2` com o RTL
 `b161d64` e a ROM oficial `edc7d599`. O Yosys 0.33 gerou uma netlist de 33.751
 células genéricas. Sua simulação executou dois boots do firmware oficial em
 1026 ciclos cada. A síntese mapeada com LibreLane v3.0.0rc1, Yosys 0.62 e
-SKY130A (`sky130_fd_sc_hd`) usou `DELAY 0` e clock de 100 ns. Ela mapeou
-42.737 instâncias com 560.865,4144 µm² de área de células [R8].
+SKY130A (`sky130_fd_sc_hd`) concluiu a 100 ns com 42.737 instâncias, área de
+células de 560.865,4144 µm² e zero células sem mapeamento ou latches inferidos [R8].
 
 O fluxo físico exportou GDSII, netlist em nível de portas e relatórios na
 rodada `20261203T130935906351Z`. O LibreLane deu a rodada como falha por hold
@@ -299,8 +303,11 @@ em sete cantos. DRC, LVS e antena ficaram sem violações [R8].
 | DRC, LVS e antena | 0 no roteador, Magic e KLayout, 0 erros de LVS e 0 violações de antena |
 | Avisos elétricos | Até 22.298 violações de slew e 235 de capacitância por canto |
 
-O fechamento físico depende de corrigir hold e reavaliar os limites elétricos.
-O GDSII exportado e a netlist correspondem a esta tentativa de implementação [R8].
+Em 08/12, a análise localizou as 50 ocorrências de hold, somadas entre cantos,
+em caminhos que partem de `rst_i`. A configuração habilitou reparo de slew,
+capacitância e timing após o roteamento global, com margem inicial de hold
+de 0,35 ns e clock de 100 ns. A nova rodada em SKY130A está pendente.
+A tabela e o GDSII disponíveis correspondem à execução de 03/12 [R8, R9].
 
 ## 6. Firmware Demo
 
@@ -400,3 +407,7 @@ final. A submissão ainda exige autoria, diagramas ChipInventor e revisão de ac
 
 **[R8] Síntese e implementação física do cmos_stage2, 03/12/2026.**
 [Registro da rodada, configurações, relatórios, artefatos e hashes](../../results/experiments/stage2-physical-20261203/README.md).
+
+**[R9] Histórico da tentativa inicial e plano de correção física.**
+[Registro operacional no AGENTS.md](../../AGENTS.md) e
+[configuração atual do cmos_stage2](../../openlane/cmos_stage2/config.json).
