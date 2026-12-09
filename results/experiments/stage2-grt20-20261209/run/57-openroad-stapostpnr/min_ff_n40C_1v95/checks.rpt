@@ -1,0 +1,938 @@
+
+===========================================================================
+report_checks -unconstrained
+===========================================================================
+======================= min_ff_n40C_1v95 Corner ===================================
+
+Startpoint: rst_i (input port clocked by clk_i)
+Endpoint: fault_o (output port clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                                  0.000000    0.000000   clock clk_i (rise edge)
+                                  0.000000    0.000000   clock network delay (propagated)
+                                 20.000000   20.000000 v input external delay
+     1    0.002352    0.004077    0.001863   20.001863 v rst_i (in)
+                                                         rst_i (net)
+                      0.004077    0.000000   20.001863 v hold20171/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.001995    0.035219    0.346580   20.348444 v hold20171/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                                                         net20171 (net)
+                      0.035219    0.000018   20.348461 v hold10695/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.002194    0.036044    0.357877   20.706339 v hold10695/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                                                         net10695 (net)
+                      0.036044    0.000020   20.706358 v input1/A (sky130_fd_sc_hd__buf_2)
+     2    0.059628    0.099719    0.146851   20.853210 v input1/X (sky130_fd_sc_hd__buf_2)
+                                                         net1 (net)
+                      0.100220    0.005791   20.859001 v hold10696/A (sky130_fd_sc_hd__buf_4)
+     4    0.096249    0.089188    0.181116   21.040115 v hold10696/X (sky130_fd_sc_hd__buf_4)
+                                                         net10696 (net)
+                      0.089439    0.003496   21.043612 v fanout10687/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     2    0.005704    0.040084    0.192196   21.235809 v fanout10687/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net10687 (net)
+                      0.040084    0.000052   21.235861 v fanout10684/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     4    0.043118    0.218285    0.311536   21.547396 v fanout10684/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net10684 (net)
+                      0.218320    0.002704   21.550098 v fanout10682/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     5    0.035049    0.179622    0.338128   21.888227 v fanout10682/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net10682 (net)
+                      0.179631    0.001377   21.889605 v load_slew10683/A (sky130_fd_sc_hd__buf_4)
+     6    0.045443    0.054198    0.178737   22.068340 v load_slew10683/X (sky130_fd_sc_hd__buf_4)
+                                                         net10683 (net)
+                      0.054432    0.003087   22.071428 v _33370_/A (sky130_fd_sc_hd__inv_2)
+     1    0.003329    0.022709    0.037211   22.108639 ^ _33370_/Y (sky130_fd_sc_hd__inv_2)
+                                                         _09438_ (net)
+                      0.022709    0.000039   22.108679 ^ fanout10677/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     3    0.015791    0.124585    0.222036   22.330713 ^ fanout10677/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net10677 (net)
+                      0.124585    0.000094   22.330809 ^ fanout10662/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     5    0.020991    0.162317    0.271173   22.601982 ^ fanout10662/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net10662 (net)
+                      0.162317    0.000048   22.602030 ^ fanout10661/A (sky130_fd_sc_hd__buf_1)
+    10    0.042780    0.371181    0.294623   22.896652 ^ fanout10661/X (sky130_fd_sc_hd__buf_1)
+                                                         net10661 (net)
+                      0.371186    0.001211   22.897863 ^ _38436_/A1 (sky130_fd_sc_hd__a21o_2)
+     4    0.131604    0.491488    0.400618   23.298483 ^ _38436_/X (sky130_fd_sc_hd__a21o_2)
+                                                         net3 (net)
+                      0.496137    0.038598   23.337080 ^ output3/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     1    0.020976    0.162174    0.288772   23.625853 ^ output3/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         fault_o (net)
+                      0.162174    0.000108   23.625961 ^ fault_o (out)
+                                             23.625961   data arrival time
+
+                                100.000000  100.000000   clock clk_i (rise edge)
+                                  0.000000  100.000000   clock network delay (propagated)
+                                 -0.500000   99.499992   clock uncertainty
+                                  0.000000   99.499992   clock reconvergence pessimism
+                                -20.000000   79.499992   output external delay
+                                             79.499992   data required time
+---------------------------------------------------------------------------------------------
+                                             79.499992   data required time
+                                            -23.625961   data arrival time
+---------------------------------------------------------------------------------------------
+                                             55.874035   slack (MET)
+
+
+
+
+===========================================================================
+report_checks --slack_max -0.01
+============================================================================
+======================= min_ff_n40C_1v95 Corner ===================================
+
+No paths found.
+
+
+===========================================================================
+ report_check_types -max_slew -max_cap -max_fanout -violators
+============================================================================
+======================= min_ff_n40C_1v95 Corner ===================================
+
+max slew
+
+Pin                                        Limit        Slew       Slack
+------------------------------------------------------------------------
+wire3132/A                              0.750000    0.848132   -0.098132 (VIOLATED)
+_44880_/C                               0.750000    0.848127   -0.098127 (VIOLATED)
+wire3131/A                              0.750000    0.848081   -0.098081 (VIOLATED)
+_38246_/A2                              0.750000    0.847671   -0.097671 (VIOLATED)
+fanout3130/X                            0.750000    0.847671   -0.097671 (VIOLATED)
+_40134_/C                               0.750000    0.826311   -0.076311 (VIOLATED)
+_40135_/C                               0.750000    0.826311   -0.076311 (VIOLATED)
+_57403_/A2                              0.750000    0.826303   -0.076303 (VIOLATED)
+fanout2184/A                            0.750000    0.826300   -0.076300 (VIOLATED)
+fanout2183/A                            0.750000    0.826297   -0.076297 (VIOLATED)
+fanout2185/X                            0.750000    0.826297   -0.076297 (VIOLATED)
+_36662_/B1                              0.750000    0.819266   -0.069266 (VIOLATED)
+_36663_/B1                              0.750000    0.819266   -0.069266 (VIOLATED)
+ANTENNA_18/DIODE                        0.750000    0.819266   -0.069266 (VIOLATED)
+ANTENNA_19/DIODE                        0.750000    0.819265   -0.069265 (VIOLATED)
+_55291_/A3                              0.750000    0.819098   -0.069099 (VIOLATED)
+_36660_/Y                               0.750000    0.819089   -0.069089 (VIOLATED)
+_40987_/B                               0.750000    0.774440   -0.024440 (VIOLATED)
+fanout3799/A                            0.750000    0.774418   -0.024418 (VIOLATED)
+_38912_/D1                              0.750000    0.774404   -0.024404 (VIOLATED)
+_38925_/B1                              0.750000    0.774383   -0.024383 (VIOLATED)
+_38909_/A3                              0.750000    0.774370   -0.024370 (VIOLATED)
+wire1879/A                              0.750000    0.774247   -0.024247 (VIOLATED)
+_40082_/Y                               0.750000    0.774228   -0.024228 (VIOLATED)
+fanout3801/X                            0.750000    0.774197   -0.024197 (VIOLATED)
+load_slew3802/A                         0.750000    0.774197   -0.024197 (VIOLATED)
+_38896_/A1                              0.750000    0.765845   -0.015845 (VIOLATED)
+_38906_/A2                              0.750000    0.765842   -0.015842 (VIOLATED)
+_37997_/A2                              0.750000    0.765834   -0.015834 (VIOLATED)
+fanout2795/A                            0.750000    0.765814   -0.015814 (VIOLATED)
+_38009_/A2                              0.750000    0.765774   -0.015774 (VIOLATED)
+_37786_/B2                              0.750000    0.765765   -0.015765 (VIOLATED)
+_37866_/B1                              0.750000    0.765761   -0.015761 (VIOLATED)
+fanout2796/X                            0.750000    0.765761   -0.015761 (VIOLATED)
+fanout3071/A                            0.750000    0.760164   -0.010164 (VIOLATED)
+load_slew3081/A                         0.750000    0.760150   -0.010150 (VIOLATED)
+fanout3079/X                            0.750000    0.759975   -0.009975 (VIOLATED)
+load_slew3082/A                         0.750000    0.759975   -0.009975 (VIOLATED)
+fanout3030/A                            0.750000    0.753464   -0.003464 (VIOLATED)
+fanout3032/A                            0.750000    0.753429   -0.003429 (VIOLATED)
+ANTENNA_1212/DIODE                      0.750000    0.753376   -0.003376 (VIOLATED)
+fanout3035/A                            0.750000    0.753376   -0.003376 (VIOLATED)
+fanout3050/A                            0.750000    0.753161   -0.003161 (VIOLATED)
+fanout3041/A                            0.750000    0.753135   -0.003135 (VIOLATED)
+fanout3052/X                            0.750000    0.753135   -0.003135 (VIOLATED)
+fanout5689/A                            0.750000    0.752367   -0.002367 (VIOLATED)
+fanout5691/A                            0.750000    0.752359   -0.002359 (VIOLATED)
+fanout5692/A                            0.750000    0.752346   -0.002346 (VIOLATED)
+fanout5694/A                            0.750000    0.752300   -0.002300 (VIOLATED)
+fanout5698/A                            0.750000    0.752225   -0.002225 (VIOLATED)
+fanout5700/A                            0.750000    0.752222   -0.002222 (VIOLATED)
+fanout5695/A                            0.750000    0.752220   -0.002220 (VIOLATED)
+fanout5697/A                            0.750000    0.752218   -0.002218 (VIOLATED)
+fanout5701/X                            0.750000    0.752218   -0.002218 (VIOLATED)
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+_39019_/X                                10     16     -6 (VIOLATED)
+fanout1621/X                             10     16     -6 (VIOLATED)
+_40321_/X                                10     14     -4 (VIOLATED)
+fanout1620/X                             10     14     -4 (VIOLATED)
+max_cap3855/X                            10     14     -4 (VIOLATED)
+_33657_/X                                10     13     -3 (VIOLATED)
+_35198_/X                                10     13     -3 (VIOLATED)
+_38460_/X                                10     13     -3 (VIOLATED)
+fanout4920/X                             10     13     -3 (VIOLATED)
+fanout4922/X                             10     13     -3 (VIOLATED)
+max_cap3171/X                            10     13     -3 (VIOLATED)
+wire3218/X                               10     13     -3 (VIOLATED)
+_37675_/X                                10     12     -2 (VIOLATED)
+_61979_/X                                10     12     -2 (VIOLATED)
+_63277_/X                                10     12     -2 (VIOLATED)
+_63396_/X                                10     12     -2 (VIOLATED)
+_63756_/X                                10     12     -2 (VIOLATED)
+clkbuf_leaf_14_clk_i/X                   10     12     -2 (VIOLATED)
+clkbuf_leaf_174_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_179_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_191_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_20_clk_i/X                   10     12     -2 (VIOLATED)
+clkbuf_leaf_216_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_218_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_24_clk_i/X                   10     12     -2 (VIOLATED)
+clkbuf_leaf_281_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_338_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_339_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_420_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_426_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_474_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_490_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_492_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_506_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_508_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_522_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_542_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_623_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_631_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_632_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_66_clk_i/X                   10     12     -2 (VIOLATED)
+clkbuf_leaf_67_clk_i/X                   10     12     -2 (VIOLATED)
+clkbuf_leaf_743_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_749_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_806_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_807_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_816_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_817_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_822_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_889_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_890_clk_i/X                  10     12     -2 (VIOLATED)
+clkbuf_leaf_94_clk_i/X                   10     12     -2 (VIOLATED)
+fanout1360/X                             10     12     -2 (VIOLATED)
+fanout1362/X                             10     12     -2 (VIOLATED)
+fanout3564/X                             10     12     -2 (VIOLATED)
+load_slew3563/X                          10     12     -2 (VIOLATED)
+load_slew3854/X                          10     12     -2 (VIOLATED)
+wire3066/X                               10     12     -2 (VIOLATED)
+wire3168/X                               10     12     -2 (VIOLATED)
+wire3587/X                               10     12     -2 (VIOLATED)
+wire3711/X                               10     12     -2 (VIOLATED)
+wire8398/X                               10     12     -2 (VIOLATED)
+_37633_/X                                10     11        (VIOLATED)
+clkbuf_leaf_101_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_102_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_108_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_10_clk_i/X                   10     11        (VIOLATED)
+clkbuf_leaf_122_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_127_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_128_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_131_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_137_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_143_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_152_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_155_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_157_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_160_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_165_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_168_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_170_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_176_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_195_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_200_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_201_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_202_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_206_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_211_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_229_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_232_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_233_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_235_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_239_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_240_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_241_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_246_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_249_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_253_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_256_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_263_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_264_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_266_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_268_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_271_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_273_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_284_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_288_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_291_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_295_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_300_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_308_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_309_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_30_clk_i/X                   10     11        (VIOLATED)
+clkbuf_leaf_314_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_315_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_316_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_325_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_335_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_336_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_33_clk_i/X                   10     11        (VIOLATED)
+clkbuf_leaf_352_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_354_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_364_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_376_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_379_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_396_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_397_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_402_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_408_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_410_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_415_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_433_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_440_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_449_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_44_clk_i/X                   10     11        (VIOLATED)
+clkbuf_leaf_453_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_467_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_468_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_46_clk_i/X                   10     11        (VIOLATED)
+clkbuf_leaf_478_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_486_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_487_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_51_clk_i/X                   10     11        (VIOLATED)
+clkbuf_leaf_530_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_536_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_553_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_561_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_564_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_566_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_569_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_584_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_589_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_591_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_598_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_618_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_626_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_722_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_725_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_735_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_74_clk_i/X                   10     11        (VIOLATED)
+clkbuf_leaf_761_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_76_clk_i/X                   10     11        (VIOLATED)
+clkbuf_leaf_771_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_772_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_776_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_777_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_79_clk_i/X                   10     11        (VIOLATED)
+clkbuf_leaf_802_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_820_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_821_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_839_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_840_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_843_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_844_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_846_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_847_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_853_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_854_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_862_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_863_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_866_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_86_clk_i/X                   10     11        (VIOLATED)
+clkbuf_leaf_875_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_877_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_87_clk_i/X                   10     11        (VIOLATED)
+clkbuf_leaf_884_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_894_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_896_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_899_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_905_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_907_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_909_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_912_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_913_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_921_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_931_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_937_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_939_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_940_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_943_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_944_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_948_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_949_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_958_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_959_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_960_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_968_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_970_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_976_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_97_clk_i/X                   10     11        (VIOLATED)
+clkbuf_leaf_982_clk_i/X                  10     11        (VIOLATED)
+clkbuf_leaf_986_clk_i/X                  10     11        (VIOLATED)
+fanout1482/X                             10     11        (VIOLATED)
+fanout1766/X                             10     11        (VIOLATED)
+fanout1813/X                             10     11        (VIOLATED)
+fanout2049/X                             10     11        (VIOLATED)
+fanout2548/X                             10     11        (VIOLATED)
+fanout2752/X                             10     11        (VIOLATED)
+fanout3194/X                             10     11        (VIOLATED)
+fanout3206/X                             10     11        (VIOLATED)
+fanout3322/X                             10     11        (VIOLATED)
+fanout337/X                              10     11        (VIOLATED)
+fanout4149/X                             10     11        (VIOLATED)
+fanout4567/X                             10     11        (VIOLATED)
+fanout5946/X                             10     11        (VIOLATED)
+fanout5947/X                             10     11        (VIOLATED)
+fanout6039/X                             10     11        (VIOLATED)
+fanout6759/X                             10     11        (VIOLATED)
+fanout7081/X                             10     11        (VIOLATED)
+fanout8982/X                             10     11        (VIOLATED)
+fanout9731/X                             10     11        (VIOLATED)
+fanout9734/X                             10     11        (VIOLATED)
+fanout9843/X                             10     11        (VIOLATED)
+fanout9845/X                             10     11        (VIOLATED)
+fanout9846/X                             10     11        (VIOLATED)
+fanout9896/X                             10     11        (VIOLATED)
+wire3173/X                               10     11        (VIOLATED)
+wire6936/X                               10     11        (VIOLATED)
+
+max capacitance
+
+Pin                                        Limit         Cap       Slack
+------------------------------------------------------------------------
+wire8697/X                              0.200000    0.256685   -0.056685 (VIOLATED)
+_36589_/X                               0.200000    0.227127   -0.027127 (VIOLATED)
+_33657_/X                               0.200000    0.221644   -0.021644 (VIOLATED)
+_37677_/X                               0.200000    0.202319   -0.002319 (VIOLATED)
+
+
+
+===========================================================================
+report_parasitic_annotation -report_unannotated
+============================================================================
+Found 520 unannotated drivers.
+ clkload0/X
+ clkload1/X
+ clkload10/X
+ clkload100/X
+ clkload101/Y
+ clkload102/X
+ clkload103/Y
+ clkload104/X
+ clkload105/X
+ clkload106/X
+ clkload107/Y
+ clkload108/X
+ clkload109/Y
+ clkload11/X
+ clkload110/X
+ clkload111/Y
+ clkload112/Y
+ clkload113/Y
+ clkload114/Y
+ clkload115/Y
+ clkload116/X
+ clkload117/X
+ clkload118/X
+ clkload119/X
+ clkload12/X
+ clkload120/X
+ clkload121/X
+ clkload122/X
+ clkload123/X
+ clkload124/X
+ clkload125/X
+ clkload126/X
+ clkload127/Y
+ clkload128/Y
+ clkload129/X
+ clkload13/X
+ clkload130/X
+ clkload131/X
+ clkload132/X
+ clkload133/X
+ clkload134/X
+ clkload135/Y
+ clkload136/X
+ clkload137/Y
+ clkload138/X
+ clkload139/X
+ clkload14/X
+ clkload140/Y
+ clkload141/X
+ clkload142/Y
+ clkload143/Y
+ clkload144/X
+ clkload145/X
+ clkload146/X
+ clkload147/X
+ clkload148/X
+ clkload149/X
+ clkload15/X
+ clkload150/X
+ clkload151/X
+ clkload152/X
+ clkload153/X
+ clkload154/Y
+ clkload155/X
+ clkload156/Y
+ clkload157/Y
+ clkload158/X
+ clkload159/X
+ clkload16/X
+ clkload160/Y
+ clkload161/X
+ clkload162/X
+ clkload163/X
+ clkload164/Y
+ clkload165/Y
+ clkload166/Y
+ clkload167/X
+ clkload168/X
+ clkload169/X
+ clkload17/Y
+ clkload170/X
+ clkload171/X
+ clkload172/X
+ clkload173/X
+ clkload174/Y
+ clkload175/X
+ clkload176/X
+ clkload177/Y
+ clkload178/Y
+ clkload179/X
+ clkload18/X
+ clkload180/X
+ clkload181/X
+ clkload182/X
+ clkload183/Y
+ clkload184/X
+ clkload185/X
+ clkload186/X
+ clkload187/X
+ clkload188/X
+ clkload189/X
+ clkload19/X
+ clkload190/Y
+ clkload191/X
+ clkload192/X
+ clkload193/Y
+ clkload194/X
+ clkload195/X
+ clkload196/X
+ clkload197/X
+ clkload198/X
+ clkload199/Y
+ clkload2/X
+ clkload20/X
+ clkload200/Y
+ clkload201/X
+ clkload202/Y
+ clkload203/X
+ clkload204/Y
+ clkload205/Y
+ clkload206/Y
+ clkload207/Y
+ clkload208/Y
+ clkload209/X
+ clkload21/X
+ clkload210/Y
+ clkload211/Y
+ clkload212/X
+ clkload213/Y
+ clkload214/Y
+ clkload215/Y
+ clkload216/X
+ clkload217/Y
+ clkload218/X
+ clkload219/X
+ clkload22/X
+ clkload220/X
+ clkload221/X
+ clkload222/X
+ clkload223/X
+ clkload224/X
+ clkload225/X
+ clkload226/X
+ clkload227/X
+ clkload228/X
+ clkload229/X
+ clkload23/X
+ clkload230/X
+ clkload231/X
+ clkload232/X
+ clkload233/X
+ clkload234/X
+ clkload235/X
+ clkload236/X
+ clkload237/Y
+ clkload238/X
+ clkload239/Y
+ clkload24/X
+ clkload240/Y
+ clkload241/Y
+ clkload242/X
+ clkload243/Y
+ clkload244/X
+ clkload245/X
+ clkload246/X
+ clkload247/Y
+ clkload248/X
+ clkload249/X
+ clkload25/X
+ clkload250/X
+ clkload251/X
+ clkload252/Y
+ clkload253/Y
+ clkload254/Y
+ clkload255/X
+ clkload256/X
+ clkload257/X
+ clkload258/X
+ clkload259/X
+ clkload26/X
+ clkload260/X
+ clkload261/X
+ clkload262/Y
+ clkload263/X
+ clkload264/X
+ clkload265/X
+ clkload266/X
+ clkload267/Y
+ clkload268/Y
+ clkload269/Y
+ clkload27/X
+ clkload270/Y
+ clkload271/Y
+ clkload272/X
+ clkload273/X
+ clkload274/X
+ clkload275/Y
+ clkload276/X
+ clkload277/X
+ clkload278/X
+ clkload279/X
+ clkload28/X
+ clkload280/X
+ clkload281/X
+ clkload282/X
+ clkload283/X
+ clkload284/X
+ clkload285/Y
+ clkload286/Y
+ clkload287/Y
+ clkload288/Y
+ clkload289/Y
+ clkload29/X
+ clkload290/Y
+ clkload291/Y
+ clkload292/Y
+ clkload293/X
+ clkload294/X
+ clkload295/X
+ clkload296/Y
+ clkload297/X
+ clkload298/X
+ clkload299/X
+ clkload3/X
+ clkload30/X
+ clkload300/X
+ clkload301/X
+ clkload302/X
+ clkload303/X
+ clkload304/X
+ clkload305/Y
+ clkload306/X
+ clkload307/X
+ clkload308/X
+ clkload309/X
+ clkload31/X
+ clkload310/X
+ clkload311/X
+ clkload312/X
+ clkload313/Y
+ clkload314/X
+ clkload315/X
+ clkload316/Y
+ clkload317/X
+ clkload318/X
+ clkload319/X
+ clkload32/X
+ clkload320/Y
+ clkload321/Y
+ clkload322/X
+ clkload323/X
+ clkload324/Y
+ clkload325/X
+ clkload326/Y
+ clkload327/Y
+ clkload328/X
+ clkload329/X
+ clkload33/X
+ clkload330/Y
+ clkload331/X
+ clkload332/X
+ clkload333/X
+ clkload334/Y
+ clkload335/X
+ clkload336/Y
+ clkload337/Y
+ clkload338/Y
+ clkload339/Y
+ clkload34/X
+ clkload340/Y
+ clkload341/Y
+ clkload342/X
+ clkload343/Y
+ clkload344/X
+ clkload345/Y
+ clkload346/X
+ clkload347/X
+ clkload348/X
+ clkload349/X
+ clkload35/X
+ clkload350/Y
+ clkload351/X
+ clkload352/X
+ clkload353/X
+ clkload354/X
+ clkload355/Y
+ clkload356/X
+ clkload357/X
+ clkload358/X
+ clkload359/X
+ clkload36/Y
+ clkload360/X
+ clkload361/Y
+ clkload362/X
+ clkload363/X
+ clkload364/X
+ clkload365/X
+ clkload366/X
+ clkload367/X
+ clkload368/X
+ clkload369/X
+ clkload37/X
+ clkload370/X
+ clkload371/X
+ clkload372/X
+ clkload373/X
+ clkload374/X
+ clkload375/X
+ clkload376/Y
+ clkload377/X
+ clkload378/Y
+ clkload379/X
+ clkload38/X
+ clkload380/X
+ clkload381/Y
+ clkload382/X
+ clkload383/X
+ clkload384/Y
+ clkload385/X
+ clkload386/X
+ clkload387/X
+ clkload388/Y
+ clkload389/X
+ clkload39/X
+ clkload390/Y
+ clkload391/X
+ clkload392/X
+ clkload393/Y
+ clkload394/X
+ clkload395/Y
+ clkload396/X
+ clkload397/X
+ clkload398/Y
+ clkload399/X
+ clkload4/X
+ clkload40/X
+ clkload400/X
+ clkload401/Y
+ clkload402/X
+ clkload403/X
+ clkload404/X
+ clkload405/X
+ clkload406/X
+ clkload407/X
+ clkload408/Y
+ clkload409/X
+ clkload41/X
+ clkload410/X
+ clkload411/X
+ clkload412/X
+ clkload413/X
+ clkload414/X
+ clkload415/X
+ clkload416/Y
+ clkload417/X
+ clkload418/X
+ clkload419/Y
+ clkload42/X
+ clkload420/X
+ clkload421/X
+ clkload422/Y
+ clkload423/X
+ clkload424/X
+ clkload425/X
+ clkload426/Y
+ clkload427/X
+ clkload428/X
+ clkload429/X
+ clkload43/X
+ clkload430/X
+ clkload431/X
+ clkload432/Y
+ clkload433/Y
+ clkload434/X
+ clkload435/X
+ clkload436/X
+ clkload437/X
+ clkload438/X
+ clkload439/X
+ clkload44/X
+ clkload440/Y
+ clkload441/Y
+ clkload442/X
+ clkload443/X
+ clkload444/Y
+ clkload445/Y
+ clkload446/Y
+ clkload447/X
+ clkload448/X
+ clkload449/X
+ clkload45/X
+ clkload450/X
+ clkload451/X
+ clkload452/X
+ clkload453/X
+ clkload454/X
+ clkload455/X
+ clkload456/Y
+ clkload457/X
+ clkload458/Y
+ clkload459/X
+ clkload46/X
+ clkload460/X
+ clkload461/X
+ clkload462/X
+ clkload463/X
+ clkload464/X
+ clkload465/X
+ clkload466/X
+ clkload467/X
+ clkload468/X
+ clkload469/X
+ clkload47/X
+ clkload470/X
+ clkload471/X
+ clkload472/X
+ clkload473/X
+ clkload474/X
+ clkload475/X
+ clkload476/X
+ clkload477/X
+ clkload478/X
+ clkload479/Y
+ clkload48/X
+ clkload480/Y
+ clkload481/Y
+ clkload482/Y
+ clkload483/X
+ clkload484/X
+ clkload485/X
+ clkload486/X
+ clkload487/X
+ clkload488/X
+ clkload489/Y
+ clkload49/Y
+ clkload490/X
+ clkload491/X
+ clkload492/X
+ clkload493/Y
+ clkload494/Y
+ clkload495/Y
+ clkload496/X
+ clkload497/Y
+ clkload498/Y
+ clkload499/Y
+ clkload5/X
+ clkload50/X
+ clkload500/X
+ clkload501/X
+ clkload502/X
+ clkload503/X
+ clkload504/X
+ clkload505/X
+ clkload506/Y
+ clkload507/X
+ clkload508/Y
+ clkload509/X
+ clkload51/X
+ clkload510/Y
+ clkload511/X
+ clkload512/X
+ clkload513/X
+ clkload514/Y
+ clkload515/X
+ clkload516/X
+ clkload517/Y
+ clkload518/X
+ clkload519/X
+ clkload52/X
+ clkload53/X
+ clkload54/X
+ clkload55/X
+ clkload56/Y
+ clkload57/X
+ clkload58/X
+ clkload59/X
+ clkload6/X
+ clkload60/Y
+ clkload61/Y
+ clkload62/X
+ clkload63/X
+ clkload64/X
+ clkload65/X
+ clkload66/Y
+ clkload67/X
+ clkload68/X
+ clkload69/X
+ clkload7/X
+ clkload70/X
+ clkload71/X
+ clkload72/X
+ clkload73/X
+ clkload74/Y
+ clkload75/X
+ clkload76/Y
+ clkload77/Y
+ clkload78/X
+ clkload79/X
+ clkload8/X
+ clkload80/X
+ clkload81/X
+ clkload82/X
+ clkload83/Y
+ clkload84/X
+ clkload85/X
+ clkload86/Y
+ clkload87/X
+ clkload88/Y
+ clkload89/Y
+ clkload9/X
+ clkload90/X
+ clkload91/X
+ clkload92/X
+ clkload93/Y
+ clkload94/Y
+ clkload95/Y
+ clkload96/Y
+ clkload97/X
+ clkload98/X
+ clkload99/X
+Found 0 partially unannotated drivers.
+
+===========================================================================
+max slew violation count 54
+max fanout violation count 237
+max cap violation count 4
+============================================================================
+
+===========================================================================
+check_setup -verbose -unconstrained_endpoints -multiple_clock -no_clock -no_input_delay -loops -generated_clocks
+===========================================================================
