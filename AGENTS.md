@@ -1337,6 +1337,10 @@ capacitância no pior canto. O STA também registrou 237 violações de fanout.
 O roteiro apresenta os comandos, a ordem dos experimentos e as opções
 condicionadas ao diagnóstico de cada falha. [Roteiro de fechamento físico](openlane/cmos_stage2/fechamento-fisico.md)
 
+Em 11/12/2026, escolha o melhor resultado concluído para preparar a entrega.
+Se ainda houver violações, registre-as no relatório da rodada escolhida e
+preserve a rastreabilidade dos artefatos. [Critérios da decisão de entrega](openlane/cmos_stage2/fechamento-fisico.md#decisão-de-entrega-em-11122026)
+
 ## 33.4 Evidências da rodada
 
 Cada alvo físico cria uma rodada em `build/openlane-stage2/<data-UTC>/`. Use o `summary.json`, o `console.log`, o snapshot da configuração e os resultados dessa mesma rodada. Preserve também o manifesto da síntese genérica com os hashes da ROM, RTL e netlist. Antes de declarar signoff, confira GDSII, netlist mapeada, métricas, timing, DRC, LVS e antena na rodada completa. [Locais dos artefatos](openlane/cmos_stage2/README.md#o-que-enviar-para-o-relatório)

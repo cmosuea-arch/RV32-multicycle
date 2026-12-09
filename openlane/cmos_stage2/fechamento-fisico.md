@@ -246,3 +246,20 @@ e relatórios de STA, antena, DRC e LVS. Use o GDSII, a GL e a figura
 do layout da mesma rodada para preencher o relatório. Registre as
 pendências que ainda apareçam nas evidências antes de declarar signoff.
 [Arquivos da rodada para o relatório](README.md#o-que-enviar-para-o-relatório)
+
+### Decisão de entrega em 11/12/2026
+
+Compare as rodadas concluídas até sexta-feira, 11/12. Se uma rodada cumprir
+os critérios de fechamento físico, use seus artefatos na entrega. Se
+restarem violações, prossiga com a melhor rodada documentada para preparar
+o pacote e o relatório.
+
+Entre as rodadas completas, dê preferência às que preservam setup e hold
+nos nove cantos, DRC e LVS aprovados e conectividade final. Compare as
+violações remanescentes de antena, slew e capacitância e registre a razão da
+escolha se houver ganhos em uma checagem e perdas em outra. A rodada de
+20% de 09/12 é a referência disponível para essa decisão.
+
+Registre no relatório as verificações aprovadas, as violações restantes e
+o status de signoff da rodada escolhida. Use o mesmo ID para GDSII, GL,
+configuração, imagem do layout e métricas.
