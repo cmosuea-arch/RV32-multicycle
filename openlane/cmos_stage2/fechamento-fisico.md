@@ -1,0 +1,248 @@
+# Roteiro de fechamento físico do `cmos_stage2`
+
+Execute no host Ubuntu da rodada de 09/12, na raiz do clone, com a imagem
+UNIC-CASS e o PDK SKY130A usados no NUC. Este roteiro cobre as violações
+medidas e os avisos que podem afetar a validação. Cada ajuste proposto precisa
+ser avaliado em uma rodada própria. [Preparação do ambiente](../../AGENTS.md#331-rodada-da-fase-2-em-outra-máquina)
+
+## Referência de comparação
+
+A rodada `20261209T150508425023Z` concluiu o fluxo completo com clock de
+100 ns, estratégia de síntese `DELAY 0`, margens de reparo de slew e
+capacitância de 20% e alvo de hold pós-GRT de 0,35 ns. O commit `bef1083`
+arquiva a configuração efetivamente usada, os relatórios e o layout.
+Use o mesmo RTL, ROM, SDC, imagem e PDK ao comparar os primeiros ajustes.
+[Registro da rodada de 20%](../../results/experiments/stage2-grt20-20261209/README.md)
+
+| Medida final | Referência |
+|---|---:|
+| Menor folga de setup entre os nove cantos | +48,428 ns |
+| Menor folga de hold entre os nove cantos | +0,152 ns |
+| Violações no pior canto de slew, capacitância e fanout | 21.105, 163 e 237 |
+| Redes e pinos com violação de antena | 2 e 2 |
+| Erros de DRC no roteador, Magic e KLayout | 0, 0 e 0 |
+| Erros de LVS e pinos desconectados | 0 e 0 |
+| Área do die e ocupação do core | 1,64424 mm² e 55,94% |
+
+## Executar e medir uma tentativa
+
+1. Confirme a revisão com `git rev-parse --short HEAD`, confira o ambiente
+   com `make openlane-env-check` e veja o espaço em disco com `df -h .`.
+   Para um clone novo, prepare também a ROM oficial e o ambiente de simulação.
+2. Aplique a alteração da tentativa em `openlane/cmos_stage2/config.json`.
+   Confira o arquivo com `python3 -m json.tool openlane/cmos_stage2/config.json`
+   e confira a diferença com `git diff -- openlane/cmos_stage2/config.json`.
+   Use a melhor configuração já medida como base e mude um ajuste por vez
+   para poder atribuir as diferenças ao ajuste testado.
+3. Execute o bloco abaixo. O alvo completo já inclui a síntese mapeada.
+   Se o executor apontar que falta o manifesto ou que um hash diverge, faça
+   `make stage2-synth`, espere o PASS dos dois boots e repita. Para um cache
+   sem o firmware oficial, faça `make official-fetch` antes de sintetizar.
+
+```bash
+mkdir -p results/logs
+set -o pipefail
+tentativa=antena-drt5
+log="results/logs/stage2-${tentativa}-$(date -u +%Y%m%dT%H%M%SZ)-terminal.log"
+make stage2-openlane 2>&1 | tee "$log"
+```
+
+Troque `tentativa` nas execuções seguintes. Use o diretório impresso em
+`Entradas e resultados isolados`. Enquanto estiver analisando a última
+execução, o comando abaixo recupera esse caminho do resumo do executor.
+Se a preparação falhar antes de criar o diretório, trate o erro exibido
+no terminal. Se o fluxo abortar mais tarde, preserve o diretório e abra
+o log da primeira etapa com falha.
+
+```bash
+run_dir=$(python3 -c 'import json; from pathlib import Path; print(json.loads(Path("results/logs/stage2_openlane.json").read_text())["work"])')
+run="$run_dir/design/runs/run"
+python3 -m json.tool "$run_dir/summary.json"
+rg -n 'DRT_ANTENNA_REPAIR|GRT_ANTENNA_REPAIR|GRT_DESIGN_REPAIR|GRT_RESIZER_HOLD' "$run/resolved.json"
+find "$run" \( -name antenna_summary.rpt -o -name summary.rpt -o -name checks.rpt \) -print
+```
+
+Se a execução exportou `final/metrics.json`, compare os resultados com os
+da rodada de 20%. Use o `summary.rpt` do STA **pós-roteamento** para
+conferir cada canto e o último relatório de antena de
+`OpenROAD.CheckAntennas` para localizar as redes restantes. Os prefixos
+numéricos das pastas das etapas podem mudar com a configuração.
+
+```bash
+referencia=results/experiments/stage2-grt20-20261209/run/final/metrics.json
+python3 - "$referencia" "$run/final/metrics.json" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+baseline, candidate = (json.loads(Path(path).read_text()) for path in sys.argv[1:])
+metrics = [
+    ('Folga mínima de setup (ns)', 'timing__setup__ws'),
+    ('Folga mínima de hold (ns)', 'timing__hold__ws'),
+    ('Violações de setup', 'timing__setup_vio__count'),
+    ('Violações de hold', 'timing__hold_vio__count'),
+    ('Slew no pior canto', 'design__max_slew_violation__count'),
+    ('Capacitância no pior canto', 'design__max_cap_violation__count'),
+    ('Fanout no pior canto', 'design__max_fanout_violation__count'),
+    ('Redes com antena', 'antenna__violating__nets'),
+    ('Pinos com antena', 'antenna__violating__pins'),
+    ('DRC roteador', 'route__drc_errors'),
+    ('DRC Magic', 'magic__drc_error__count'),
+    ('DRC KLayout', 'klayout__drc_error__count'),
+    ('Erros de LVS', 'design__lvs_error__count'),
+    ('Pinos desconectados', 'design__disconnected_pin__count'),
+    ('Redes sem parasitas após filtro', 'timing__unannotated_net_filtered__count'),
+    ('Área do die (µm²)', 'design__die__area'),
+    ('Fração ocupada do core', 'design__instance__utilization'),
+]
+print(f'{"Medida":40} {"Referência":>14} {"Tentativa":>14}')
+for label, key in metrics:
+    before = baseline.get(key, 'ausente')
+    after = candidate.get(key, 'ausente')
+    if isinstance(before, float):
+        before = f'{before:.6f}'
+    if isinstance(after, float):
+        after = f'{after:.6f}'
+    print(f'{label:40} {before:>14} {after:>14}')
+PY
+```
+
+Encare campo ausente como verificação pendente. Registre o ID da rodada,
+as entradas, as alterações, o tempo, as métricas e o próximo passo. O
+executor aponta para a última tentativa em `results/logs/stage2_openlane.json`.
+Guarde o caminho de cada rodada para consultar as anteriores.
+[Coleta das evidências](README.md#o-que-enviar-para-o-relatório)
+
+## 1. Antena
+
+Na referência, `net4347` em `_40464_/C` e `net7852` em `_55266_/A0`
+excederam a razão parcial de 400 em `met2`. A primeira apresentou 756,50
+e a segunda 492,17. O roteamento detalhado usou três iterações de reparo
+e o contador ainda caía nas últimas iterações.
+[Relatório final de antena](../../results/experiments/stage2-grt20-20261209/run/48-openroad-checkantennas-1/reports/antenna_summary.rpt)
+· [Log do roteamento detalhado](../../results/experiments/stage2-grt20-20261209/run/46-openroad-detailedrouting/openroad-detailedrouting.log)
+
+1. **Primeiro teste:** adicione `"DRT_ANTENNA_REPAIR_ITERS": 5` ao
+   `config.json`. Preserve a margem de antena de 10% da referência.
+   Confirme o limite efetivo em `resolved.json` e as iterações executadas
+   no log de `OpenROAD.DetailedRouting`. O teste passa quando o relatório
+   final aponta zero redes e pinos com violação.
+2. **Se as violações ainda caírem até o limite de iterações:** avalie
+   mais uma tentativa com limite maior. Se novas violações aparecerem
+   durante o roteamento detalhado, teste uma margem de reparo maior
+   em rodada própria. `DRT_ANTENNA_REPAIR_MARGIN=15` é um ponto de teste
+   para o reparo detalhado. Se o relatório **antes** do roteamento detalhado
+   ainda trouxer violações, avalie `GRT_ANTENNA_REPAIR_ITERS` ou
+   `GRT_ANTENNA_REPAIR_MARGIN` na etapa global.
+3. **Se as mesmas redes persistirem:** identifique os pinos no relatório
+   da rodada escolhida. Inspecione a rota e a regra da camada no OpenDB da
+   máquina que executou o fluxo. Se o diodo puder reduzir a razão, avalie
+   sua colocação perto dos pinos. O aviso `GRT-0243` indica que o reparo
+   com diodo encontrou uma limitação. Confirme a regra e o pino antes de
+   escolher a técnica. Um salto para camada superior próximo ao pino pode
+   encurtar o trecho exposto em `met2`. `DRT_ANTENNA_REPAIR_JUMPER_ONLY`
+   permite testar saltos no fluxo. A opção aplica a técnica a todo o
+   reparo detalhado e exige nova conferência das demais redes.
+4. **Se as violações ficarem espalhadas em redes longas:** compare o
+   roteamento e a posição dos pinos. Avalie `RUN_HEURISTIC_DIODE_INSERTION`
+   em uma tentativa separada quando a biblioteca e as regras favorecerem
+   diodos. Confira o espaço para posicionar células e o efeito sobre
+   capacitância, setup, hold e congestionamento.
+
+Para uma correção localizada, use uma cópia do banco físico da rodada
+escolhida, antes da inserção das células de preenchimento, e registre a
+mudança como ECO. Relegalize se houver células novas, reroteie, reponha as células
+de preenchimento e repita extração e verificações. Exporte o GDSII e a
+netlist do banco corrigido. Use os nomes de rede daquela rodada, pois
+o resizer pode renumerá-los.
+[Reparo de antena no OpenROAD](https://openroad.readthedocs.io/en/latest/main/openroad/grt/README.html#repair-antennas)
+· [Variáveis do LibreLane](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html)
+· [Regras de antena SKY130](https://skywater-pdk.readthedocs.io/en/main/rules/antenna.html)
+
+## 2. Slew, capacitância e fanout
+
+Abra os grupos `max slew`, `max capacitance` e `max fanout` do
+`checks.rpt` de `max_ss_100C_1v60`. Comece pelos maiores excessos e
+pelos drivers que aparecem em várias violações. No OpenDB, levante
+tipo de célula, pinos de carga, ramificações e geometria da rota.
+O relatório de comprimento ajuda a distinguir cargas concentradas de fios
+longos. A passagem de 10% para 20% reduziu os piores contadores de slew e
+capacitância, mas 140 dos 163 pinos que ainda violam capacitância pertencem
+a instâncias `fanout*`.
+[Violações por pino](../../results/experiments/stage2-grt20-20261209/run/57-openroad-stapostpnr/max_ss_100C_1v60/checks.rpt)
+· [Comprimentos das redes](../../results/experiments/stage2-grt20-20261209/run/52-odb-reportwirelength/wire_lengths.csv)
+
+```bash
+checks=$(find "$run" -path '*-openroad-stapostpnr/max_ss_100C_1v60/checks.rpt' -print -quit)
+rg -n '^(max slew|max capacitance|max fanout)$' "$checks"
+```
+
+Abra o arquivo nas linhas indicadas. As primeiras linhas com
+`(VIOLATED)` de cada grupo dão os pinos com pior folga naquela checagem.
+
+| Diagnóstico confirmado | Ajuste a testar em rodada própria |
+|---|---|
+| Ramo concentra muitas entradas de células | Redistribuir as cargas em ramos com buffers. Conferir também o driver comum aos ramos. |
+| Driver fraco para a carga local | Redimensionar para uma célula equivalente com maior capacidade de acionamento. Conferir a carga adicional no estágio anterior. |
+| Trecho longo após o roteamento | Encurtar o trajeto ou limitar o comprimento que dispara inserção de buffers com `GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH`, usando o comprimento em µm das redes afetadas para orientar o teste. |
+| Reparo pós-GRT deixa transições ou cargas próximas ao limite | Testar primeiro uma das margens `GRT_DESIGN_REPAIR_MAX_SLEW_PCT` ou `GRT_DESIGN_REPAIR_MAX_CAP_PCT`, de 20 para 25 como ponto de comparação. Manter a alteração se melhorar o STA final. |
+| Violações concentradas em ramos do clock propagado | Inspecionar `OpenROAD.CTS`, `clock.rpt` e os pinos afetados. Avaliar agrupamento de cargas ou comprimento dos segmentos em CTS e repetir a medição de skew, setup e hold. |
+| Congestionamento impede buffers ou provoca detours | Medir a região e tentar menor densidade de placement ou mais área no floorplan, em ajuste separado. Conferir área final, comprimento dos fios e DRC. |
+| As mesmas redes do datapath continuam dominando | Mapear a lógica sintetizada ao RTL. Avaliar uma mudança estrutural localizada com evidência de ganho. Se o RTL ou a ROM mudar, repetir regressão, firmware oficial e síntese genérica antes do fluxo físico. |
+
+Compare o pior canto e o canto nominal após cada tentativa. O objetivo
+para slew e capacitância é chegar a zero em todos os cantos. Registre a
+evolução de fanout e valide a restrição aplicada aos pinos que ainda falham.
+Preserve as restrições elétricas da biblioteca e as folgas positivas de
+setup e hold. O reparo elétrico pode mudar as rotas e reintroduzir antena.
+[Reparo de redes no OpenROAD](https://openroad.readthedocs.io/en/latest/main/openroad/rsz/README.html#repair-design)
+· [Síntese da árvore de clock](https://openroad.readthedocs.io/en/latest/main/openroad/cts/README.html)
+
+## 3. Se setup ou hold voltar a falhar
+
+- **Hold:** abra `min.rpt` nos cantos com folga negativa. Identifique se
+  a origem voltou a ser `rst_i` ou passou a ser interna ao núcleo. Compare
+  a estimativa pós-GRT com o STA após extração. Se a folga do resizer se
+  perdeu na extração, teste margem maior em `GRT_RESIZER_HOLD_SLACK_MARGIN`.
+  Se o log mostrar esgotamento do limite de buffers ou da ocupação, avalie
+  a capacidade disponível antes de ampliar esse limite. Mudar o atraso
+  externo do reset exige evidência do contrato de interface.
+- **Setup:** abra `max.rpt` e identifique o trecho dominante. Use
+  redimensionamento, divisão de carga ou ajuste de rota conforme o caminho.
+  Se a análise apontar profundidade lógica do datapath, trate como mudança
+  RTL com regressão completa. Preserve o clock de 100 ns para comparar as
+  rodadas físicas.
+
+Confirme setup e hold sem violações nos nove cantos extraídos, mantendo a
+definição do clock e as restrições reais da interface. Compare as métricas
+de slew, capacitância, área e ocupação quando inserir ou redimensionar
+buffers. [Fechamento de timing no LibreLane](https://librelane.readthedocs.io/en/stable/usage/timing_closure/index.html)
+
+## 4. Outros avisos e falhas que podem aparecer
+
+| Sinal observado | Verificação e correção |
+|---|---|
+| `RSZ-0020` ou `EST-0026` | Na referência, houve aviso de duas redes flutuantes durante o repair e de rotas estimadas ausentes. Confira pinos desconectados, LVS e parasitas não anotados após o filtro no STA final. Se houver falha final, identifique fonte e cargas no OpenDB, corrija a conexão ou a rota e repita extração e LVS. |
+| `STA-1140` sobre biblioteca duplicada | Compare os arquivos Liberty e os cantos carregados. O log de referência carrega a mesma biblioteca para cantos com parasitas diferentes. Se houver bibliotecas de versões distintas para a mesma célula e o mesmo canto, alinhe a imagem e o PDK antes de repetir o STA. |
+| DRC diferente de zero | Localize regra, camada e coordenadas no relatório do roteador, Magic ou KLayout. Corrija a geometria ou o roteamento na etapa que produziu o marcador e reexecute os três checks. O aviso `DRT-0349` de suporte a `LEF58_ENCLOSURE` deve ser rastreado junto aos relatórios dos verificadores e à versão do PDK. |
+| LVS diferente de zero | Verifique se netlist, LEF e GDSII são da mesma execução. Localize abertos, curtos, pinos e conexões de alimentação no relatório do Netgen. Corrija no banco físico ou nas entradas e exporte novamente todos os arquivos afetados. |
+| `VSRC_LOC_FILES` ausente | Registre a estimativa de IR drop como preliminar. Para validar IR drop do chip integrado, use a posição real das fontes VPWR e VGND e confirme a conectividade da PDN. Incorpore esses arquivos às entradas arquivadas e aos hashes da rodada. O executor atual congela RTL, ROM, configuração e SDC, então confirme também como as fontes ficarão disponíveis no contêiner. |
+| `WIRE_LENGTH_THRESHOLD` ausente | Use `wire_lengths.csv` para localizar fios longos. Se houver um limite de projeto definido, configure o verificador com esse limite. Para corrigir uma rede identificada, use o diagnóstico de comprimento e carga da etapa 2. |
+| ABC com `Killed` ou código 137 | Preserve o log e confirme falta de memória no log do kernel conforme a seção 33.1 do AGENTS. Refaça com `DELAY 0` e recursos equivalentes aos do NUC. |
+
+[Log de referência](../../results/experiments/stage2-grt20-20261209/console.log)
+· [Análise de IR drop no OpenROAD](https://openroad.readthedocs.io/en/latest/main/openroad/psm/README.html)
+
+## 5. Fechamento e entrega
+
+Escolha a rodada que reúne, no mesmo layout, setup e hold aprovados nos
+nove cantos, slew e capacitância dentro dos limites, antena zerada, DRC
+e LVS aprovados e pinos conectados. Confira e registre fanout, área e
+ocupação e documente o escopo da análise de IR drop.
+
+Arquive o `summary.json`, `console.log`, o log do terminal, configuração
+congelada, SDC, manifesto da síntese genérica, `resolved.json`, métricas
+e relatórios de STA, antena, DRC e LVS. Use o GDSII, a GL e a figura
+do layout da mesma rodada para preencher o relatório. Registre as
+pendências que ainda apareçam nas evidências antes de declarar signoff.
+[Arquivos da rodada para o relatório](README.md#o-que-enviar-para-o-relatório)

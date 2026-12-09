@@ -1250,6 +1250,9 @@ Confira a RAM visível dentro do Ubuntu ou WSL2 e o swap antes da síntese mapea
 
 ## 33.2 Rodada de correção física na máquina de 03/12
 
+Na máquina que já concluiu a rodada de 09/12, use a
+[seção de antena e limites elétricos](#333-antena-e-limites-elétricos-após-a-rodada-de-0912).
+
 A rodada `20261203T130935906351Z` gerou GDSII, com DRC, LVS e antena zerados.
 O STA pós-roteamento registrou hold negativo em sete dos nove cantos, com
 pior folga de −0,301 ns. As 50 ocorrências somadas entre cantos partiram de
@@ -1307,7 +1310,34 @@ um contrato que descreva como o reset chega ao chip. Se uma etapa abortar
 antes do STA final, preserve os logs e diagnostique o primeiro erro antes de
 repetir o fluxo.
 
-## 33.3 Evidências da rodada
+## 33.3 Antena e limites elétricos após a rodada de 09/12
+
+Use a rodada `20261209T150508425023Z` como referência. Ela exportou o
+GDSII e a GL e aprovou setup, hold, DRC e LVS. O signoff segue pendente
+com duas redes de antena em `met2`, 21.105 violações de slew e 163 de
+capacitância no pior canto. O STA também registrou 237 violações de fanout.
+[Registro da rodada](results/experiments/stage2-grt20-20261209/README.md)
+
+1. Na máquina da rodada de referência, confirme o ambiente e o manifesto
+   genérico. Parta da configuração com margens elétricas de 20%. O primeiro
+   teste é `DRT_ANTENNA_REPAIR_ITERS=5`. Execute `make stage2-openlane` com
+   o log da tentativa e confira o relatório final de antena.
+2. Se antena persistir, localize as redes e pinos na rodada atual. Use a
+   contagem por iteração, a camada e a regra do PDK para escolher entre
+   reforçar o reparo automático, inserir diodo ou testar um salto de camada.
+3. Trate slew, capacitância e fanout pelo `checks.rpt` pós-roteamento.
+   Localize os drivers e as cargas das redes com maior excesso. Compare
+   cada ajuste com a rodada de referência, mantendo as restrições de timing
+   e limites elétricos. Investigue novamente qualquer regressão em setup,
+   hold, DRC, LVS, conectividade ou antena.
+4. Confira os avisos de parasitas, conectividade e fontes de alimentação
+   com os relatórios finais. Registre o escopo da análise de IR drop.
+   Arquive a configuração, os relatórios, o GDSII e a GL da mesma rodada.
+
+O roteiro apresenta os comandos, a ordem dos experimentos e as opções
+condicionadas ao diagnóstico de cada falha. [Roteiro de fechamento físico](openlane/cmos_stage2/fechamento-fisico.md)
+
+## 33.4 Evidências da rodada
 
 Cada alvo físico cria uma rodada em `build/openlane-stage2/<data-UTC>/`. Use o `summary.json`, o `console.log`, o snapshot da configuração e os resultados dessa mesma rodada. Preserve também o manifesto da síntese genérica com os hashes da ROM, RTL e netlist. Antes de declarar signoff, confira GDSII, netlist mapeada, métricas, timing, DRC, LVS e antena na rodada completa. [Locais dos artefatos](openlane/cmos_stage2/README.md#o-que-enviar-para-o-relatório)
 

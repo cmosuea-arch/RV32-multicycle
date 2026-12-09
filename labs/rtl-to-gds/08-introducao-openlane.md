@@ -11,6 +11,9 @@ a infraestrutura já configurada e identificar a preparação pendente. Leia
 
 ## Fluxo físico da Fase 2
 
+Para a rodada de correção na máquina que já executou o fluxo de 09/12, use
+o [roteiro de fechamento físico](../../openlane/cmos_stage2/fechamento-fisico.md).
+
 Use a mesma revisão, a mesma ROM e o `PASS` da síntese genérica gerado na máquina nova pela [aula 7](07-sintese.md#fase-2-em-uma-máquina-nova). Execute os alvos `make` no terminal Ubuntu do host, nativo ou WSL2. O wrapper abre o Docker com o PDK `sky130A` e grava os resultados no clone.
 
 ### 1. Conferir recursos e Docker

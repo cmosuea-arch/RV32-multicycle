@@ -1,5 +1,7 @@
 # Rodada física do CMOS RISC-V para a Fase 2
 
+Para continuar a partir do layout de 09/12, siga o [roteiro de fechamento físico](fechamento-fisico.md).
+
 A configuração seleciona `cmos_stage2`, com ROM de 2 KiB e RAM de 1 KiB. O
 top expõe clock, reset e três sinais de resultado para que a versão sintetizada
 possa executar o mesmo firmware oficial verificado no RTL. A interface é uma
