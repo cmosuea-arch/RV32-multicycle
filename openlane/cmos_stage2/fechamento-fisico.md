@@ -44,7 +44,7 @@ Use o mesmo RTL, ROM, SDC, imagem e PDK ao comparar os primeiros ajustes.
 ```bash
 mkdir -p results/logs
 set -o pipefail
-tentativa=drt5-wire250
+tentativa=cts5-wire200-slew25
 log="results/logs/stage2-${tentativa}-$(date -u +%Y%m%dT%H%M%SZ)-terminal.log"
 make stage2-openlane 2>&1 | tee "$log"
 ```
@@ -259,16 +259,15 @@ o pacote e o relatório.
 Entre as rodadas completas, dê preferência às que preservam setup e hold
 nos nove cantos, DRC e LVS aprovados e conectividade final. Compare as
 violações remanescentes de antena, slew e capacitância e registre a razão da
-escolha se houver ganhos em uma checagem e perdas em outra. Use a rodada de
-300 µm como referência para decidir se a última tentativa a substitui.
+escolha se houver ganhos em uma checagem e perdas em outra.
 
 Registre no relatório as verificações aprovadas, as violações restantes e
 o status de signoff da rodada escolhida. Use o mesmo ID para GDSII, GL,
 configuração, imagem do layout e métricas.
 
-### Melhor rodada disponível em 11/12/2026
+### Quinta rodada (300 µm)
 
-A rodada `20261210T172620232807Z`, executada em 10/12 no Intel NUC11TNHi7, é a candidata de entrega atual. O fluxo retornou `PASS` em 2h37min32s e exportou GDSII e GL. A configuração de entrada usou 300 µm no reparo pós-GRT, cinco passadas máximas de reparo de antena, clock de 100 ns, margens elétricas de 20% e alvo de hold de 0,35 ns. O commit base `15ac86c` e os hashes da configuração, da ROM, do RTL e da imagem estão no [resumo da rodada](../../results/experiments/stage2-wire300-20261210/summary.json).
+A rodada `20261210T172620232807Z`, executada em 10/12 no Intel NUC11TNHi7, foi a candidata de entrega até a comparação de 11/12. O fluxo retornou `PASS` em 2h37min32s e exportou GDSII e GL. A configuração de entrada usou 300 µm no reparo pós-GRT, cinco passadas máximas de reparo de antena, clock de 100 ns, margens elétricas de 20% e alvo de hold de 0,35 ns. O commit base `15ac86c` e os hashes da configuração, da ROM, do RTL e da imagem estão no [resumo da rodada](../../results/experiments/stage2-wire300-20261210/summary.json).
 
 | Medida final | Antena zerada, sem limite explícito de 300 µm | Rodada de 300 µm |
 |---|---:|---:|
@@ -280,8 +279,44 @@ A rodada `20261210T172620232807Z`, executada em 10/12 no Intel NUC11TNHi7, é a 
 | Tempo total | 3h04min41s | 2h37min32s |
 | Área do die e ocupação do core | 1,64424 mm² e 55,94% | 1,64424 mm² e 56,51% |
 
-Na candidata, setup e hold passaram nos nove cantos. Antena, DRC do roteador, Magic e KLayout, LVS e pinos desconectados ficaram zerados. O reparo pós-GRT inseriu 2.065 buffers. A quinta passada de reparo de antena eliminou a rede restante. O signoff físico segue pendente por slew, capacitância e fanout. A análise de IR drop é preliminar devido à ausência de `VSRC_LOC_FILES`.
+Na quinta rodada, setup e hold passaram nos nove cantos. Antena, DRC do roteador, Magic e KLayout, LVS e pinos desconectados ficaram zerados. O reparo pós-GRT inseriu 2.065 buffers. A quinta passada de reparo de antena eliminou a rede restante. O signoff físico segue pendente por slew, capacitância e fanout. A análise de IR drop é preliminar devido à ausência de `VSRC_LOC_FILES`.
 
 [Configuração de entrada](../../results/experiments/stage2-wire300-20261210/config/source.json) · [GDSII compactado](../../results/experiments/stage2-wire300-20261210/run/final/gds/cmos_stage2.gds.gz) · [GL](../../results/experiments/stage2-wire300-20261210/run/final/nl/cmos_stage2.nl.v) · [Imagem exportada](../../results/experiments/stage2-wire300-20261210/run/final/render/cmos_stage2.png) · [Métricas finais](../../results/experiments/stage2-wire300-20261210/run/final/metrics.json) · [SHA-256 do pacote](../../results/experiments/stage2-wire300-20261210/SHA256SUMS).
 
-A última tentativa usa 250 µm na mesma etapa de reparo. Na candidata, 641 redes associadas a violações de slew e as 49 redes com violação de capacitância tinham comprimento roteado total de pelo menos 250 µm. O ajuste será avaliado com os mesmos critérios de timing e verificação física. A candidata de 300 µm permanece disponível enquanto a tentativa nova estiver pendente.
+### Sétima rodada (200 µm, CTS de 5 e margem de slew de 25%)
+
+A rodada `20261211T144510194176Z`, executada em 11/12/2026, é a candidata
+de entrega. O fluxo físico completo terminou com `PASS` em 2h25min42,897s
+e exportou o GDSII e a netlist mapeada (GL). O commit de referência é
+`fd65a45`. Os hashes das entradas confirmam que a sexta e a sétima usaram
+o mesmo RTL, ROM, SDC, manifesto da síntese genérica e imagem de execução.
+[Resumo da sétima](../../results/experiments/stage2-cts5-wire200-slew25-20261211/summary.json) · [Log do terminal](../../results/experiments/stage2-cts5-wire200-slew25-20261211/stage2-cts5-wire200-slew25-20261211T144510Z-terminal.log)
+
+| Medida final | Sexta (250 µm) | Sétima (200 µm) |
+|---|---:|---:|
+| Violações de slew no pior canto | 16.155 | 13.217 |
+| Violações de capacitância no pior canto | 18 | 4 |
+| Violações de fanout no pior canto | 195 | 4 |
+| Pior folga de setup | +47,507 ns | +47,045 ns |
+| Pior folga de hold | +0,083 ns | +0,196 ns |
+| Buffers inseridos no reparo pós-GRT | 3.184 | 5.635 |
+| Buffers de clock no layout final | 1.565 | 2.463 |
+| Área do die | 1,64424 mm² | 1,64424 mm² |
+| Ocupação do core | 56,80% | 58,11% |
+| Tempo total | 2h21min06s | 2h25min42,897s |
+
+A sétima reduziu as violações de slew em 18,2%, as de capacitância em
+77,8% e as de fanout em 97,9%. O CTS agrupou até cinco cargas por grupo.
+As quatro violações de fanout restantes aparecem em saídas de buffers
+`fanout*`, com 11 cargas para um limite de 10. As três alterações de
+configuração foram testadas em conjunto, então as reduções de slew e
+capacitância refletem o ajuste combinado.
+[Configuração resolvida](../../results/experiments/stage2-cts5-wire200-slew25-20261211/run/resolved.json) · [Log de CTS](../../results/experiments/stage2-cts5-wire200-slew25-20261211/run/35-openroad-cts/openroad-cts.log) · [STA do pior canto](../../results/experiments/stage2-cts5-wire200-slew25-20261211/run/57-openroad-stapostpnr/max_ss_100C_1v60/checks.rpt)
+
+Setup e hold passaram nos nove cantos. Antena, DRC do roteador, Magic e
+KLayout, LVS e pinos desconectados ficaram zerados. O signoff físico segue
+pendente por slew, capacitância e fanout. A análise de IR drop permanece
+preliminar devido à ausência de `VSRC_LOC_FILES`.
+[Métricas da sexta](../../results/experiments/stage2-cts5-wire200-slew25-20261211/comparison/metrics.json) · [Métricas da sétima](../../results/experiments/stage2-cts5-wire200-slew25-20261211/run/final/metrics.json)
+
+[GDSII compactado](../../results/experiments/stage2-cts5-wire200-slew25-20261211/run/final/gds/cmos_stage2.gds.gz) · [GL](../../results/experiments/stage2-cts5-wire200-slew25-20261211/run/final/nl/cmos_stage2.nl.v) · [Imagem do layout](../../results/experiments/stage2-cts5-wire200-slew25-20261211/run/final/render/cmos_stage2.png) · [SHA-256 do pacote](../../results/experiments/stage2-cts5-wire200-slew25-20261211/SHA256SUMS).
