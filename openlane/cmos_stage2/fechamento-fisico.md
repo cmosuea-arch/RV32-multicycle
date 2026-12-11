@@ -44,7 +44,7 @@ Use o mesmo RTL, ROM, SDC, imagem e PDK ao comparar os primeiros ajustes.
 ```bash
 mkdir -p results/logs
 set -o pipefail
-tentativa=drt5-wire300
+tentativa=drt5-wire250
 log="results/logs/stage2-${tentativa}-$(date -u +%Y%m%dT%H%M%SZ)-terminal.log"
 make stage2-openlane 2>&1 | tee "$log"
 ```
@@ -283,3 +283,5 @@ A rodada `20261210T172620232807Z`, executada em 10/12 no Intel NUC11TNHi7, é a 
 Na candidata, setup e hold passaram nos nove cantos. Antena, DRC do roteador, Magic e KLayout, LVS e pinos desconectados ficaram zerados. O reparo pós-GRT inseriu 2.065 buffers. A quinta passada de reparo de antena eliminou a rede restante. O signoff físico segue pendente por slew, capacitância e fanout. A análise de IR drop é preliminar devido à ausência de `VSRC_LOC_FILES`.
 
 [Configuração de entrada](../../results/experiments/stage2-wire300-20261210/config/source.json) · [GDSII compactado](../../results/experiments/stage2-wire300-20261210/run/final/gds/cmos_stage2.gds.gz) · [GL](../../results/experiments/stage2-wire300-20261210/run/final/nl/cmos_stage2.nl.v) · [Imagem exportada](../../results/experiments/stage2-wire300-20261210/run/final/render/cmos_stage2.png) · [Métricas finais](../../results/experiments/stage2-wire300-20261210/run/final/metrics.json) · [SHA-256 do pacote](../../results/experiments/stage2-wire300-20261210/SHA256SUMS).
+
+A última tentativa usa 250 µm na mesma etapa de reparo. Na candidata, 641 redes associadas a violações de slew e as 49 redes com violação de capacitância tinham comprimento roteado total de pelo menos 250 µm. O ajuste será avaliado com os mesmos critérios de timing e verificação física. A candidata de 300 µm permanece disponível enquanto a tentativa nova estiver pendente.
