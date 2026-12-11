@@ -7,6 +7,8 @@ ser avaliado em uma rodada própria. [Preparação do ambiente](../../AGENTS.md#
 
 ## Referência de comparação
 
+A referência para a próxima tentativa é a [rodada de 300 µm](#melhor-rodada-disponível-em-11122026), `20261210T172620232807Z`. As medições de 09/12 abaixo permanecem como histórico dos testes de antena e reparo elétrico.
+
 A rodada `20261209T150508425023Z` concluiu o fluxo completo com clock de
 100 ns, estratégia de síntese `DELAY 0`, margens de reparo de slew e
 capacitância de 20% e alvo de hold pós-GRT de 0,35 ns. O commit `bef1083`
@@ -42,7 +44,7 @@ Use o mesmo RTL, ROM, SDC, imagem e PDK ao comparar os primeiros ajustes.
 ```bash
 mkdir -p results/logs
 set -o pipefail
-tentativa=antena-drt5
+tentativa=drt5-wire300
 log="results/logs/stage2-${tentativa}-$(date -u +%Y%m%dT%H%M%SZ)-terminal.log"
 make stage2-openlane 2>&1 | tee "$log"
 ```
@@ -63,13 +65,13 @@ find "$run" \( -name antenna_summary.rpt -o -name summary.rpt -o -name checks.rp
 ```
 
 Se a execução exportou `final/metrics.json`, compare os resultados com os
-da rodada de 20%. Use o `summary.rpt` do STA **pós-roteamento** para
+da rodada de 300 µm. Use o `summary.rpt` do STA **pós-roteamento** para
 conferir cada canto e o último relatório de antena de
 `OpenROAD.CheckAntennas` para localizar as redes restantes. Os prefixos
 numéricos das pastas das etapas podem mudar com a configuração.
 
 ```bash
-referencia=results/experiments/stage2-grt20-20261209/run/final/metrics.json
+referencia=results/experiments/stage2-wire300-20261210/run/final/metrics.json
 python3 - "$referencia" "$run/final/metrics.json" <<'PY'
 import json
 from pathlib import Path
@@ -257,9 +259,27 @@ o pacote e o relatório.
 Entre as rodadas completas, dê preferência às que preservam setup e hold
 nos nove cantos, DRC e LVS aprovados e conectividade final. Compare as
 violações remanescentes de antena, slew e capacitância e registre a razão da
-escolha se houver ganhos em uma checagem e perdas em outra. A rodada de
-20% de 09/12 é a referência disponível para essa decisão.
+escolha se houver ganhos em uma checagem e perdas em outra. Use a rodada de
+300 µm como referência para decidir se a última tentativa a substitui.
 
 Registre no relatório as verificações aprovadas, as violações restantes e
 o status de signoff da rodada escolhida. Use o mesmo ID para GDSII, GL,
 configuração, imagem do layout e métricas.
+
+### Melhor rodada disponível em 11/12/2026
+
+A rodada `20261210T172620232807Z`, executada em 10/12 no Intel NUC11TNHi7, é a candidata de entrega atual. O fluxo retornou `PASS` em 2h37min32s e exportou GDSII e GL. A configuração de entrada usou 300 µm no reparo pós-GRT, cinco passadas máximas de reparo de antena, clock de 100 ns, margens elétricas de 20% e alvo de hold de 0,35 ns. O commit base `15ac86c` e os hashes da configuração, da ROM, do RTL e da imagem estão no [resumo da rodada](../../results/experiments/stage2-wire300-20261210/summary.json).
+
+| Medida final | Antena zerada, sem limite explícito de 300 µm | Rodada de 300 µm |
+|---|---:|---:|
+| Pior folga de setup | +48,428 ns | +48,065 ns |
+| Pior folga de hold | +0,152 ns | +0,183 ns |
+| Violações de slew no pior canto | 21.107 | 17.734 |
+| Violações de capacitância no pior canto | 164 | 49 |
+| Violações de fanout no pior canto | 237 | 199 |
+| Tempo total | 3h04min41s | 2h37min32s |
+| Área do die e ocupação do core | 1,64424 mm² e 55,94% | 1,64424 mm² e 56,51% |
+
+Na candidata, setup e hold passaram nos nove cantos. Antena, DRC do roteador, Magic e KLayout, LVS e pinos desconectados ficaram zerados. O reparo pós-GRT inseriu 2.065 buffers. A quinta passada de reparo de antena eliminou a rede restante. O signoff físico segue pendente por slew, capacitância e fanout. A análise de IR drop é preliminar devido à ausência de `VSRC_LOC_FILES`.
+
+[Configuração de entrada](../../results/experiments/stage2-wire300-20261210/config/source.json) · [GDSII compactado](../../results/experiments/stage2-wire300-20261210/run/final/gds/cmos_stage2.gds.gz) · [GL](../../results/experiments/stage2-wire300-20261210/run/final/nl/cmos_stage2.nl.v) · [Imagem exportada](../../results/experiments/stage2-wire300-20261210/run/final/render/cmos_stage2.png) · [Métricas finais](../../results/experiments/stage2-wire300-20261210/run/final/metrics.json) · [SHA-256 do pacote](../../results/experiments/stage2-wire300-20261210/SHA256SUMS).
