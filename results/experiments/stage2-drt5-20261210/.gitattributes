@@ -1,0 +1,2 @@
+# Preserve os bytes originais usados na verificação SHA-256 da rodada.
+** -text

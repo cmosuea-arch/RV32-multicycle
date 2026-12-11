@@ -1,0 +1,4 @@
+2026-12-10T11:40:05Z CHECKPOINT_RUNNING work=build/openlane-stage2/antena-drt5-checkpoint-20261210T114000Z log=results/logs/stage2-antena-drt5-checkpoint-20261210T114000Z-terminal.log
+2026-12-10T13:32:24Z CHECKPOINT_CLEAR metrics=build/openlane-stage2/antena-drt5-checkpoint-20261210T114000Z/design/runs/run/final/metrics.json
+2026-12-10T13:32:24Z FULL_RUNNING log=results/logs/stage2-antena-drt5-full-20261210T114000Z-terminal.log
+2026-12-10T16:37:05Z FULL_COMPLETE work=build/openlane-stage2/20261210T133224622134Z log=results/logs/stage2-antena-drt5-full-20261210T114000Z-terminal.log

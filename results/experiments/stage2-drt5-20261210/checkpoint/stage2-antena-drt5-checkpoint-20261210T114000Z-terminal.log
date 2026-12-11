@@ -1,0 +1,154 @@
+PDK set to sky130A
+[11:40:05] INFO     Starting a new run of the 'Classic' flow with    flow.py:654
+                    the tag 'run'.                                              
+[11:40:05] INFO     Starting…                                  sequential.py:339
+[11:40:05] INFO     Skipping step 'Verilator Lint'…            sequential.py:370
+[11:40:05] INFO     Skipping step 'Lint Timing Error Checker'… sequential.py:370
+[11:40:05] INFO     Skipping step 'Lint Errors Checker'…       sequential.py:370
+[11:40:05] INFO     Skipping step 'Lint Warnings Checker'…     sequential.py:370
+[11:40:05] INFO     Skipping step 'Generate JSON Header'…      sequential.py:370
+[11:40:05] INFO     Skipping step 'Synthesis'…                 sequential.py:370
+[11:40:05] INFO     Skipping step 'Unmapped Cells Checker'…    sequential.py:370
+[11:40:05] INFO     Skipping step 'Yosys Synth Checks'…        sequential.py:370
+[11:40:05] INFO     Skipping step 'Netlist Assign Statement    sequential.py:370
+                    Checker'…                                                   
+[11:40:06] INFO     Skipping step 'Check SDC Files'…           sequential.py:370
+[11:40:06] INFO     Skipping step 'Check Macro Instances'…     sequential.py:370
+[11:40:06] INFO     Skipping step 'STA (Pre-PnR)'…             sequential.py:370
+[11:40:06] INFO     Skipping step 'Floorplan Init'…            sequential.py:370
+[11:40:06] INFO     Skipping step 'Dump RC Values'…            sequential.py:370
+[11:40:06] INFO     Skipping step 'Check Antenna Properties of sequential.py:370
+                    Macros Pins in Their LEF Views'…                            
+[11:40:06] INFO     Skipping step 'Set Power Connections'…     sequential.py:370
+[11:40:06] INFO     Skipping step 'Manual Macro Placement'…    sequential.py:370
+[11:40:06] INFO     Skipping step 'Cut Rows'…                  sequential.py:370
+[11:40:06] INFO     Skipping step 'Tap/Decap Insertion'…       sequential.py:370
+[11:40:06] INFO     Skipping step 'Add PDN obstructions'…      sequential.py:370
+[11:40:06] INFO     Skipping step 'Generate PDN'…              sequential.py:370
+[11:40:06] INFO     Skipping step 'Remove PDN obstructions'…   sequential.py:370
+[11:40:06] INFO     Skipping step 'Add Obstructions'…          sequential.py:370
+[11:40:06] INFO     Skipping step 'Global Placement Skip IO'…  sequential.py:370
+[11:40:06] INFO     Skipping step 'I/O Placement'…             sequential.py:370
+[11:40:06] INFO     Skipping step 'Custom I/O Placement'…      sequential.py:370
+[11:40:06] INFO     Skipping step 'Apply DEF Template'…        sequential.py:370
+[11:40:06] INFO     Skipping step 'Global Placement'…          sequential.py:370
+[11:40:06] INFO     Skipping step 'Write Verilog Header'…      sequential.py:370
+[11:40:06] INFO     Skipping step 'Power Grid Violation        sequential.py:370
+                    Checker'…                                                   
+[11:40:06] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[11:40:06] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:370
+                    Placement)'…                                                
+[11:40:06] INFO     Skipping step 'Manual Global Placement'…   sequential.py:370
+[11:40:06] INFO     Skipping step 'Detailed Placement'…        sequential.py:370
+[11:40:06] INFO     Skipping step 'Clock Tree Synthesis'…      sequential.py:370
+[11:40:06] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[11:40:06] INFO     Skipping step 'Resizer Timing              sequential.py:370
+                    Optimizations (Post-Clock Tree                              
+                    Synthesis)'…                                                
+[11:40:06] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[11:40:06] INFO     Skipping step 'Global Routing'…            sequential.py:370
+[11:40:06] INFO     Skipping step 'Check Antennas'…            sequential.py:370
+[11:40:06] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:370
+                    Routing)'…                                                  
+[11:40:06] INFO     Skipping step 'Diodes on Ports'…           sequential.py:370
+[11:40:06] INFO     Gating variable for step                   sequential.py:362
+                    'Odb.HeuristicDiodeInsertion' set to                        
+                    'False'- the step will be skipped.                          
+[11:40:06] INFO     Skipping step 'Heuristic Diode Insertion'… sequential.py:370
+[11:40:06] INFO     Skipping step 'Antenna Repair'…            sequential.py:370
+[11:40:06] INFO     Skipping step 'Resizer Timing              sequential.py:370
+                    Optimizations (Post-Global Routing)'…                       
+[11:40:06] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+─────────────────────────────── Detailed Routing ───────────────────────────────
+[11:40:06] INFO     Running TritonRoute with 8 threads…         openroad.py:2000
+[11:40:07] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer mcon                   
+[11:40:07] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer mcon                   
+[11:40:07] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer via                    
+[11:40:07] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer via                    
+[11:40:07] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer via2                   
+[11:40:07] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer via2                   
+[11:40:07] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer via3                   
+[11:40:07] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer via3                   
+[11:40:07] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer via4                   
+[11:40:07] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer via4                   
+[12:06:01] WARNING  [GRT-0243] Unable to repair antennas on net  openroad.py:319
+                    with diodes.                                                
+[12:40:27] WARNING  [GRT-0243] Unable to repair antennas on net  openroad.py:319
+                    with diodes.                                                
+[13:07:44] WARNING  [GRT-0243] Unable to repair antennas on net  openroad.py:319
+                    with diodes.                                                
+───────────────────────────── Remove Obstructions ──────────────────────────────
+[13:31:45] INFO     'ROUTING_OBSTRUCTIONS' is not defined. Skipping   odb.py:589
+                    'Odb.RemoveRoutingObstructions'…                            
+──────────────────────────────── Check Antennas ────────────────────────────────
+───────────────────────── Routing Design Rule Checker ──────────────────────────
+[13:32:19] INFO     Check for Routing DRC errors clear.           checker.py:131
+─────────────────────────── Report Disconnected Pins ───────────────────────────
+────────────────────────── Disconnected Pins Checker ───────────────────────────
+[13:32:23] INFO     Check for critical disconnected pins clear.   checker.py:131
+[13:32:23] INFO     Skipping step 'Report Wire Length'…        sequential.py:370
+[13:32:23] INFO     Skipping step 'Wire Length Threshold       sequential.py:370
+                    Checker'…                                                   
+[13:32:23] INFO     Skipping step 'Fill Insertion'…            sequential.py:370
+[13:32:23] INFO     Skipping step 'Generate Cell Frequency     sequential.py:370
+                    Tables'…                                                    
+[13:32:23] INFO     Skipping step 'Parasitics (RC)             sequential.py:370
+                    Extraction'…                                                
+[13:32:23] INFO     Skipping step 'STA (Post-PnR)'…            sequential.py:370
+[13:32:23] INFO     Skipping step 'IR Drop Report'…            sequential.py:370
+[13:32:23] INFO     Skipping step 'GDSII Stream Out (Magic)'…  sequential.py:370
+[13:32:23] INFO     Skipping step 'GDSII Stream Out            sequential.py:370
+                    (KLayout)'…                                                 
+[13:32:23] INFO     Skipping step 'Render Image (w/ KLayout)'… sequential.py:370
+[13:32:23] INFO     Skipping step 'Write LEF (Magic)'…         sequential.py:370
+[13:32:23] INFO     Skipping step 'Check Antenna Properties of sequential.py:370
+                    Pins in The Generated Design LEF view'…                     
+[13:32:23] INFO     Skipping step 'KLayout vs. Magic XOR'…     sequential.py:370
+[13:32:23] INFO     Skipping step 'XOR Difference Checker'…    sequential.py:370
+[13:32:23] INFO     Skipping step 'DRC'…                       sequential.py:370
+[13:32:23] INFO     Skipping step 'Design Rule Check           sequential.py:370
+                    (KLayout)'…                                                 
+[13:32:23] INFO     Skipping step 'Magic DRC Checker'…         sequential.py:370
+[13:32:23] INFO     Skipping step 'KLayout DRC Checker'…       sequential.py:370
+[13:32:23] INFO     Skipping step 'SPICE Extraction'…          sequential.py:370
+[13:32:23] INFO     Skipping step 'Illegal Overlap Checker'…   sequential.py:370
+[13:32:23] INFO     Skipping step 'Netgen LVS'…                sequential.py:370
+[13:32:23] INFO     Skipping step 'LVS Error Checker'…         sequential.py:370
+[13:32:23] INFO     Gating variable for step 'Yosys.EQY' set   sequential.py:362
+                    to 'False'- the step will be skipped.                       
+[13:32:23] INFO     Skipping step 'Equivalence Check'…         sequential.py:370
+[13:32:23] INFO     Skipping step 'Setup Timing Violations     sequential.py:370
+                    Checker'…                                                   
+[13:32:23] INFO     Skipping step 'Hold Timing Violations      sequential.py:370
+                    Checker'…                                                   
+[13:32:23] INFO     Skipping step 'Max Slew Violations         sequential.py:370
+                    Checker'…                                                   
+[13:32:23] INFO     Skipping step 'Max Cap Violations          sequential.py:370
+                    Checker'…                                                   
+[13:32:23] INFO     Skipping step 'Report Manufacturability'…  sequential.py:370
+[13:32:23] INFO     Saving views to                                 state.py:209
+                    '/home/designer/shared/cmos-riscv/build/openlan             
+                    e-stage2/antena-drt5-checkpoint-20261210T114000             
+                    Z/design/runs/run/final'…                                   
+[13:32:23] INFO     Flow complete.                             sequential.py:413
+
+
+[13:32:23] WARNING  The following warnings were generated by the     flow.py:699
+                    flow:                                                       
+[13:32:23] WARNING  [OpenROAD.DetailedRouting] [DRT-0349]            flow.py:701
+                    LEF58_ENCLOSURE with no CUTCLASS is not                     
+                    supported. Skipping for layer mcon (and 9                   
+                    similar warnings)                                           
+[13:32:23] WARNING  [OpenROAD.DetailedRouting] [GRT-0243] Unable to  flow.py:701
+                    repair antennas on net with diodes. (and 2                  
+                    similar warnings)                                           
