@@ -1337,9 +1337,160 @@ capacitância no pior canto. O STA também registrou 237 violações de fanout.
 O roteiro apresenta os comandos, a ordem dos experimentos e as opções
 condicionadas ao diagnóstico de cada falha. [Roteiro de fechamento físico](openlane/cmos_stage2/fechamento-fisico.md)
 
-Em 11/12/2026, escolha o melhor resultado concluído para preparar a entrega.
-Se ainda houver violações, registre-as no relatório da rodada escolhida e
-preserve a rastreabilidade dos artefatos. [Critérios da decisão de entrega](openlane/cmos_stage2/fechamento-fisico.md#decisão-de-entrega-em-11122026)
+### Efeito do reparo de antena nas demais violações
+
+As rodadas completas de 09 e 10/12 mostram por que a decisão de aceitar
+um ajuste precisa considerar todas as violações juntas.
+
+| Rodada | Tempo total | Redes com antena | Slew | Capacitância | Fanout |
+|---|---:|---:|---:|---:|---:|
+| [09/12 · referência](results/experiments/stage2-grt20-20261209/summary.json) | 2 h 53 min 46 s | 2 | 21.105 | 163 | 237 |
+| [10/12 · mais iterações de reparo de antena](results/experiments/stage2-drt5-20261210/summary.json) | 3 h 04 min 36 s | 0 | 21.107 | 164 | 237 |
+| [10/12 · ajuste de comprimento de fio](results/experiments/stage2-wire300-20261210/summary.json) | 2 h 37 min 28 s | 0 | 17.734 | 49 | 199 |
+
+O ajuste de antena zerou as redes afetadas e elevou slew e capacitância.
+Pelo critério atual, essa tentativa ficaria no histórico para diagnóstico.
+A rodada com ajuste de comprimento de fio reduziu as três contagens
+elétricas e preservou o zero de antena. A promoção ainda depende das
+checagens físicas e da simulação da netlist dessa mesma rodada.
+
+Há também o relato de uma rodada de aproximadamente cinco horas que zerou
+antena e piorou outras violações. Para confirmar a duração e o ponto de
+partida dessa rodada, associe ao relato o `console.log`, o `summary.json`
+e a configuração da execução correspondente.
+
+### Execução automática no NUC
+
+O alvo `stage2-openlane-tune` do Makefile chama
+[scripts/openlane/tune_stage2.py](scripts/openlane/tune_stage2.py).
+**Decisão para a entrega.** Mantenha a automação atual. Use os relatórios
+de uma rodada completa para escolher o próximo ajuste, teste um parâmetro
+enquanto houver progresso e combine dois somente quando as medições
+isoladas justificarem o par. Valide toda candidata no fluxo completo.
+O script chama [run_simple.py](scripts/openlane/run_simple.py) com a etapa
+`full`, cria um diretório novo e roda o LibreLane desde a síntese mapeada
+até o roteamento e as checagens finais. O manifesto da síntese genérica
+serve de pré-requisito enquanto os hashes das entradas e da netlist
+conferirem. O checkpoint da busca guarda a configuração, as métricas e os
+caminhos dos artefatos da melhor rodada. `--baseline` usa esse registro
+para comparar novas execuções completas.
+
+#### Preparar o NUC
+
+Use a raiz do clone no terminal Linux do NUC. Confirme que a revisão da
+automação está aplicada, que o disco tem espaço para as rodadas e o pacote
+final e que a máquina tem RAM e swap disponíveis. Se uma rodada manual
+estiver ativa, acompanhe-a até gravar seu `summary.json` antes de iniciar a
+busca. Mantenha uma execução física por vez no NUC.
+
+```bash
+git rev-parse --short HEAD
+git status --short
+test -f scripts/openlane/tune_stage2.py
+free -h
+swapon --show
+df -h .
+docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+make openlane-env-check
+docker image inspect "${UNICCASS_DOCKER_IMAGE:-isaiassh/unic-cass-tools:1.1.0}" --format '{{.Id}}'
+```
+
+Use a imagem com o mesmo `image_id` da referência e o PDK SKY130A. Se o
+check informar que falta a imagem, execute `make setup-openlane` e confira
+o ID antes de avançar. Se faltar a ROM oficial local, execute
+`make official-fetch`. Se o manifesto genérico estiver ausente, inválido
+ou desatualizado, execute `make stage2-synth` uma vez e confira o PASS dos
+dois boots e `results/logs/stage2_synth.json`. Se for um clone novo, use a
+preparação da [aula de síntese](labs/rtl-to-gds/07-sintese.md#fase-2-em-uma-máquina-nova).
+
+Confira a referência escolhida antes de ocupar o NUC. Em 13/12/2026, o
+`--dry-run` neste clone reconheceu a sétima rodada, com 0 redes e 0 pinos
+de antena, 13.217 violações de slew, 4 de capacitância e 4 de fanout. O
+primeiro ajuste sugerido foi a margem de slew de 25% para 30%. Se o NUC
+já tiver uma rodada posterior completa e comparável, confira seu resumo
+antes de fixar a referência. O `image_id` esperado consta no resumo da
+rodada escolhida. [Resumo da sétima rodada](results/experiments/stage2-cts5-wire200-slew25-20261211/summary.json)
+
+```bash
+make stage2-openlane-tune TUNE_ARGS=--dry-run
+```
+
+#### Executar e acompanhar
+
+Se já existir a sessão, use `tmux attach -t stage2-tune`. Para abrir uma
+sessão nova a partir da raiz do clone, execute:
+
+```bash
+tmux new -s stage2-tune
+```
+
+Dentro da sessão, execute uma vez e preserve o log do terminal.
+
+```bash
+mkdir -p results/logs
+set -o pipefail
+tune_log="results/logs/stage2-tune-$(date -u +%Y%m%dT%H%M%SZ).log"
+make stage2-openlane-tune TUNE_ARGS='--max-runs 4 --max-stalls 3 --max-pairs 1' 2>&1 | tee "$tune_log"
+```
+
+Use `Ctrl+B` seguido de `D` para sair da visualização e
+`tmux attach -t stage2-tune` para voltar. O comando permite até quatro
+rodadas, incluindo até uma tentativa combinada. `--max-runs 0` usa os
+limites de progresso e o espaço de ajustes previstos. Sem argumentos, o
+limite total é de três rodadas. Para esta entrega, escolha um limite
+finito que caiba na janela disponível. A 3 horas por rodada, quatro
+tentativas representam cerca de 12 horas de fluxo. Se houver tempo para
+uma única tentativa, use `--max-runs 1` e preserve a janela de preparação
+do pacote, revisão do relatório e envio até o prazo informado de 20/12/2026.
+
+A busca começa com ajustes isolados. Após três rejeições consecutivas
+ou quando os ajustes isolados se esgotarem, ela pode combinar dois
+ajustes elétricos se as medições na mesma referência mostrarem que um
+reduz a contagem que o outro piorou. `--max-pairs 0` desativa essa etapa.
+O `summary.json` guarda o foco, as diferenças por métrica, a duração e
+as rodadas que justificaram cada combinação.
+
+Use o SDC, o clock de 100 ns, a ROM oficial e as checagens da configuração
+de referência. Cada promoção exige redução de alguma contagem sem aumento
+nas demais, setup e hold aprovados nos nove cantos, DRC, LVS,
+conectividade, parasitas e dois boots do firmware oficial na netlist
+mapeada da própria rodada, com o PDK e a imagem Docker fixados.
+
+O terminal informa o caminho em `build/openlane-stage2-tune/<data-UTC>/`.
+Consulte o `summary.json` para ver o status e o campo `best` com a melhor
+rodada validada. O `best-config.json` guarda sua configuração e `version.json`
+registra o commit Git, a imagem do Docker e os hashes dos arquivos copiados
+em `project/`. Cada `attempt-NN/summary.json` aponta para a rodada em
+`build/openlane-stage2/`, com logs, configuração, netlist e GDSII quando
+exportados. Para acompanhar uma rodada longa, observe o `console.log` e o
+log da etapa atual em `design/runs/run/`. No roteamento detalhado, acompanhe
+as passagens e as contagens de violações no log do TritonRoute.
+
+#### Encerrar a busca e preparar a entrega
+
+`ZERO_VIOLATIONS` indica que as verificações automáticas passaram e a rodada
+está pronta para revisão de signoff. `PLATEAU` indica que a busca atingiu
+o limite de rejeições consecutivas e ficou sem combinações elegíveis.
+`LIMIT` indica o limite total e `NO_CANDIDATE` indica que os ajustes
+previstos acabaram. Nesses três últimos casos, prepare a entrega com o
+resultado em `best`. Se a busca registrar `ERROR`, confira o primeiro erro
+no `console.log` ou no `gate-level.log` antes de repetir. Se a sessão SSH
+cair, consulte o `tmux` e o Docker para confirmar o estado da execução.
+Depois de uma interrupção, use o caminho de `best.summary` com `--baseline`
+para iniciar uma nova busca completa caso ainda haja tempo. Se `best`
+estiver vazio, preserve a referência que já estava documentada e confira
+a validação que impediu a promoção.
+
+Preserve a pasta da sessão, o log do terminal e a pasta da rodada escolhida
+em `best.summary`, inclusive se ela vier do arquivo em `results/experiments/`.
+Separe o GDSII, a netlist final, as métricas, os relatórios de STA nos nove
+cantos, DRC, LVS e antena, a configuração resolvida, o SDC e a prova da
+simulação da GL. Confira o mesmo ID em todos os artefatos. Faça a cópia
+enquanto a busca roda, se já houver uma rodada validada, e atualize o
+pacote se uma melhor for promovida. No limite de tempo, feche com a melhor
+rodada concluída e registre as contagens remanescentes e o status de
+signoff no relatório.
+[Arquivos da rodada](openlane/cmos_stage2/README.md#o-que-enviar-para-o-relatório) · [Critérios da decisão de entrega](openlane/cmos_stage2/fechamento-fisico.md#decisão-de-entrega-em-11122026)
 
 ## 33.4 Evidências da rodada
 

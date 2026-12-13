@@ -18,7 +18,8 @@ PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
         official-fetch official-image official-run official-wave \
         openlane-env-check openlane-env-smoke openlane-shell \
         simple-openlane-synth simple-openlane-floorplan simple-openlane \
-        stage2-rtl stage2-synth stage2-openlane-synth stage2-openlane-floorplan stage2-openlane
+        stage2-rtl stage2-synth stage2-openlane-synth stage2-openlane-floorplan stage2-openlane \
+        stage2-openlane-tune
 
 # Ajuda gerada a partir das descrições após ##; $$ passa um $ literal ao awk.
 help: ## Lista os comandos disponíveis e sua finalidade.
@@ -147,3 +148,6 @@ stage2-openlane-floorplan: ## Executa a rodada da Fase 2 até floorplan.
 
 stage2-openlane: ## Executa o fluxo físico completo do top da Fase 2.
 	$(PYTHON) scripts/openlane/run_simple.py --design stage2 --stage full
+
+stage2-openlane-tune: ## Testa ajustes físicos e guarda a melhor rodada. Aceita TUNE_ARGS.
+	$(PYTHON) scripts/openlane/tune_stage2.py $(TUNE_ARGS)

@@ -115,6 +115,102 @@ executor aponta para a última tentativa em `results/logs/stage2_openlane.json`.
 Guarde o caminho de cada rodada para consultar as anteriores.
 [Coleta das evidências](README.md#o-que-enviar-para-o-relatório)
 
+### Busca automática
+
+Para a operação no NUC e o corte da busca antes do envio, siga o
+[roteiro atualizado no AGENTS.md](../../AGENTS.md#execução-automática-no-nuc).
+
+No NUC, espere a execução manual em andamento gravar seu `summary.json`
+antes de iniciar a busca. A própria busca encontra rodadas completas em
+`build/openlane-stage2/` e em `results/experiments/`. Um resultado local
+pode servir de referência assim que o resumo e os artefatos estiverem
+prontos. A análise de STA precisa cobrir os nove cantos e o RTL, a ROM e
+o SDC precisam conferir com o clone. Confira o ambiente e veja o primeiro
+ajuste antes de começar.
+
+```bash
+make openlane-env-check
+make stage2-openlane-tune TUNE_ARGS=--dry-run
+```
+
+Para manter a execução no host após desconectar do SSH, abra uma sessão
+do `tmux` já na raiz do projeto. Execute o alvo dentro dela e use
+`Ctrl+B` seguido de `D` para sair da visualização. Reconecte com
+`tmux attach -t stage2-tune`.
+
+```bash
+tmux new -s stage2-tune
+# Dentro da sessão tmux
+make stage2-openlane-tune TUNE_ARGS='--max-runs 4 --max-stalls 3 --max-pairs 1'
+```
+
+O limite padrão é de três rodadas novas. O comando acima permite até
+quatro, com até uma tentativa combinada (`--max-pairs 1`). A 3 horas por
+rodada, quatro tentativas representam cerca de 12 horas de fluxo físico.
+Com `--max-runs 0`, a busca segue os limites de progresso, combinações e
+ajustes inéditos. Para escolher a referência, passe
+`--baseline caminho/summary.json` em `TUNE_ARGS`. Use o caminho
+`best.summary` para retomar da melhor execução de uma busca anterior. A
+busca consulta as tentativas com métricas finais e entradas correspondentes
+para evitar repetições. Se faltar o PASS genérico local, gere-o com
+`make stage2-synth` e repita.
+
+Os primeiros testes mudam um parâmetro por rodada. Para antena, o alvo
+testa o limite de iterações do reparo detalhado com incrementos de dois até nove e,
+se necessário, eleva a margem de reparo em cinco pontos até 20%.
+Para slew, testa incrementos de cinco pontos até 45%. Se houver slew,
+capacitância ou fanout, testa encurtar o limite de fio em 25 µm até 125 µm
+ou parte de 300 µm se faltar um limite. Para capacitância, testa
+incrementos de cinco pontos de margem até 40%. Esses intervalos delimitam
+o experimento e podem ser insuficientes para eliminar todas as violações.
+A configuração de cada tentativa fica isolada. A busca valida que clock,
+SDC, limites e checagens continuam de acordo com a configuração do
+projeto. RTL, ROM, SDC e imagem Docker precisam corresponder à referência.
+[Variáveis de reparo no LibreLane](https://librelane.readthedocs.io/en/latest/reference/step_config_vars.html)
+
+Quando os ajustes isolados se esgotam ou acumulam três rejeições seguidas
+(`--max-stalls 3`), a busca pode testar um par. Os dois ajustes precisam
+ter resultados comparáveis contra a mesma referência. Por exemplo, uma
+margem maior de slew pode reduzir violações de slew e aumentar as de
+capacitância, enquanto o encurtamento do fio pode reduzir a capacitância
+e piorar slew. Esse par é elegível se as duas rodadas passaram nas checagens
+físicas obrigatórias e preservaram as contagens de antena. A combinação é
+avaliada no fluxo físico completo, com todas as contagens medidas
+juntas. Uma promoção reinicia o contador de rejeições. Use `--max-pairs 0`
+para limitar a busca a ajustes isolados.
+
+A referência automática prioriza menos redes e pinos com antena e
+depois menos violações de slew, capacitância e fanout no pior canto. Uma
+tentativa só substitui a referência da sessão quando reduz pelo menos
+uma dessas contagens e preserva ou reduz todas as demais. Setup, hold,
+DRC, LVS, conectividade final, malha de alimentação e anotação de parasitas
+filtrada precisam continuar aprovados. A referência e cada candidata à
+promoção passam pelo testbench `tb_stage2` na netlist mapeada da própria
+rodada. A simulação funcional usa os modelos SKY130A da mesma imagem e
+confere dois boots de 1.026 ciclos, com o resultado e o laço terminal
+observados pelos pinos. O STA pós-roteamento é a evidência de timing.
+A busca para em caso de erro de execução sem relatórios finais disponíveis.
+
+O terminal imprime o caminho da sessão em `build/openlane-stage2-tune/`.
+O `summary.json` é atualizado antes e depois de cada tentativa, com o foco,
+as diferenças por métrica, a duração e a evidência dos dois ajustes quando
+houver combinação. O campo `best` identifica a melhor rodada validada e
+`best-config.json` guarda sua configuração. Em `version.json` ficam o
+commit Git, o estado da árvore de
+trabalho, o ID da imagem e os hashes do RTL, ROM, SDC, testbench e scripts
+copiados em `project/`. Os diretórios `baseline-check/` e `attempt-NN/`
+guardam o `gate-level.log` e o `gate-level.json` das netlists testadas.
+O `attempt-NN/summary.json` do executor aponta para a rodada completa em
+`build/openlane-stage2/`, onde ficam as entradas congeladas, o manifesto
+da síntese genérica, os relatórios de etapas e os artefatos exportados.
+Preserve a sessão e os diretórios das rodadas correspondentes para
+comparar ou recuperar os resultados após a limpeza do `build/`.
+
+`ZERO_VIOLATIONS` confirma os contadores monitorados zerados, as checagens
+físicas aprovadas e o teste funcional da GL aprovado. Use esses registros
+para a revisão final de signoff. `LIMIT`, `PLATEAU` e `NO_CANDIDATE`
+preservam a melhor rodada validada quando a busca termina com pendências.
+
 ## 1. Antena
 
 Na referência, `net4347` em `_40464_/C` e `net7852` em `_55266_/A0`
@@ -251,10 +347,12 @@ pendências que ainda apareçam nas evidências antes de declarar signoff.
 
 ### Decisão de entrega em 11/12/2026
 
-Compare as rodadas concluídas até sexta-feira, 11/12. Se uma rodada cumprir
-os critérios de fechamento físico, use seus artefatos na entrega. Se
-restarem violações, prossiga com a melhor rodada documentada para preparar
-o pacote e o relatório.
+Em 11/12, a sétima rodada passou a ser a candidata de entrega entre os
+resultados documentados. Use o [roteiro do NUC](../../AGENTS.md#encerrar-a-busca-e-preparar-a-entrega)
+para incorporar rodadas posteriores até o corte da busca. Se uma rodada
+cumprir os critérios de fechamento físico, use seus artefatos na entrega.
+Se restarem violações, prossiga com a melhor rodada documentada para
+preparar o pacote e o relatório.
 
 Entre as rodadas completas, dê preferência às que preservam setup e hold
 nos nove cantos, DRC e LVS aprovados e conectividade final. Compare as

@@ -97,6 +97,15 @@ class FlowInputs(unittest.TestCase):
         self.assertEqual(resolved['SYNTH_PARAMETERS'], [f'ROM_FILE="{container / rom}"'])
         self.assertEqual((work / 'stage2_synth.json').read_bytes(), proof.read_bytes())
         self.assertEqual(flow.sha256(work / 'design' / rom), hashes[rom])
+        original = config_path.read_bytes()
+        override = self.root / 'attempt.json'
+        override.write_text(json.dumps(dict(config, DRT_ANTENNA_REPAIR_ITERS=5)))
+        work, _, hashes = flow.prepare('stage2', override)
+        snapshot = json.loads((work / 'design' / flow.STAGE2_CONFIG).read_text())
+        self.assertEqual(snapshot['DRT_ANTENNA_REPAIR_ITERS'], 5)
+        self.assertEqual((work / 'config-input.json').read_bytes(), override.read_bytes())
+        self.assertEqual(hashes[str(flow.STAGE2_CONFIG)], flow.sha256(override))
+        self.assertEqual(config_path.read_bytes(), original)
 
 
 if __name__ == '__main__':

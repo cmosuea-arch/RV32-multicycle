@@ -1,58 +1,60 @@
 # CMOS RISC-V — Relatório técnico da Fase 2
 
-**Versão preliminar 0.9 — 8 de dezembro de 2026**
+**Versão preliminar 0.10 — 13 de dezembro de 2026**
 
-Equipe: CMOS. Integrantes, instituição e orientador: **a preencher**.
-Repositório: cmosuea-arch/RV32-multicycle. A rodada de 03/12 usou o RTL `b161d64`.
-Captura própria histórica: RTL `7ddc6bf`, identificada em [R6].
-Estrutura conforme os tópicos 1–6 do Guia de Submissão [R1].
+**Equipe CMOS** · cmosuea-arch/RV32-multicycle. A equipe ainda precisa
+confirmar a lista de integrantes, a instituição e a orientação.
+
+**Situação da entrega.** O processador passou nos testes das 47 instruções.
+A sétima rodada gerou o layout e a netlist mapeada. O firmware oficial
+completou dois boots nessa netlist. O signoff físico segue pendente por
+violações de slew, capacitância e fanout [R10, R11].
 
 ## 1. Visão Geral do Projeto
 
 ### 1.1 Objetivo e arquitetura
 
-Implementar em SystemVerilog um processador RISC-V de 32 bits, multiciclo,
-conforme o Block Guide ChampionCHIP: RV32I, Zmmul e Xicrc, com meta de
-47 instruções. A implementação é própria, sem incorporar o core Ibex.
+A equipe desenvolveu em SystemVerilog um processador RISC-V multiciclo de
+32 bits para a Fase 2 da ChampionCHIP. A arquitetura implementa o perfil
+RV32I, Zmmul e Xicrc do Block Guide [R1]. O núcleo é de autoria da equipe.
 
-`riscv_core` integra PC, IR, banco de registradores, imediatos, decoder, ALU,
-comparador de branch, multiplicador, LSU e controle. `riscv_top` conecta o núcleo
-a IMEM, DMEM e decoder de endereços. A configuração padrão verifica **47/47
-instruções (100%)**, incluindo CRCB/CRCH/CRCW conforme o firmware oficial.
-O parâmetro histórico `EXPERIMENTAL_XICRC` vale 1 por padrão [R2, R3].
+O `riscv_core` reúne PC, IR, registradores, extensão de imediatos, decodificador,
+ALU, comparador de desvios, multiplicador, CRC, LSU e controle. O `riscv_top`
+liga o núcleo ao decodificador de endereços e às memórias. O `cmos_stage2`
+fixa as capacidades para a implementação física e monitora o término do
+firmware oficial [R2].
 
-A execução segue `FETCH → DECODE → EXECUTE → WRITEBACK`. Loads/stores acrescentam
-MEMORY para a DMEM síncrona. O PC atualiza na aposentadoria; reset síncrono ativo
-alto, na borda de subida, reinicia em `0x00400000`. Acessos inválidos ou instruções
-não suportadas levam a FAULT até reset, sem implementar traps privilegiados.
+A sequência básica é `FETCH → DECODE → EXECUTE → WRITEBACK`. Loads e stores
+acrescentam o estado MEMORY para a DMEM síncrona. O PC avança na aposentadoria
+da instrução. O reset síncrono ativo em nível alto reinicia o PC em
+`0x00400000`. Acessos inválidos e instruções ilegais levam a FAULT até o reset.
 
-| Memória | Base | Capacidade padrão | simple_system experimental |
+| Memória | Base | riscv_top padrão | cmos_stage2 físico |
 |---|---|---|---|
 | IMEM, leitura combinacional | 0x00400000 | 4 MiB | 2 KiB |
 | DMEM, acesso síncrono | 0x10010000 | 8 KiB | 1 KiB |
 
-A organização de bytes é little-endian. A IMEM também fornece constantes;
-a DMEM aceita escrita por byte e não é apagada por reset. `simple_system`
-usa Xicrc e saídas done/success/fault para verificar firmware próprio.
-Pinos/periféricos e implementação das memórias do top final seguem pendentes.
+O sistema usa ordem little-endian. A IMEM contém instruções e constantes.
+A DMEM admite escrita por byte e preserva os dados durante o reset.
+O top físico expõe `clk_i`, `rst_i`, `done_o`, `success_o` e `fault_o`.
+A confirmação da interface de submissão quanto a UART e GPIO segue aberta [R2].
 
 ### 1.2 Desenvolvimento e ferramentas
 
 O desenvolvimento parte dos contratos de interface, reset e memória. Cada
 bloco passa por implementação, TB autoverificável, integração e regressão antes
-do próximo incremento. Marcos: **21/47** (aritmética), **29/47** (controle de
-fluxo), **37/47** (memória) e **41/47** (Zmmul), identificados pelas tags
+do próximo incremento. A cobertura chegou a **21/47** (aritmética), **29/47** (controle de
+fluxo), **37/47** (memória) e **41/47** (Zmmul). Esses marcos correspondem às tags
 `isa-21-v1`, `isa-29-v1`, `isa-37-v1` e `isa-41-v1`.
 
-Python gera referências, vetores e programas; Icarus compila/simula RTL e TB;
-GCC/binutils geram o firmware RV32I_Zmmul/ILP32; Verilator realiza lint. Make
-coordena os comandos. Logs e hashes SHA-256 identificam o conteúdo verificado.
-Os vetores são determinísticos; firmware compilado complementa os programas
-gerados pelo modelo Python [R2, R4].
+O Make coordena as ferramentas. Os scripts Python geram referências, vetores
+determinísticos e programas de teste. O Icarus simula o RTL e as bancadas.
+O Verilator verifica o código por lint. GCC e binutils geram o firmware próprio
+para RV32I_Zmmul/ILP32. Logs e hashes SHA-256 identificam as versões testadas [R2, R4].
 
-A rodada de 03/12 aprovou 34 TBs e lint dos três módulos de topo. O firmware
-oficial chegou ao loop terminal em RTL e em dois boots na netlist genérica.
-A seção 5 registra os resultados de síntese do `cmos_stage2`.
+A regressão de 03/12 aprovou 34 testbenches e o lint de três módulos de topo
+[R8]. A equipe verificou o término do firmware em RTL, após a síntese genérica
+e na netlist mapeada do layout de 11/12. A seção 6 apresenta as evidências.
 
 <!-- pagebreak -->
 
@@ -60,7 +62,7 @@ A seção 5 registra os resultados de síntese do `cmos_stage2`.
 
 ### 2.1 Cobertura e lista por categoria
 
-| Categoria | Esperadas | Implementadas | Cobertura | Instruções da baseline |
+| Categoria | Esperadas | Implementadas | Cobertura | Instruções implementadas |
 |---|---|---|---|---|
 | Arithmetic and Logic (Register) | 10 | 10 | 100% | ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND |
 | Arithmetic and Logic (Immediate) | 9 | 9 | 100% | ADDI, SLTI, SLTIU, XORI, ORI, ANDI, SLLI, SRLI, SRAI |
@@ -74,24 +76,24 @@ A seção 5 registra os resultados de síntese do `cmos_stage2`.
 | CRC | 3 | 3 | 100% | CRCB, CRCH, CRCW |
 | **Total** | **47** | **47** | **100%** | **Perfil integrado e verificado** |
 
-**Firmware oficial:** 44 tipos de instrução exercitados, com término real em x4.
+O **firmware oficial** exercitou 44 tipos de instrução e terminou com x4 = 0.
 FENCE, ECALL e EBREAK usam testes próprios sob o EEI CMOS. Os nomes vêm do
-manual RV32I referenciado pelo Block Guide; a imagem oficial não as exercita.
+manual RV32I referenciado pelo Block Guide.
 
 A contagem exige decode, execução integrada e regressão, com evidência por
-instrução em [R3]. ECALL/EBREAK geram traps precisos, sem aposentadoria;
-o ambiente CMOS encerra a execução até reset, sem implementar CSRs.
+instrução em [R3]. ECALL/EBREAK geram traps precisos, sem aposentadoria.
+O ambiente CMOS encerra a execução até reset, sem implementar CSRs.
 
 ### 2.2 Convenções das codificações
 
 Os campos das tabelas seguintes estão em binário. O traço indica campo não
-usado como discriminador; seus bits podem fazer parte do imediato. Em shifts
+usado como discriminador. Seus bits podem fazer parte do imediato. Em shifts
 imediatos, funct7 discrimina a operação e shamt tem cinco bits. PASS_B é uma
 operação interna da ALU, sem acrescentar instrução à cobertura.
 
 As 47 codificações implementadas foram conferidas com
 `docs/isa/coverage.csv`. A matriz contém testes, firmware oficial, marco Git e
-caminho da evidência por instrução; versões Markdown/Excel acompanham o CSV.
+caminho da evidência por instrução. Versões Markdown e Excel acompanham o CSV.
 
 <!-- pagebreak -->
 
@@ -160,11 +162,11 @@ LUI forma o imediato U; AUIPC soma esse imediato ao PC da instrução.
 | CRCH | 0110011 | 001 | 1000000 |
 | CRCW | 0110011 | 010 | 1000000 |
 
-O firmware oficial define rs1=dados, rs2=CRC anterior e bytes mais significativos
-primeiro dentro dos 8/16/32 bits selecionados. CRC16/CCITT-FALSE usa polinômio
-1021, sem reflexão/XOR final, resultado estendido com zeros e seed FFFF por
-software. A mensagem 12 34 56 78 90 AB CD EF resulta em 1E82 nos três tamanhos;
-ASCII 123456789 resulta em 29B1. RTL/modelo/firmware próprio foram adequados [R3, R7].
+O firmware oficial usa rs1 para os dados e rs2 para o CRC anterior. O cálculo
+começa pelo byte mais significativo dos 8, 16 ou 32 bits selecionados. O
+CRC-16/CCITT-FALSE usa polinômio 0x1021 e semente 0xFFFF por software, sem
+reflexão ou XOR final. A mensagem 12 34 56 78 90 AB CD EF produz 0x1E82 nos
+três tamanhos. A sequência ASCII 123456789 produz 0x29B1 [R3, R7].
 
 ### 2.6 Codificação — sistema/sincronização
 
@@ -221,8 +223,7 @@ de observação não definem a pinagem final.
 ### 4.1 Datapath básico e multiplicação
 
 Arquivos: `rtl/<módulo>.sv`, `docs/modules/<módulo>.md` e bancadas em `tb/`.
-Dados são de 32 bits; índices RF, de 5 bits. Os testes abaixo possuem resultados
-PASS na rodada identificada em [R4]. Os diagramas ChipInventor por módulo serão
+Dados são de 32 bits; índices RF, de 5 bits. Os testes abaixo passaram na regressão de 03/12 [R8]. Os diagramas ChipInventor por módulo serão
 incorporados após sua entrega pelo colaborador responsável.
 
 | Módulo | Função | TB principal | Casos verificados |
@@ -259,89 +260,155 @@ com pinos e larguras legíveis. Os painéis podem agrupar módulos relacionados.
 | riscv_core | Integra execução, controle e barramento compartilhado | tb_isa; tb_core_system | PC/RF por aposentadoria; FENCE ordenada e traps precisos |
 | riscv_top | Liga core, decoder de endereços e memórias | tb_official_firmware; tb_memory_faults | Firmware, acessos e bloqueio de efeitos inválidos |
 | simple_system | Sistema pequeno com CRC e saídas de término/sucesso/falha | tb_simple_system | Nove cenários de boot/reset/assinatura/falha/trap |
+| cmos_stage2 | Integra o sistema à ROM oficial e ao monitor de término | tb_stage2 | Dois boots, reset, retenção, falha oficial, loop incorreto e instrução ilegal em RTL |
 
-**Resultado agregado:** 14 TBs unitários + 19 de integração e lint PASS em
-27/10/2026. `tb_isa`: 88.794 aposentadorias, 46 stores e 12 bytes finais.
-CRC integrado: 2.146 CRCs em 32.930 aposentadorias. O teste negativo com o
-CRC anterior produziu a falha oficial na rodada histórica. Sistema: 512 FENCE,
-256 ECALL e 256 EBREAK, sem efeitos posteriores e com reset. Sem síntese [R4, R7].
+**Regressão de 03/12.** Passaram 14 bancadas unitárias, 20 de integração
+e o lint de três módulos de topo [R8]. O teste `tb_stage2` verifica a
+sequência final de escrita em x4 e o laço terminal. Na simulação da
+netlist mapeada, a bancada observa o resultado pelos pinos [R11].
 
-Python gera referências determinísticas; o TB encerra com erro em divergência.
-O executor rejeita falha, timeout, diagnóstico de compilação ou ausência de PASS.
-Verilator verifica largura/latches/loops sem suprimir essas classes. Manifestos
-identificam cada rodada por SHA-256. São testes funcionais, sem prova formal
-ou alegação de cobertura exaustiva de código/operandos.
+**Cobertura dirigida.** Na campanha de 27/10, `tb_isa` verificou 88.794
+aposentadorias e 46 stores. A integração de CRC executou 2.146 operações
+em 32.930 aposentadorias. Os testes de sistema exercitaram 512 FENCE,
+256 ECALL e 256 EBREAK [R4, R7].
 
-**Diagramas a inserir:** F09–F13 e F15–F18. O diagrama CRC deve indicar o contrato
-oficial de dados/acumulador e o simple_system deve ser identificado como experimento.
+Os modelos Python geram os valores de referência. Cada bancada compara
+as saídas do RTL com os valores esperados. O executor sinaliza erro em
+caso de divergência, timeout ou ausência de confirmação de sucesso.
+Os manifestos vinculam os resultados às fontes por SHA-256.
+
+**Diagramas pendentes.** F09–F13, F15–F18 e F18-B para o top físico `cmos_stage2`.
 
 <!-- pagebreak -->
 
 ## 5. Resultados OpenLane
 
-Em 02/12/2026, a síntese mapeada com `AREA 0` foi interrompida na etapa ABC
-com código 137. Para a rodada seguinte, a equipe adotou `DELAY 0` e usou um
-host com 31 GiB de RAM e 8 GiB de swap [R8, R9].
+### 5.1 Implementação física do cmos_stage2
 
-Em 03/12/2026, o Intel NUC11TNHi7 executou a rodada do `cmos_stage2` com o RTL
-`b161d64` e a ROM oficial `edc7d599`. O Yosys 0.33 gerou uma netlist de 33.751
-células genéricas. Sua simulação executou dois boots do firmware oficial em
-1026 ciclos cada. A síntese mapeada com LibreLane v3.0.0rc1, Yosys 0.62 e
-SKY130A (`sky130_fd_sc_hd`) concluiu a 100 ns com 42.737 instâncias, área de
-células de 560.865,4144 µm² e zero células sem mapeamento ou latches inferidos [R8].
+A equipe selecionou a rodada `20261211T144510194176Z`, de 11/12/2026,
+para a revisão de entrega. O fluxo Classic do LibreLane v3.0.0rc1 usou
+SKY130A, biblioteca `sky130_fd_sc_hd`, período de 100 ns e a ROM oficial
+`edc7d599`. A execução partiu do commit `fd65a45` com a configuração
+arquivada em [R10]. O fluxo concluiu em cerca de 2 h 26 min.
 
-O fluxo físico exportou GDSII, netlist em nível de portas e relatórios na
-rodada `20261203T130935906351Z`. O LibreLane deu a rodada como falha por hold
-em sete cantos. DRC, LVS e antena ficaram sem violações [R8].
-
-| Medida pós-roteamento | Resultado |
+| Medida da sétima rodada | Resultado pós-roteamento |
 |---|---|
-| Área do die e do core | 1,64424 mm² e 1,60055 mm² |
-| Área de células padrão e ocupação final | 0,804584 mm² e 50,27% |
-| Pior folga de setup a 100 ns | +46,196 ns |
-| Pior folga de hold | −0,301 ns, no canto `max_tt_025C_1v80` |
-| DRC, LVS e antena | 0 no roteador, Magic e KLayout, 0 erros de LVS e 0 violações de antena |
-| Avisos elétricos | Até 22.298 violações de slew e 235 de capacitância por canto |
+| Área total do die | **1,64424 mm²** |
+| Área do núcleo físico | 1,60055 mm² |
+| Área das células padrão | 0,930072 mm² |
+| Ocupação final do núcleo | **58,11%** |
+| Pior folga de setup | +47,045 ns em max_ss_100C_1v60 |
+| Pior folga de hold | +0,196 ns em max_ff_n40C_1v95 |
+| DRC do roteador, Magic e KLayout | 0 violações nos três verificadores |
+| LVS, antena e conectividade | 0 erros de LVS, 0 redes e pinos com antena, 0 pinos desconectados |
 
-Em 08/12, a análise localizou as 50 ocorrências de hold, somadas entre cantos,
-em caminhos que partem de `rst_i`. A configuração habilitou reparo de slew,
-capacitância e timing após o roteamento global, com margem inicial de hold
-de 0,35 ns e clock de 100 ns. A nova rodada em SKY130A está pendente.
-A tabela e o GDSII disponíveis correspondem à execução de 03/12 [R8, R9].
+A ocupação final corresponde à razão entre a área das células padrão e a
+área do núcleo. A configuração inicial usou ocupação de 35% no floorplan
+e densidade alvo de 45% no posicionamento. O STA com parasitas extraídos
+aprovou setup e hold nos nove cantos analisados [R10].
+
+### 5.2 Evolução do fechamento físico
+
+Em 02/12, a síntese com `AREA 0` parou no ABC com código 137. Em 03/12,
+a síntese mapeada com `DELAY 0` no Intel NUC gerou 42.737 instâncias e
+560.865,4144 µm² de células, sem latches inferidos ou células sem mapeamento.
+Após o roteamento, os caminhos de `rst_i` falharam em hold em sete cantos. O reparo pós-roteamento global passou a usar margem de hold de
+0,35 ns, com o reset temporizado e o período de 100 ns preservados [R8, R9].
+
+| Rodada e ajuste | Hold (ns) | Antena | Slew | Capacitância | Fanout |
+|---|---|---|---|---|---|
+| 1 · 03/12 · inicial | −0,301 | 0 | 22.298 | 235 | 213 |
+| 2 · 09/12 · margens de 10% | +0,184 | 2 | 21.633 | 193 | 236 |
+| 3 · 09/12 · margens de 20% | +0,152 | 2 | 21.105 | 163 | 237 |
+| 4 · 10/12 · até 5 reparos de antena | +0,152 | 0 | 21.107 | 164 | 237 |
+| 5 · 10/12 · fio de 300 µm | +0,183 | 0 | 17.734 | 49 | 199 |
+| 6 · 11/12 · fio de 250 µm | +0,083 | 0 | 16.155 | 18 | 195 |
+| **7 · 11/12 · fio de 200 µm e CTS** | **+0,196** | **0** | **13.217** | **4** | **4** |
+
+A tabela mostra a menor folga de hold, o número de redes com antena e o
+máximo de violações por canto para cada limite elétrico. O comprimento
+indicado é o limite usado pelo reparo pós-roteamento global. Da sexta para a sétima rodada,
+a equipe manteve o mesmo RTL, a ROM e as restrições de timing [R8–R10].
+
+<!-- pagebreak -->
+
+### 5.3 Layout da rodada selecionada
+
+![Figura F19 — Metais do cmos_stage2 em SKY130A](cmos-stage2-f19.png)
+
+**Figura F19.** Vista superior do GDSII de `cmos_stage2`, rodada
+`20261211T144510194176Z`. A exportação no KLayout mostra as camadas
+met1 a met5 na extensão do die, cerca de 1,277 × 1,288 mm [R10].
+
+**Efeito dos ajustes.** Da sexta para a sétima rodada, a equipe reduziu o
+limite de fio de 250 para 200 µm, limitou cada grupo da árvore de
+clock (CTS) a cinco cargas e elevou a margem de slew para 25%. Em conjunto, os ajustes
+reduziram as violações de slew em 18,2%, de capacitância em 77,8% e de
+fanout em 97,9%. A ocupação passou de 56,80% para 58,11%.
+
+**Signoff pendente.** O canto `max_ss_100C_1v60` concentrou 13.217 violações
+de slew e quatro de capacitância. Quatro saídas de buffers apresentaram
+11 cargas para um limite de 10. A análise de queda de tensão é preliminar
+pela ausência de posições explícitas das fontes de alimentação [R10].
+
+<!-- pagebreak -->
 
 ## 6. Firmware Demo
 
 ### 6.1 Firmware próprio e evidência disponível
 
-`start.S` configura a pilha, copia .data, limpa .bss e chama `main.c`; `link.ld`
+`start.S` configura a pilha, copia .data, limpa .bss e chama main. O script `link.ld`
 posiciona código/dados. GCC/binutils geram RV32I_Zmmul/ILP32. O programa testa
 boot, dados, pilha, chamadas, loops, memória e multiplicação. O startup escreve
-o retorno em `0x10011ff0`; o TB confere a assinatura e a palavra da RAM.
+o retorno em `0x10011ff0`. O TB confere a assinatura e a palavra da RAM.
 
-Execução isolada de 17/10/2026, RTL `7ddc6bf`, com VCD/logs/hashes em [R6]:
+O log de 17/10/2026 registra a execução no RTL `7ddc6bf` [R6].
 
 ```text
 PASS firmware: signature 600dc0de, 598 retirements, 2579 cycles
 ```
 
-O experimento simple_system também executa firmware próprio com os três CRCs;
-usa assinatura em `0x100103f0`, ROM 2 KiB e RAM 1 KiB, e passou nos nove cenários RTL atuais. A netlist de referência é histórica [R4, R5].
+O experimento simple_system também executa firmware próprio com os três CRCs.
+Usa assinatura em `0x100103f0`, ROM 2 KiB e RAM 1 KiB, e passou nos nove cenários RTL atuais. A netlist de referência é histórica [R4, R5].
 
 ### 6.2 Firmware oficial
 
 **PASS na simulação RTL**, revisão upstream edc7d599. Imagem publicada de
 259 palavras, incluindo constantes, carregada na IMEM sem remontagem. O TB
-exige a escrita final de x4=0 e três commits no loop; o zero do reset não aprova.
-Resumo do log completo e hashes em [R7]:
+exige a escrita final de x4=0 e três commits no loop para distinguir o término do reset.
+O log e a captura de 27/10 estão em [R7]. A regressão de 03/12 confirmou
+o mesmo resultado [R8].
 
 ```text
 PASS official_firmware: x4=00000000, 252 retirements, 1026 cycles,
 CRC=16, ISA=44, terminal loop verified
 ```
 
+### 6.3 Verificação após síntese e roteamento
+
+| Nível | Evidência | Resultado |
+|---|---|---|
+| RTL do sistema | tb_official_firmware | 44 tipos de instrução, 16 CRCs, x4 = 0 e laço final confirmado |
+| Netlist genérica | Yosys 0.33, 33.751 células | Dois boots de 1.026 ciclos cada |
+| Netlist mapeada da sétima rodada | tb_stage2 e modelos funcionais SKY130A | Dois boots de 1.026 ciclos cada, com sucesso observado pelos pinos |
+
+O monitor de `cmos_stage2` reconhece a escrita de zero em x4 no PC
+`0x004003e8` e exige três instruções consecutivas do laço em `0x004003ec`.
+A bancada confirma `done_o=1`, `success_o=1` e `fault_o=0` e verifica a
+estabilidade dessas saídas por mais 12 bordas de subida antes de concluir.
+
+A simulação conferida em 13/12 usou a netlist `cmos_stage2.nl.v` da rodada de 11/12,
+com modelos funcionais de atraso zero, sem anotação de atrasos por SDF. A verificação temporal correspondente
+está no STA pós-roteamento da seção 5. O trecho abaixo reproduz a saída da
+bancada na simulação em nível de portas [R10, R11].
+
+```text
+PASS stage2: two official boots, 1026 cycles each, x4 and terminal loop verified by pins
+```
+
 <!-- pagebreak -->
 
-### 6.3 Waveform do firmware oficial
+### 6.4 Waveform do firmware oficial
 
 ![Figura F21: término real do firmware oficial](../../results/experiments/isa-47-20261027/official-success.png)
 
@@ -358,7 +425,7 @@ continuam preservados em [R6] como apoio ao vídeo, fora deste PDF.
 
 <!-- pagebreak -->
 
-### 6.4 Referências e evidências
+### 6.5 Referências e evidências
 
 **[R1] ChampionCHIP, 2026, versão 1.0.**
 [Guia de Submissão e Block Guide](../../Champion-chip-guia-fase-2.pdf),
@@ -369,7 +436,7 @@ requisitos: [conformidade.md](conformidade.md).
 [interfaces](../architecture/interfaces.md), [mapa](../architecture/memory_map.md),
 [decisões](../architecture/decisions.md), [pendências oficiais](../architecture/official_questions.md),
 [esclarecimentos de 20/10](../architecture/clarifications_20261020.md),
-[módulos](../modules/), [datapath](../architecture/block_diagram.md) e
+[módulos](../modules/), [top físico](../modules/cmos_stage2.md), [datapath](../architecture/block_diagram.md) e
 [fontes das figuras](../architecture/figures/README.md).
 
 **[R3] ISA.** [Matriz CSV](../isa/coverage.csv), [versão legível](../isa/coverage.md),
@@ -394,10 +461,6 @@ requisitos: [conformidade.md](conformidade.md).
 [log](../../results/experiments/firmware-wave/tb_firmware.wave.log) e
 [VCD comprimido](../../results/experiments/firmware-wave/smoke.vcd.gz).
 
-Os manifestos comprovam os conteúdos das respectivas rodadas. O fechamento da
-entrega deve vincular código, testes, firmware e resultados físicos ao commit
-final. A submissão ainda exige autoria, diagramas ChipInventor e revisão de aceite.
-
 **[R7] Firmware oficial e validação, 27/10/2026.**
 [Origem/revisão/hashes](../../firmware/official/source.json),
 [registro da rodada](../../results/experiments/isa-47-20261027/README.md),
@@ -405,9 +468,38 @@ final. A submissão ainda exige autoria, diagramas ChipInventor e revisão de ac
 [verificação do VCD](../../results/experiments/isa-47-20261027/waveform.json) e
 [VCD comprimido](../../results/experiments/isa-47-20261027/official.vcd.gz).
 
-**[R8] Síntese e implementação física do cmos_stage2, 03/12/2026.**
-[Registro da rodada, configurações, relatórios, artefatos e hashes](../../results/experiments/stage2-physical-20261203/README.md).
+**[R8] Regressão, síntese e implementação física do cmos_stage2, 03/12/2026.**
+[Regressão](../../results/experiments/stage2-physical-20261203/regression/regression.json) e
+[registro da rodada, configurações, relatórios, artefatos e hashes](../../results/experiments/stage2-physical-20261203/README.md).
 
-**[R9] Histórico da tentativa inicial e plano de correção física.**
-[Registro operacional no AGENTS.md](../../AGENTS.md) e
-[configuração atual do cmos_stage2](../../openlane/cmos_stage2/config.json).
+**[R9] Evolução da implementação física.**
+[Segunda e terceira rodadas](../../results/experiments/stage2-grt20-20261209/README.md),
+[quarta](../../results/experiments/stage2-drt5-20261210/summary.json),
+[quinta](../../results/experiments/stage2-wire300-20261210/summary.json) e
+[sexta](../../results/experiments/stage2-cts5-wire200-slew25-20261211/comparison/summary.json).
+[Histórico de ajustes](../../openlane/cmos_stage2/fechamento-fisico.md).
+
+**[R10] Rodada selecionada, 11/12/2026.**
+[Resumo](../../results/experiments/stage2-cts5-wire200-slew25-20261211/summary.json),
+[configuração](../../results/experiments/stage2-cts5-wire200-slew25-20261211/config/source.json),
+[métricas](../../results/experiments/stage2-cts5-wire200-slew25-20261211/run/final/metrics.json),
+[STA](../../results/experiments/stage2-cts5-wire200-slew25-20261211/run/57-openroad-stapostpnr/summary.rpt),
+[GDSII](../../results/experiments/stage2-cts5-wire200-slew25-20261211/run/final/gds/cmos_stage2.gds.gz),
+[netlist](../../results/experiments/stage2-cts5-wire200-slew25-20261211/run/final/nl/cmos_stage2.nl.v) e
+[manifesto SHA-256](../../results/experiments/stage2-cts5-wire200-slew25-20261211/SHA256SUMS).
+
+**[R11] Simulação funcional da netlist mapeada, 13/12/2026.**
+[Bancada](../../tb/integration/tb_stage2.sv),
+[log dos dois boots](../../results/experiments/stage2-gl-20261213/gate-level.log) e
+[identificação da netlist e dos modelos](../../results/experiments/stage2-gl-20261213/gate-level.json).
+
+### 6.6 Histórico de revisões
+
+| Revisão | Data | Principais alterações |
+|---|---|---|
+| 0.7 | 27/10/2026 | Cobertura de 47 instruções e forma de onda do firmware oficial. |
+| 0.8 | 03/12/2026 | Primeira implementação física do `cmos_stage2` em SKY130A. |
+| 0.9 | 08/12/2026 | Diagnóstico de hold no reset e plano de reparo após o roteamento global. |
+| **0.10** | **13/12/2026** | **Comparação das sete rodadas, vista do GDSII e teste funcional da netlist mapeada.** |
+
+O [histórico do relatório](README.md) preserva as revisões anteriores.

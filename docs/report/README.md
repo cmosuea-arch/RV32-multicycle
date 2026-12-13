@@ -4,6 +4,28 @@
 - [Prévia PDF](relatorio-preliminar.pdf): versão preliminar, não pronta para submissão.
 - [Conferência dos requisitos](conformidade.md): exigência, página de origem e pendência.
 
+## Situação em 13/12/2026
+
+**Versão 0.10 · 14 de 20 páginas.** O relatório reúne os resultados das
+sete rodadas físicas disponíveis. A [sétima rodada](../../results/experiments/stage2-cts5-wire200-slew25-20261211/summary.json)
+é a referência desta revisão. Houve aprovação de setup e hold nos nove
+cantos, DRC, LVS e antena. O signoff segue aberto com 13.217 violações de
+slew, quatro de capacitância e quatro de fanout no pior caso de cada métrica.
+A [simulação funcional da netlist mapeada](../../results/experiments/stage2-gl-20261213/gate-level.log)
+confirmou dois boots do firmware oficial com atraso zero, sem SDF.
+
+A [figura F19](cmos-stage2-f19.png) foi exportada no KLayout 0.30.14 a
+partir do [GDSII da rodada de 11/12](../../results/experiments/stage2-cts5-wire200-slew25-20261211/run/final/gds/cmos_stage2.gds.gz).
+A vista cobre todo o die de `cmos_stage2` com hierarquia completa, apenas
+os metais met1 a met5 (68/20 a 72/20), sem textos ou grade. As cores
+diferenciam os níveis de metal. O arquivo original está preservado.
+
+Ao trocar a candidata, conferir o manifesto SHA-256 e atualizar as seções
+1, 5 e 6, a figura F19, a simulação da GL e as referências da mesma rodada.
+Manter os registros anteriores e conferir a [lista de entrega](conformidade.md).
+
+## Histórico de revisões
+
 **Versão 0.9, 08/12.** A seção 5 registra a transição de `AREA 0`, interrompida
 no ABC, para a síntese mapeada aprovada com `DELAY 0` no NUC. Registra também
 o diagnóstico de hold em `rst_i` e os ajustes pós-roteamento global,
@@ -14,7 +36,8 @@ com nova execução em SKY130A pendente.
 [Relatório da rodada e arquivos](../../results/experiments/stage2-physical-20261203/README.md).
 
 **Versão 0.7, 27/10:** 47/47 sob o EEI CMOS, 33 TBs/lint e firmware
-oficial PASS. O PDF inclui a figura F21 real, conferida com log/VCD, mantendo
+oficial PASS. FENCE, ECALL e EBREAK passaram sob o [EEI CMOS](../architecture/system.md).
+A imagem oficial exercitou 44 tipos. O PDF inclui a figura F21 real, conferida com log/VCD, mantendo
 12 páginas e espaço para diagramas/resultados físicos.
 [Evidências da rodada](../../results/experiments/isa-47-20261027/README.md).
 Os comentários e as aulas receberam uma
@@ -22,26 +45,20 @@ Os comentários e as aulas receberam uma
 sem alterar a implementação, as figuras ou o PDF v0.7. O guia detalhado para
 acompanhar os arquivos fica em [code_guide.md](../code_guide.md).
 
-O documento descreve arquitetura, desenvolvimento incremental, RTL, testes,
-automação, firmware e síntese lógica. As rodadas de referência permanecem
-identificadas. Em 17/10 o firmware próprio foi reexecutado isoladamente para
-produzir as figuras reais de waveform; os logs existentes foram preservados.
-As capturas próprias de 17/10 são históricas. A nova rodada de 27/10 inclui
-regressão e firmware oficial; implementação física continua pendente.
+**Versão 0.6.** Correção do CRC, nova regressão e execução oficial no RTL.
 
-Revisão histórica **0.5, 20/10/2026**: mensagens da organização encaminhadas pelo usuário
-identificam CCITT-FALSE para CRCB/CRCH/CRCW e testes assembly carregados na IMEM.
-O algoritmo atual coincide quando a seed é `0xFFFF`; operandos/bytes ainda
-carecem de confirmação. O firmware oficial ainda não foi recebido. A revisão
-atualiza texto/PDF e preserva as evidências históricas, sem alterar RTL ou
-executar nova regressão. [Registro completo](../architecture/clarifications_20261020.md).
+**Versão 0.5, 20/10/2026.** A organização indicou CCITT-FALSE para CRCB,
+CRCH e CRCW e testes assembly carregados na IMEM. À época, os operandos,
+a ordem dos bytes e o firmware ainda aguardavam confirmação.
+[Registro original](../architecture/clarifications_20261020.md).
 
 ## Fonte normativa consultada
 
 Foi lido o [PDF local da competição](../../Champion-chip-guia-fase-2.pdf),
 versão 1.0/2026, 24 páginas: Guia de Submissão nas páginas físicas 2–4 e Block
 Guide nas páginas 6–23. O guia exige tópicos 1–6, PDF e no máximo 20 páginas.
-A consulta para esta redação ocorreu em 15/10/2026. O hash do arquivo está na
+A consulta inicial ocorreu em 15/10/2026. A revisão de 13/12/2026
+reconferiu as páginas 2–4. O hash do arquivo está na
 [conferência](conformidade.md).
 
 Este é o documento normativo disponível no repositório. Não há aqui um
@@ -52,7 +69,7 @@ capa que ele não especifica.
 
 ## Atualizar e exportar
 
-Edite `relatorio.md`. As marcações `<!-- pagebreak -->` organizam a paginação;
+Edite `relatorio.md` e atualize a versão e a data do rodapé em `scripts/report/build.py`. As marcações `<!-- pagebreak -->` organizam a paginação;
 não aparecem como conteúdo no PDF. A exportação aceita os elementos usados no
 rascunho: títulos, parágrafos, tabelas, código, links, negrito, itálico e imagens
 PNG/JPEG locais em parágrafos próprios. A proporção das imagens é preservada.
@@ -98,23 +115,11 @@ no repositório. As imagens próprias F20-A/B permanecem no repositório; o PDF 
 
 ## Reserva editorial para a entrega
 
-Os diagramas por módulo estão com outro colaborador. A reserva abaixo é um
-planejamento; as oito páginas livres não foram adicionadas como páginas vazias.
-
-| Conteúdo | Reserva de páginas adicionais |
-|---|---|
-| Diagramas ChipInventor dos 17 módulos, agrupados por função | Até 5 |
-| Resultados físicos e imagem do GDSII | Até 1 |
-| Complementos de evidência oficial, se necessários | Até 1 |
-| Margem para revisão | 1 |
-
-O relatório atual ocupa 12 páginas; esse planejamento chega ao limite de 20.
-Inserir os diagramas próximos às tabelas das seções 4.1/4.2. Pinos e larguras
-precisam permanecer legíveis: se um painel exigir mais espaço, redistribuir
-texto/figuras. A quantidade acima não garante encaixe de imagens ainda não
-recebidas. Evitar repetir a descrição do módulo na legenda.
-
-Na revisão 0.6 houve correção do CRC, nova regressão e execução oficial no RTL.
+O PDF ocupa 14 páginas. Das seis restantes, a equipe prevê até cinco
+para os diagramas ChipInventor dos 18 módulos, incluindo o experimento
+`simple_system` e o top físico `cmos_stage2`, e uma para ajustes finais.
+Inserir os painéis nas seções 4.1 e 4.2 quando o colaborador responsável
+entregar as figuras. Conferir pinos, larguras e paginação após a montagem.
 
 As figuras F20-A/B e seus logs/VCD/hashes estão em
 [results/experiments/firmware-wave](../../results/experiments/firmware-wave/README.md).
@@ -124,14 +129,8 @@ essa execução atualiza build/logs conforme o fluxo de testes existente.
 
 ## Fechamento editorial
 
-Preencher autoria/instituição; conferir instruções oficiais e a matriz ISA;
-revisar o datapath após alterações do RTL; inserir figuras ChipInventor, layout
-e waveforms;
-substituir pendências por resultados comprovados; atualizar commit, fontes e
-evidências; gerar o PDF final e revisar todas as páginas. O título e a marcação
-de rascunho só devem mudar depois dessa revisão. A lista detalhada está em
-[conformidade.md](conformidade.md).
-
-Revisão 0.7: FENCE/ECALL/EBREAK implementadas e testadas; traps são eventos
-separados de aposentadoria. A imagem oficial continua exercitando 44 tipos.
-[Contrato EEI CMOS](../architecture/system.md). Nenhuma síntese foi executada.
+Confirmar autoria, instituição, orientação e a interface de submissão.
+Revisar os diagramas, a matriz ISA, a escolha da rodada, as pendências
+elétricas e os arquivos do pacote. Retirar a marcação de preliminar após a
+revisão final do PDF. A [conferência](conformidade.md) inclui o vídeo e
+os demais itens de entrega.
