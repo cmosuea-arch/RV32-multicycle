@@ -1,0 +1,75 @@
+{
+  "baseline": {
+    "run_id": "20261211T174537342836Z",
+    "summary": "/home/dgbot/eda/uniccass-icdesign-tools/shared_xserver/RV32-multicycle/build/openlane-stage2/20261211T174537342836Z/summary.json",
+    "gdsii": "/home/dgbot/eda/uniccass-icdesign-tools/shared_xserver/RV32-multicycle/build/openlane-stage2/20261211T174537342836Z/design/runs/run/final/gds/cmos_stage2.gds",
+    "netlist": "/home/dgbot/eda/uniccass-icdesign-tools/shared_xserver/RV32-multicycle/build/openlane-stage2/20261211T174537342836Z/design/runs/run/final/nl/cmos_stage2.nl.v",
+    "metrics_file": "/home/dgbot/eda/uniccass-icdesign-tools/shared_xserver/RV32-multicycle/build/openlane-stage2/20261211T174537342836Z/design/runs/run/final/metrics.json",
+    "metrics": {
+      "antenna__violating__nets": 0,
+      "antenna__violating__pins": 0,
+      "design__max_slew_violation__count": 7313,
+      "design__max_cap_violation__count": 1,
+      "design__max_fanout_violation__count": 0,
+      "timing__setup__ws": 43.705953870898156,
+      "timing__hold__ws": 0.27817993140819913,
+      "design__instance__utilization": 0.596564
+    },
+    "logic": {
+      "status": "PASS",
+      "run_id": "20261211T174537342836Z",
+      "image_id": "sha256:09365f902699b6d4549ab51b5542bbcaa1d2b5f2a008228e40c6baa20b45f73f",
+      "command": [
+        "bash",
+        "/home/dgbot/eda/uniccass-icdesign-tools/shared_xserver/RV32-multicycle/scripts/openlane/environment.sh",
+        "stage2-gl",
+        "/home/designer/shared/cmos-riscv/build/openlane-stage2-tune/20261214T111931253085Z/baseline-check/cmos_stage2.nl.v",
+        "/home/designer/shared/cmos-riscv/build/openlane-stage2-tune/20261214T111931253085Z/project/tb/integration/tb_stage2.sv"
+      ],
+      "returncode": 0,
+      "netlist_sha256": "576b5a1d591d3782838bd176bc3c7d8d608b804797a9179ffc9db009c0f528cc",
+      "testbench_sha256": "187a885a96c72b1ef296368c435276bb45bb79552567b2c38fef3789eac19d18",
+      "log": "/home/dgbot/eda/uniccass-icdesign-tools/shared_xserver/RV32-multicycle/build/openlane-stage2-tune/20261214T111931253085Z/baseline-check/gate-level.log",
+      "log_sha256": "4aab8094437ae6c7fae9ebc165efae321b553d05310be6e9dc898e92bb6430b2"
+    }
+  },
+  "attempt": {
+    "change": {
+      "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 30
+    },
+    "focus": "design__max_slew_violation__count",
+    "compared_to": "20261211T174537342836Z",
+    "evidence": [],
+    "executor_summary": "/home/dgbot/eda/uniccass-icdesign-tools/shared_xserver/RV32-multicycle/build/openlane-stage2-tune/20261214T111931253085Z/attempt-01/summary.json",
+    "config": "/home/dgbot/eda/uniccass-icdesign-tools/shared_xserver/RV32-multicycle/build/openlane-stage2-tune/20261214T111931253085Z/attempt-01/config.json",
+    "config_sha256": "3ae3eb1cf4f408514b2036c1ece796eb192287a1c9a39ac491fc5b3e117ce80b",
+    "status": "REJECTED",
+    "result": {
+      "run_id": "20261214T112000216730Z",
+      "summary": "/home/dgbot/eda/uniccass-icdesign-tools/shared_xserver/RV32-multicycle/build/openlane-stage2/20261214T112000216730Z/summary.json",
+      "gdsii": "/home/dgbot/eda/uniccass-icdesign-tools/shared_xserver/RV32-multicycle/build/openlane-stage2/20261214T112000216730Z/design/runs/run/final/gds/cmos_stage2.gds",
+      "netlist": "/home/dgbot/eda/uniccass-icdesign-tools/shared_xserver/RV32-multicycle/build/openlane-stage2/20261214T112000216730Z/design/runs/run/final/nl/cmos_stage2.nl.v",
+      "metrics_file": "/home/dgbot/eda/uniccass-icdesign-tools/shared_xserver/RV32-multicycle/build/openlane-stage2/20261214T112000216730Z/design/runs/run/final/metrics.json",
+      "metrics": {
+        "antenna__violating__nets": 0,
+        "antenna__violating__pins": 0,
+        "design__max_slew_violation__count": 6980,
+        "design__max_cap_violation__count": 2,
+        "design__max_fanout_violation__count": 1,
+        "timing__setup__ws": 44.65847196226041,
+        "timing__hold__ws": 0.1330866565732588,
+        "design__instance__utilization": 0.595647
+      }
+    },
+    "delta": {
+      "antenna__violating__nets": 0,
+      "antenna__violating__pins": 0,
+      "design__max_slew_violation__count": -333,
+      "design__max_cap_violation__count": 1,
+      "design__max_fanout_violation__count": 1
+    },
+    "tradeoff": true,
+    "reason": "contagens sem melhora ou com regressão",
+    "elapsed_seconds": 9347.746
+  }
+}

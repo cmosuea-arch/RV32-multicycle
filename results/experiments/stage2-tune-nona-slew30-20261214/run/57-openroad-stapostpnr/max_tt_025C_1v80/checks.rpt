@@ -1,0 +1,572 @@
+
+===========================================================================
+report_checks -unconstrained
+===========================================================================
+======================= max_tt_025C_1v80 Corner ===================================
+
+Startpoint: rst_i (input port clocked by clk_i)
+Endpoint: fault_o (output port clocked by clk_i)
+Path Group: clk_i
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                                  0.000000    0.000000   clock clk_i (rise edge)
+                                  0.000000    0.000000   clock network delay (propagated)
+                                 20.000000   20.000000 v input external delay
+     1    0.002323    0.007520    0.003663   20.003664 v rst_i (in)
+                                                         rst_i (net)
+                      0.007521    0.000000   20.003664 v hold31188/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.001962    0.049178    0.526571   20.530233 v hold31188/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                                                         net31188 (net)
+                      0.049178    0.000139   20.530373 v hold10695/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.002254    0.050020    0.544812   21.075186 v hold10695/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                                                         net10695 (net)
+                      0.050020    0.000147   21.075333 v input1/A (sky130_fd_sc_hd__buf_2)
+     1    0.003373    0.024670    0.117735   21.193068 v input1/X (sky130_fd_sc_hd__buf_2)
+                                                         net1 (net)
+                      0.024670    0.000229   21.193296 v wire31092/A (sky130_fd_sc_hd__clkbuf_2)
+     2    0.026632    0.106121    0.156307   21.349604 v wire31092/X (sky130_fd_sc_hd__clkbuf_2)
+                                                         net31092 (net)
+                      0.106458    0.004620   21.354223 v wire31091/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     1    0.021054    0.163067    0.370124   21.724348 v wire31091/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net31091 (net)
+                      0.163125    0.002862   21.727209 v wire31090/A (sky130_fd_sc_hd__buf_1)
+     1    0.031364    0.183538    0.256263   21.983471 v wire31090/X (sky130_fd_sc_hd__buf_1)
+                                                         net31090 (net)
+                      0.183599    0.003107   21.986578 v hold10696/A (sky130_fd_sc_hd__buf_4)
+     1    0.019035    0.043312    0.213173   22.199753 v hold10696/X (sky130_fd_sc_hd__buf_4)
+                                                         net10696 (net)
+                      0.043523    0.002096   22.201849 v wire31089/A (sky130_fd_sc_hd__clkbuf_2)
+     2    0.041495    0.158480    0.205461   22.407309 v wire31089/X (sky130_fd_sc_hd__clkbuf_2)
+                                                         net31089 (net)
+                      0.158593    0.002842   22.410151 v wire31088/A (sky130_fd_sc_hd__buf_1)
+     1    0.029254    0.171630    0.246107   22.656258 v wire31088/X (sky130_fd_sc_hd__buf_1)
+                                                         net31088 (net)
+                      0.171695    0.003102   22.659359 v fanout10687/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     2    0.005561    0.057773    0.309306   22.968666 v fanout10687/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net10687 (net)
+                      0.057773    0.000265   22.968931 v fanout10684/A (sky130_fd_sc_hd__buf_1)
+     4    0.022982    0.136353    0.179272   23.148203 v fanout10684/X (sky130_fd_sc_hd__buf_1)
+                                                         net10684 (net)
+                      0.136391    0.002148   23.150351 v wire31084/A (sky130_fd_sc_hd__clkbuf_2)
+     1    0.034191    0.131215    0.226278   23.376627 v wire31084/X (sky130_fd_sc_hd__clkbuf_2)
+                                                         net31084 (net)
+                      0.131390    0.004249   23.380877 v fanout10682/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     5    0.037838    0.280634    0.467313   23.848190 v fanout10682/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net10682 (net)
+                      0.280673    0.003304   23.851494 v load_slew10683/A (sky130_fd_sc_hd__buf_4)
+     1    0.009201    0.033758    0.242459   24.093952 v load_slew10683/X (sky130_fd_sc_hd__buf_4)
+                                                         net10683 (net)
+                      0.033762    0.000966   24.094919 v wire30945/A (sky130_fd_sc_hd__buf_2)
+     6    0.042072    0.104102    0.186196   24.281115 v wire30945/X (sky130_fd_sc_hd__buf_2)
+                                                         net30945 (net)
+                      0.104602    0.005855   24.286970 v _33370_/A (sky130_fd_sc_hd__inv_2)
+     1    0.003387    0.036319    0.063096   24.350065 ^ _33370_/Y (sky130_fd_sc_hd__inv_2)
+                                                         _09438_ (net)
+                      0.036320    0.000229   24.350294 ^ fanout10677/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     3    0.020328    0.210900    0.360444   24.710739 ^ fanout10677/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net10677 (net)
+                      0.210901    0.000947   24.711685 ^ fanout10662/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     5    0.023137    0.238158    0.430401   25.142086 ^ fanout10662/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         net10662 (net)
+                      0.238158    0.000599   25.142685 ^ fanout10661/A (sky130_fd_sc_hd__buf_1)
+     3    0.010900    0.135451    0.183059   25.325745 ^ fanout10661/X (sky130_fd_sc_hd__buf_1)
+                                                         net10661 (net)
+                      0.135451    0.000316   25.326059 ^ max_cap30642/A (sky130_fd_sc_hd__clkbuf_4)
+     8    0.039032    0.126358    0.225482   25.551542 ^ max_cap30642/X (sky130_fd_sc_hd__clkbuf_4)
+                                                         net30642 (net)
+                      0.126721    0.004970   25.556513 ^ _38436_/A1 (sky130_fd_sc_hd__a21o_2)
+     1    0.022039    0.116964    0.202318   25.758831 ^ _38436_/X (sky130_fd_sc_hd__a21o_2)
+                                                         net3 (net)
+                      0.117034    0.002240   25.761070 ^ wire30557/A (sky130_fd_sc_hd__clkbuf_2)
+     2    0.034355    0.189541    0.231800   25.992870 ^ wire30557/X (sky130_fd_sc_hd__clkbuf_2)
+                                                         net30557 (net)
+                      0.189647    0.003679   25.996550 ^ wire30556/A (sky130_fd_sc_hd__buf_1)
+     1    0.048219    0.560646    0.469297   26.465847 ^ wire30556/X (sky130_fd_sc_hd__buf_1)
+                                                         net30556 (net)
+                      0.560680    0.003663   26.469509 ^ wire30555/A (sky130_fd_sc_hd__buf_1)
+     1    0.031367    0.367475    0.368654   26.838165 ^ wire30555/X (sky130_fd_sc_hd__buf_1)
+                                                         net30555 (net)
+                      0.367501    0.002608   26.840773 ^ wire30554/A (sky130_fd_sc_hd__buf_1)
+     1    0.024905    0.294306    0.304373   27.145145 ^ wire30554/X (sky130_fd_sc_hd__buf_1)
+                                                         net30554 (net)
+                      0.294365    0.003466   27.148611 ^ wire30553/A (sky130_fd_sc_hd__buf_1)
+     1    0.016806    0.202305    0.236021   27.384632 ^ wire30553/X (sky130_fd_sc_hd__buf_1)
+                                                         net30553 (net)
+                      0.202335    0.002059   27.386690 ^ output3/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     1    0.021070    0.218062    0.414763   27.801455 ^ output3/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         fault_o (net)
+                      0.218064    0.000989   27.802444 ^ fault_o (out)
+                                             27.802444   data arrival time
+
+                                100.000000  100.000000   clock clk_i (rise edge)
+                                  0.000000  100.000000   clock network delay (propagated)
+                                 -0.500000   99.499992   clock uncertainty
+                                  0.000000   99.499992   clock reconvergence pessimism
+                                -20.000000   79.499992   output external delay
+                                             79.499992   data required time
+---------------------------------------------------------------------------------------------
+                                             79.499992   data required time
+                                            -27.802444   data arrival time
+---------------------------------------------------------------------------------------------
+                                             51.697548   slack (MET)
+
+
+
+
+===========================================================================
+report_checks --slack_max -0.01
+============================================================================
+======================= max_tt_025C_1v80 Corner ===================================
+
+No paths found.
+
+
+===========================================================================
+ report_check_types -max_slew -max_cap -max_fanout -violators
+============================================================================
+======================= max_tt_025C_1v80 Corner ===================================
+
+max slew
+
+Pin                                        Limit        Slew       Slack
+------------------------------------------------------------------------
+clkbuf_0_clk_i/A                        0.750000    1.064753   -0.314753 (VIOLATED)
+ANTENNA_6/DIODE                         0.750000    1.064649   -0.314649 (VIOLATED)
+clk_i                                   0.750000    1.002799   -0.252799 (VIOLATED)
+wire7076/A                              0.750000    0.986822   -0.236822 (VIOLATED)
+_34144_/Y                               0.750000    0.986797   -0.236797 (VIOLATED)
+_41412_/B2                              0.750000    0.807310   -0.057310 (VIOLATED)
+_41374_/B2                              0.750000    0.807308   -0.057308 (VIOLATED)
+_41296_/B2                              0.750000    0.807271   -0.057271 (VIOLATED)
+_41335_/B2                              0.750000    0.807256   -0.057256 (VIOLATED)
+_49200_/B2                              0.750000    0.807213   -0.057213 (VIOLATED)
+_49239_/B2                              0.750000    0.807207   -0.057207 (VIOLATED)
+_49159_/B2                              0.750000    0.807206   -0.057206 (VIOLATED)
+_49278_/B2                              0.750000    0.807186   -0.057186 (VIOLATED)
+_40747_/B2                              0.750000    0.807071   -0.057071 (VIOLATED)
+_40786_/B2                              0.750000    0.806978   -0.056978 (VIOLATED)
+fanout906/X                             0.750000    0.806846   -0.056846 (VIOLATED)
+_38884_/A3                              0.750000    0.804792   -0.054792 (VIOLATED)
+_38637_/A3                              0.750000    0.804769   -0.054769 (VIOLATED)
+_37866_/A1                              0.750000    0.804753   -0.054753 (VIOLATED)
+_37776_/B                               0.750000    0.804748   -0.054748 (VIOLATED)
+_38760_/B1                              0.750000    0.804748   -0.054748 (VIOLATED)
+_38006_/A2                              0.750000    0.804696   -0.054696 (VIOLATED)
+_37947_/A2                              0.750000    0.804694   -0.054694 (VIOLATED)
+_37946_/A3                              0.750000    0.804686   -0.054686 (VIOLATED)
+_37852_/A2                              0.750000    0.804677   -0.054677 (VIOLATED)
+_37777_/C                               0.750000    0.804654   -0.054654 (VIOLATED)
+fanout4568/X                            0.750000    0.804654   -0.054654 (VIOLATED)
+_65066_/B1                              0.750000    0.791145   -0.041145 (VIOLATED)
+_65208_/B1                              0.750000    0.791141   -0.041141 (VIOLATED)
+_64955_/A1                              0.750000    0.791139   -0.041139 (VIOLATED)
+_65445_/B2                              0.750000    0.791117   -0.041117 (VIOLATED)
+_64832_/B1                              0.750000    0.791104   -0.041104 (VIOLATED)
+_65112_/B1                              0.750000    0.791096   -0.041096 (VIOLATED)
+_65599_/B1                              0.750000    0.791093   -0.041093 (VIOLATED)
+_64972_/B2                              0.750000    0.791060   -0.041060 (VIOLATED)
+fanout4744/X                            0.750000    0.791053   -0.041053 (VIOLATED)
+_37564_/B1                              0.750000    0.787959   -0.037959 (VIOLATED)
+_37645_/A1                              0.750000    0.787951   -0.037951 (VIOLATED)
+_38157_/A1                              0.750000    0.787938   -0.037938 (VIOLATED)
+_37761_/A2                              0.750000    0.787899   -0.037899 (VIOLATED)
+_37974_/A1                              0.750000    0.787865   -0.037865 (VIOLATED)
+_37668_/B2                              0.750000    0.787751   -0.037751 (VIOLATED)
+_37940_/A1                              0.750000    0.787719   -0.037719 (VIOLATED)
+_38717_/A1                              0.750000    0.787709   -0.037709 (VIOLATED)
+_37862_/A                               0.750000    0.787691   -0.037691 (VIOLATED)
+_37765_/A1                              0.750000    0.787615   -0.037615 (VIOLATED)
+fanout5470/X                            0.750000    0.787600   -0.037600 (VIOLATED)
+fanout5341/A                            0.750000    0.785225   -0.035225 (VIOLATED)
+_37761_/B1                              0.750000    0.785206   -0.035206 (VIOLATED)
+_38105_/A1                              0.750000    0.785169   -0.035170 (VIOLATED)
+_38643_/A                               0.750000    0.785134   -0.035134 (VIOLATED)
+_37973_/A                               0.750000    0.785125   -0.035125 (VIOLATED)
+_38642_/B2                              0.750000    0.785063   -0.035063 (VIOLATED)
+fanout5340/A                            0.750000    0.785043   -0.035043 (VIOLATED)
+_37940_/A3                              0.750000    0.785034   -0.035035 (VIOLATED)
+_37862_/B                               0.750000    0.785018   -0.035018 (VIOLATED)
+_38533_/A1                              0.750000    0.785007   -0.035007 (VIOLATED)
+fanout5342/X                            0.750000    0.784958   -0.034958 (VIOLATED)
+_42903_/B2                              0.750000    0.783735   -0.033735 (VIOLATED)
+_42826_/B2                              0.750000    0.783730   -0.033730 (VIOLATED)
+_42865_/B2                              0.750000    0.783726   -0.033726 (VIOLATED)
+_42940_/B2                              0.750000    0.783723   -0.033723 (VIOLATED)
+_42630_/B2                              0.750000    0.783713   -0.033713 (VIOLATED)
+_42475_/B2                              0.750000    0.783710   -0.033711 (VIOLATED)
+_42592_/B2                              0.750000    0.783706   -0.033706 (VIOLATED)
+_42513_/B2                              0.750000    0.783673   -0.033673 (VIOLATED)
+_48339_/B2                              0.750000    0.783642   -0.033642 (VIOLATED)
+_48300_/B2                              0.750000    0.783639   -0.033639 (VIOLATED)
+fanout879/X                             0.750000    0.783621   -0.033621 (VIOLATED)
+_47700_/B2                              0.750000    0.782154   -0.032154 (VIOLATED)
+_47624_/B2                              0.750000    0.782153   -0.032153 (VIOLATED)
+_47585_/B2                              0.750000    0.782150   -0.032150 (VIOLATED)
+_47662_/B2                              0.750000    0.782146   -0.032146 (VIOLATED)
+_47894_/B2                              0.750000    0.782134   -0.032134 (VIOLATED)
+_47855_/B2                              0.750000    0.782132   -0.032132 (VIOLATED)
+_47816_/B2                              0.750000    0.782127   -0.032127 (VIOLATED)
+_47547_/B2                              0.750000    0.782088   -0.032088 (VIOLATED)
+_47432_/B2                              0.750000    0.782088   -0.032088 (VIOLATED)
+_47471_/B2                              0.750000    0.782088   -0.032088 (VIOLATED)
+fanout1316/X                            0.750000    0.782081   -0.032081 (VIOLATED)
+_41711_/A1                              0.750000    0.779341   -0.029341 (VIOLATED)
+_41589_/C                               0.750000    0.779335   -0.029335 (VIOLATED)
+_41987_/C                               0.750000    0.779319   -0.029319 (VIOLATED)
+_41905_/B                               0.750000    0.779319   -0.029319 (VIOLATED)
+_41707_/B                               0.750000    0.779318   -0.029318 (VIOLATED)
+_41749_/A                               0.750000    0.779318   -0.029318 (VIOLATED)
+_41863_/C                               0.750000    0.779317   -0.029317 (VIOLATED)
+_42218_/C                               0.750000    0.779138   -0.029138 (VIOLATED)
+_41867_/A2                              0.750000    0.779085   -0.029085 (VIOLATED)
+_42258_/C                               0.750000    0.779085   -0.029085 (VIOLATED)
+fanout2649/X                            0.750000    0.779085   -0.029085 (VIOLATED)
+_36664_/A1                              0.750000    0.773769   -0.023769 (VIOLATED)
+_38352_/A1                              0.750000    0.773692   -0.023692 (VIOLATED)
+load_slew7526/A                         0.750000    0.773691   -0.023691 (VIOLATED)
+_61885_/A1                              0.750000    0.773687   -0.023687 (VIOLATED)
+_61886_/A1                              0.750000    0.773679   -0.023679 (VIOLATED)
+_61888_/B2                              0.750000    0.773662   -0.023662 (VIOLATED)
+_38343_/A1                              0.750000    0.773656   -0.023656 (VIOLATED)
+fanout7525/X                            0.750000    0.773629   -0.023629 (VIOLATED)
+_48637_/B2                              0.750000    0.761936   -0.011936 (VIOLATED)
+_49105_/B2                              0.750000    0.761934   -0.011934 (VIOLATED)
+_49066_/B2                              0.750000    0.761930   -0.011930 (VIOLATED)
+_48951_/B2                              0.750000    0.761923   -0.011923 (VIOLATED)
+_48363_/B2                              0.750000    0.761905   -0.011906 (VIOLATED)
+fanout1072/A                            0.750000    0.761904   -0.011904 (VIOLATED)
+_48558_/B2                              0.750000    0.761888   -0.011888 (VIOLATED)
+_48520_/B2                              0.750000    0.761880   -0.011880 (VIOLATED)
+_48480_/B2                              0.750000    0.761871   -0.011871 (VIOLATED)
+_48441_/B2                              0.750000    0.761870   -0.011870 (VIOLATED)
+fanout1073/X                            0.750000    0.761857   -0.011857 (VIOLATED)
+_44715_/B2                              0.750000    0.758493   -0.008493 (VIOLATED)
+_40213_/B2                              0.750000    0.758491   -0.008491 (VIOLATED)
+_43395_/B2                              0.750000    0.758462   -0.008462 (VIOLATED)
+_44253_/B2                              0.750000    0.758451   -0.008451 (VIOLATED)
+_44676_/B2                              0.750000    0.758447   -0.008447 (VIOLATED)
+_46852_/B2                              0.750000    0.758420   -0.008420 (VIOLATED)
+_43825_/B2                              0.750000    0.758410   -0.008410 (VIOLATED)
+_47162_/B2                              0.750000    0.758375   -0.008375 (VIOLATED)
+_47201_/B2                              0.750000    0.758366   -0.008366 (VIOLATED)
+_47123_/B2                              0.750000    0.758360   -0.008360 (VIOLATED)
+_48568_/B2                              0.750000    0.758335   -0.008335 (VIOLATED)
+_48451_/B2                              0.750000    0.758334   -0.008334 (VIOLATED)
+fanout1178/X                            0.750000    0.758333   -0.008333 (VIOLATED)
+_47399_/B2                              0.750000    0.758320   -0.008320 (VIOLATED)
+_48530_/B2                              0.750000    0.758319   -0.008319 (VIOLATED)
+_44257_/B2                              0.750000    0.758314   -0.008314 (VIOLATED)
+_48491_/B2                              0.750000    0.758302   -0.008302 (VIOLATED)
+_43399_/B2                              0.750000    0.758302   -0.008302 (VIOLATED)
+_47516_/B2                              0.750000    0.758290   -0.008290 (VIOLATED)
+_47478_/B2                              0.750000    0.758277   -0.008277 (VIOLATED)
+_47439_/B2                              0.750000    0.758264   -0.008264 (VIOLATED)
+fanout242/X                             0.750000    0.758227   -0.008227 (VIOLATED)
+_63210_/A2                              0.750000    0.758158   -0.008158 (VIOLATED)
+_63735_/A2                              0.750000    0.758144   -0.008144 (VIOLATED)
+_63149_/A2                              0.750000    0.758137   -0.008137 (VIOLATED)
+_63505_/B1                              0.750000    0.758134   -0.008134 (VIOLATED)
+_63346_/B1                              0.750000    0.758127   -0.008127 (VIOLATED)
+_63169_/A2                              0.750000    0.758121   -0.008122 (VIOLATED)
+_63403_/A2                              0.750000    0.758108   -0.008108 (VIOLATED)
+_62810_/B1                              0.750000    0.758053   -0.008053 (VIOLATED)
+fanout3996/X                            0.750000    0.758028   -0.008028 (VIOLATED)
+_62719_/A2                              0.750000    0.757461   -0.007462 (VIOLATED)
+_62713_/A2                              0.750000    0.757446   -0.007446 (VIOLATED)
+_62711_/A2                              0.750000    0.757433   -0.007433 (VIOLATED)
+_62705_/A2                              0.750000    0.757427   -0.007427 (VIOLATED)
+_62709_/A2                              0.750000    0.757387   -0.007387 (VIOLATED)
+_62707_/A2                              0.750000    0.757328   -0.007328 (VIOLATED)
+_62701_/A2                              0.750000    0.757310   -0.007310 (VIOLATED)
+_62715_/A2                              0.750000    0.757186   -0.007186 (VIOLATED)
+_62717_/A2                              0.750000    0.757129   -0.007129 (VIOLATED)
+_62721_/A2                              0.750000    0.757092   -0.007092 (VIOLATED)
+fanout9671/X                            0.750000    0.757085   -0.007085 (VIOLATED)
+_38837_/A2                              0.750000    0.755667   -0.005667 (VIOLATED)
+_38106_/A1                              0.750000    0.755667   -0.005667 (VIOLATED)
+_38629_/A1                              0.750000    0.755650   -0.005650 (VIOLATED)
+_37973_/B                               0.750000    0.755637   -0.005637 (VIOLATED)
+_37862_/C                               0.750000    0.755616   -0.005617 (VIOLATED)
+fanout4925/A                            0.750000    0.755587   -0.005587 (VIOLATED)
+_37930_/A2                              0.750000    0.755586   -0.005586 (VIOLATED)
+_37826_/C                               0.750000    0.755578   -0.005578 (VIOLATED)
+_38727_/A1                              0.750000    0.755575   -0.005575 (VIOLATED)
+_37836_/A2                              0.750000    0.755574   -0.005574 (VIOLATED)
+fanout4926/X                            0.750000    0.755568   -0.005568 (VIOLATED)
+_42166_/B2                              0.750000    0.753623   -0.003623 (VIOLATED)
+_42243_/B2                              0.750000    0.753617   -0.003617 (VIOLATED)
+_42283_/B2                              0.750000    0.753603   -0.003603 (VIOLATED)
+_42987_/B2                              0.750000    0.753599   -0.003599 (VIOLATED)
+_41692_/B2                              0.750000    0.753598   -0.003598 (VIOLATED)
+_47333_/B2                              0.750000    0.753570   -0.003570 (VIOLATED)
+_40346_/B2                              0.750000    0.753550   -0.003550 (VIOLATED)
+_44731_/B2                              0.750000    0.753501   -0.003501 (VIOLATED)
+_40834_/B2                              0.750000    0.753461   -0.003461 (VIOLATED)
+_41264_/B2                              0.750000    0.753455   -0.003455 (VIOLATED)
+fanout838/X                             0.750000    0.753450   -0.003450 (VIOLATED)
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+fanout1722/X                             10     11        (VIOLATED)
+
+max capacitance
+
+Pin                                        Limit         Cap       Slack
+------------------------------------------------------------------------
+clk_i                                   0.200000    0.221937   -0.021937 (VIOLATED)
+
+
+
+===========================================================================
+report_parasitic_annotation -report_unannotated
+============================================================================
+Found 234 unannotated drivers.
+ clkload0/X
+ clkload1/X
+ clkload10/X
+ clkload100/X
+ clkload101/X
+ clkload102/X
+ clkload103/X
+ clkload104/X
+ clkload105/X
+ clkload106/X
+ clkload107/X
+ clkload108/X
+ clkload109/X
+ clkload11/X
+ clkload110/X
+ clkload111/X
+ clkload112/X
+ clkload113/X
+ clkload114/X
+ clkload115/X
+ clkload116/X
+ clkload117/X
+ clkload118/X
+ clkload119/X
+ clkload12/X
+ clkload120/X
+ clkload121/X
+ clkload122/X
+ clkload123/X
+ clkload124/X
+ clkload125/X
+ clkload126/X
+ clkload127/X
+ clkload128/X
+ clkload129/X
+ clkload13/X
+ clkload130/X
+ clkload131/X
+ clkload132/X
+ clkload133/X
+ clkload134/X
+ clkload135/X
+ clkload136/X
+ clkload137/X
+ clkload138/X
+ clkload139/X
+ clkload14/X
+ clkload140/X
+ clkload141/Y
+ clkload142/X
+ clkload143/Y
+ clkload144/X
+ clkload145/X
+ clkload146/X
+ clkload147/Y
+ clkload148/X
+ clkload149/X
+ clkload15/X
+ clkload150/X
+ clkload151/X
+ clkload152/X
+ clkload153/X
+ clkload154/X
+ clkload155/X
+ clkload156/X
+ clkload157/Y
+ clkload158/X
+ clkload159/X
+ clkload16/X
+ clkload160/X
+ clkload161/X
+ clkload162/X
+ clkload163/X
+ clkload164/X
+ clkload165/X
+ clkload166/X
+ clkload167/Y
+ clkload168/Y
+ clkload169/Y
+ clkload17/X
+ clkload170/X
+ clkload171/X
+ clkload172/X
+ clkload173/X
+ clkload174/Y
+ clkload175/X
+ clkload176/X
+ clkload177/X
+ clkload178/X
+ clkload179/X
+ clkload18/X
+ clkload180/X
+ clkload181/X
+ clkload182/X
+ clkload183/X
+ clkload184/Y
+ clkload185/X
+ clkload186/X
+ clkload187/X
+ clkload188/X
+ clkload189/X
+ clkload19/X
+ clkload190/X
+ clkload191/X
+ clkload192/X
+ clkload193/X
+ clkload194/X
+ clkload195/X
+ clkload196/X
+ clkload197/X
+ clkload198/X
+ clkload199/X
+ clkload2/X
+ clkload20/X
+ clkload200/X
+ clkload201/X
+ clkload202/X
+ clkload203/X
+ clkload204/X
+ clkload205/X
+ clkload206/X
+ clkload207/X
+ clkload208/X
+ clkload209/Y
+ clkload21/X
+ clkload210/X
+ clkload211/X
+ clkload212/X
+ clkload213/X
+ clkload214/X
+ clkload215/X
+ clkload216/X
+ clkload217/X
+ clkload218/X
+ clkload219/X
+ clkload22/X
+ clkload220/X
+ clkload221/Y
+ clkload222/X
+ clkload223/X
+ clkload224/X
+ clkload225/X
+ clkload226/X
+ clkload227/X
+ clkload228/X
+ clkload229/X
+ clkload23/X
+ clkload230/X
+ clkload231/X
+ clkload232/X
+ clkload233/X
+ clkload24/X
+ clkload25/X
+ clkload26/X
+ clkload27/X
+ clkload28/X
+ clkload29/X
+ clkload3/X
+ clkload30/X
+ clkload31/X
+ clkload32/X
+ clkload33/X
+ clkload34/X
+ clkload35/X
+ clkload36/X
+ clkload37/X
+ clkload38/X
+ clkload39/X
+ clkload4/X
+ clkload40/X
+ clkload41/X
+ clkload42/X
+ clkload43/X
+ clkload44/X
+ clkload45/X
+ clkload46/X
+ clkload47/X
+ clkload48/X
+ clkload49/X
+ clkload5/X
+ clkload50/X
+ clkload51/X
+ clkload52/X
+ clkload53/Y
+ clkload54/X
+ clkload55/X
+ clkload56/X
+ clkload57/X
+ clkload58/X
+ clkload59/X
+ clkload6/X
+ clkload60/X
+ clkload61/X
+ clkload62/X
+ clkload63/X
+ clkload64/X
+ clkload65/X
+ clkload66/X
+ clkload67/X
+ clkload68/X
+ clkload69/X
+ clkload7/X
+ clkload70/X
+ clkload71/X
+ clkload72/X
+ clkload73/X
+ clkload74/X
+ clkload75/X
+ clkload76/X
+ clkload77/X
+ clkload78/X
+ clkload79/X
+ clkload8/X
+ clkload80/X
+ clkload81/X
+ clkload82/X
+ clkload83/X
+ clkload84/X
+ clkload85/X
+ clkload86/X
+ clkload87/X
+ clkload88/X
+ clkload89/X
+ clkload9/X
+ clkload90/X
+ clkload91/X
+ clkload92/X
+ clkload93/Y
+ clkload94/X
+ clkload95/X
+ clkload96/Y
+ clkload97/X
+ clkload98/X
+ clkload99/X
+Found 0 partially unannotated drivers.
+
+===========================================================================
+max slew violation count 174
+max fanout violation count 1
+max cap violation count 1
+============================================================================
+
+===========================================================================
+check_setup -verbose -unconstrained_endpoints -multiple_clock -no_clock -no_input_delay -loops -generated_clocks
+===========================================================================
