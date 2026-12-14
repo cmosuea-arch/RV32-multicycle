@@ -1,0 +1,20 @@
+{
+  "motivo_do_teste": "Limite de 125 µm, margem de slew de 25% e ECO na saída _55711_/Y.",
+  "referencia": "build/openlane-stage2/20261211T174537342836Z",
+  "promovida": true,
+  "contagens": {
+    "antenna__violating__nets": 0,
+    "antenna__violating__pins": 0,
+    "design__max_slew_violation__count": 5616,
+    "design__max_cap_violation__count": 0,
+    "design__max_fanout_violation__count": 0
+  },
+  "validacao_funcional": {
+    "status": "PASS",
+    "netlist_sha256": "a69861098e1fb7f8686e9d8962e13f7a307fcb7b7aaf76d1d99449d1a6e7565a",
+    "testbench_sha256": "187a885a96c72b1ef296368c435276bb45bb79552567b2c38fef3789eac19d18",
+    "returncode": 0,
+    "log": "build/stage2-acompanhamento-11-13/11/gate-level.log"
+  },
+  "falha": null
+}
