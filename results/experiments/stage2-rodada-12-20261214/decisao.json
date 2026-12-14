@@ -1,0 +1,20 @@
+{
+  "motivo_do_teste": "A margem de 27% testa um ajuste menor de slew que os 30% da nona.",
+  "referencia": "build/openlane-stage2/20261214T171620352374Z",
+  "promovida": true,
+  "contagens": {
+    "antenna__violating__nets": 0,
+    "antenna__violating__pins": 0,
+    "design__max_slew_violation__count": 5547,
+    "design__max_cap_violation__count": 0,
+    "design__max_fanout_violation__count": 0
+  },
+  "validacao_funcional": {
+    "status": "PASS",
+    "netlist_sha256": "3e0d2d589e43a9b06aaf291d5bb70af8ce50bb06835bf35fe1139d407ff332d4",
+    "testbench_sha256": "187a885a96c72b1ef296368c435276bb45bb79552567b2c38fef3789eac19d18",
+    "returncode": 0,
+    "log": "build/stage2-acompanhamento-11-13/12/gate-level.log"
+  },
+  "falha": null
+}
