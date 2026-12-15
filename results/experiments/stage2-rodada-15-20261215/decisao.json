@@ -1,0 +1,18 @@
+{
+  "motivo_do_teste": "Limite de fio de 100 µm e margem de slew de 25%.",
+  "referencia": "build/openlane-stage2-eco/rodada-14.gVrcfy",
+  "promovida": true,
+  "contagens": {
+    "antenna__violating__nets": 0,
+    "antenna__violating__pins": 0,
+    "design__max_slew_violation__count": 2548,
+    "design__max_cap_violation__count": 0,
+    "design__max_fanout_violation__count": 0
+  },
+  "validacao_funcional": {
+    "status": "PASS",
+    "netlist_sha256": "299206457a42281b2e4dcea6491bf4432129315754127f970e61a07f79774b8d",
+    "log": "build/stage2-acompanhamento-15/gate-level.log"
+  },
+  "falha": null
+}

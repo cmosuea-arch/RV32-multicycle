@@ -1,0 +1,68 @@
+{
+  "DESIGN_NAME": "cmos_stage2",
+  "VERILOG_FILES": [
+    "dir::rtl/address_decoder.sv",
+    "dir::rtl/alu.sv",
+    "dir::rtl/branch_comp.sv",
+    "dir::rtl/control_unit.sv",
+    "dir::rtl/crc.sv",
+    "dir::rtl/decoder.sv",
+    "dir::rtl/dmem.sv",
+    "dir::rtl/imem.sv",
+    "dir::rtl/imm_ext.sv",
+    "dir::rtl/ir.sv",
+    "dir::rtl/lsu.sv",
+    "dir::rtl/multiplier.sv",
+    "dir::rtl/pc.sv",
+    "dir::rtl/regfile.sv",
+    "dir::rtl/riscv_core.sv",
+    "dir::rtl/riscv_top.sv",
+    "dir::rtl/cmos_stage2.sv"
+  ],
+  "CLOCK_PORT": "clk_i",
+  "CLOCK_PERIOD": 100,
+  "FP_CORE_UTIL": 35,
+  "PL_TARGET_DENSITY_PCT": 45,
+  "SYNTH_STRATEGY": "DELAY 0",
+  "CTS_SINK_CLUSTERING_SIZE": 5,
+  "CLOCK_UNCERTAINTY_CONSTRAINT": 0.5,
+  "CLOCK_TRANSITION_CONSTRAINT": 0.2,
+  "IO_DELAY_CONSTRAINT": 20,
+  "OUTPUT_CAP_LOAD": 20,
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 100,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 25,
+  "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 20,
+  "RUN_POST_GRT_RESIZER_TIMING": true,
+  "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.35,
+  "DRT_ANTENNA_REPAIR_ITERS": 5,
+  "PNR_SDC_FILE": "dir::openlane/cmos_stage2/constraints.sdc",
+  "SIGNOFF_SDC_FILE": "dir::openlane/cmos_stage2/constraints.sdc",
+  "LINTER_DISABLE_WARNINGS": [
+    "DECLFILENAME",
+    "EOFNEWLINE",
+    "UNUSEDSIGNAL",
+    "UNUSEDPARAM"
+  ],
+  "LINTER_DISABLE_WARNINGS_BLACKBOX": [
+    "UNDRIVEN",
+    "UNUSEDSIGNAL",
+    "TIMESCALEMOD"
+  ],
+  "meta": {
+    "flow": "Classic",
+    "substituting_steps": {
+      "+OpenROAD.DetailedRouting": "Odb.InsertECOBuffers",
+      "+Odb.InsertECOBuffers": "OpenROAD.DetailedRouting"
+    }
+  },
+  "INSERT_ECO_BUFFERS": [
+    {
+      "target": "_55711_/Y",
+      "buffer": "sky130_fd_sc_hd__buf_1"
+    }
+  ],
+  "SYNTH_PARAMETERS": [
+    "ROM_FILE=\"/home/designer/shared/cmos-riscv/build/openlane-stage2/20261215T154326445898Z/design/build/official.hex\""
+  ]
+}
