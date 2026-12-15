@@ -159,7 +159,7 @@ Os primeiros testes mudam um parâmetro por rodada. Para antena, o alvo
 testa o limite de iterações do reparo detalhado com incrementos de dois até nove e,
 se necessário, eleva a margem de reparo em cinco pontos até 20%.
 Para slew, testa incrementos de cinco pontos até 45%. Se houver slew,
-capacitância ou fanout, testa encurtar o limite de fio em 25 µm até 125 µm
+capacitância ou fanout, testa encurtar o limite de fio em passos de até 25 µm, com piso de 125 µm,
 ou parte de 300 µm se faltar um limite. Para capacitância, testa
 incrementos de cinco pontos de margem até 40%. Esses intervalos delimitam
 o experimento e podem ser insuficientes para eliminar todas as violações.

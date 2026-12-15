@@ -48,6 +48,21 @@ class TuneStage2(unittest.TestCase):
                 tuner.check_config(base | change, base, tuner.REPAIR_KEYS)
         tuner.check_config(base | {'DRT_ANTENNA_REPAIR_ITERS': 5}, base, tuner.REPAIR_KEYS)
 
+    def test_proposes_wire_floor_after_other_adjustments_were_tried(self):
+        key = 'GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH'
+        config = {key: 140, 'GRT_DESIGN_REPAIR_MAX_SLEW_PCT': 25,
+                  'GRT_DESIGN_REPAIR_MAX_CAP_PCT': 20}
+        counts = (0, 0, 7313, 1, 0)
+        base = self.result(Path('base'), counts, config)
+        tried = [config | {'GRT_DESIGN_REPAIR_MAX_SLEW_PCT': 30},
+                 config | {'GRT_DESIGN_REPAIR_MAX_CAP_PCT': 25}]
+
+        plan = tuner.next_plan(base, tried, [], 0, self.args(), [])
+        self.assertEqual(plan.change, {key: 125})
+
+        at_floor = self.result(Path('floor'), counts, config | plan.change)
+        self.assertTrue(all(key not in step.change for step in tuner.repair_steps(at_floor)))
+
     def test_rejects_incomplete_sta_and_inconsistent_aggregate(self):
         counts = (0, 0, 13217, 4, 4)
         metrics = metrics_for(counts)

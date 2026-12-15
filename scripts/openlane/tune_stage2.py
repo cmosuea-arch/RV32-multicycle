@@ -283,6 +283,7 @@ def repair_steps(best):
     wire_focus = transition if slew else capacitance if cap else load_count
     # Limites são do espaço de busca. SDC, clock e checagens continuam na base.
     wire = config.get('GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH', 0)
+    minimum_wire = 125
     candidates = [
         (nets or pins, antenna_focus, 'DRT_ANTENNA_REPAIR_ITERS',
          config.get('DRT_ANTENNA_REPAIR_ITERS', 3) + 2, 9),
@@ -290,13 +291,14 @@ def repair_steps(best):
          config.get('DRT_ANTENNA_REPAIR_MARGIN', 10) + 5, 20),
         (slew, transition, 'GRT_DESIGN_REPAIR_MAX_SLEW_PCT',
          config.get('GRT_DESIGN_REPAIR_MAX_SLEW_PCT', 10) + 5, 45),
-        (slew or cap or fanout, wire_focus, 'GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH',
-         wire - 25 if wire else 300, 300),
+        ((slew or cap or fanout) and (wire == 0 or wire > minimum_wire),
+         wire_focus, 'GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH',
+         max(wire - 25, minimum_wire) if wire else 300, 300),
         (cap, capacitance, 'GRT_DESIGN_REPAIR_MAX_CAP_PCT',
          config.get('GRT_DESIGN_REPAIR_MAX_CAP_PCT', 10) + 5, 40),
     ]
     for count, focus, key, value, limit in candidates:
-        if count and value <= limit and (key != 'GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH' or value >= 125):
+        if count and value <= limit:
             yield Plan(focus, {key: value})
 
 
