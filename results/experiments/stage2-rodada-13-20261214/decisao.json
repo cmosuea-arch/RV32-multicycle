@@ -1,0 +1,20 @@
+{
+  "motivo_do_teste": "O teste mede isoladamente o limite de fio de 125 µm.",
+  "referencia": "build/openlane-stage2/20261214T200920954882Z",
+  "promovida": false,
+  "contagens": {
+    "antenna__violating__nets": 0,
+    "antenna__violating__pins": 0,
+    "design__max_slew_violation__count": 5617,
+    "design__max_cap_violation__count": 1,
+    "design__max_fanout_violation__count": 0
+  },
+  "validacao_funcional": {
+    "status": "PASS",
+    "netlist_sha256": "cf03f6e41fb7abdb1d4acc22b7002d235eb760f053463866f7ef9c0b5ab92f16",
+    "testbench_sha256": "187a885a96c72b1ef296368c435276bb45bb79552567b2c38fef3789eac19d18",
+    "returncode": 0,
+    "log": "build/stage2-acompanhamento-11-13/13/gate-level.log"
+  },
+  "falha": null
+}
