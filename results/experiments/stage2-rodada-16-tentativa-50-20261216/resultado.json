@@ -1,0 +1,8 @@
+{
+  "status": "FAIL",
+  "etapa": "OpenROAD.RepairDesignPostGRT",
+  "erro": "GRT-0116",
+  "buffers_inseridos": 50134,
+  "overflow_total": 12218,
+  "utilizacao_recursos_roteamento_pct": 61.39
+}
