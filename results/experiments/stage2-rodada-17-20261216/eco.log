@@ -1,0 +1,16 @@
+PDK set to sky130A
+ECO fanout104: sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_2
+ECO fanout10672: sky130_fd_sc_hd__buf_1 -> sky130_fd_sc_hd__buf_2
+[WARNING DPL-0005] Overlap check failed (1).
+[WARNING DPL-0011] Padding check failed (1).
+[ERROR DPL-0033] detailed placement checks failed.
+DPL-0033
+Placement Analysis
+---------------------------------
+total displacement          0.5 u
+average displacement        0.0 u
+max displacement            0.5 u
+original HPWL         3522113.7 u
+legalized HPWL        3646191.6 u
+delta HPWL                    4 %
+

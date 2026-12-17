@@ -13,6 +13,9 @@ set targets {
     {fanout6393 net6395 net6393}
     {fanout5342 net5343 net5342}
 }
+if {[info exists ::env(ECO_BUFFER_RESIZES)]} {
+    set targets $::env(ECO_BUFFER_RESIZES)
+}
 foreach target $targets {
     lassign $target name input_net output_net
     set instance [$block findInst $name]
@@ -39,7 +42,22 @@ foreach target $targets {
 
 if {[catch {check_placement} placement_error]} {
     puts $placement_error
+
+    # Preserva a orientação original de células que permanecem na mesma linha.
+    set original {}
+    foreach instance [$block getInsts] {
+        lassign [$instance getLocation] x y
+        dict set original $instance [list $y [$instance getOrient]]
+    }
     detailed_placement
+    dict for {instance saved} $original {
+        lassign $saved original_y original_orient
+        lassign [$instance getLocation] x y
+        if {$y == $original_y && [$instance getOrient] ne $original_orient} {
+            $instance setOrient $original_orient
+            $instance setLocation $x $y
+        }
+    }
     check_placement
 }
 set output $::env(ROUND14_OUTPUT)

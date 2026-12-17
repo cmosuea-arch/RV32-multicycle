@@ -1,0 +1,3 @@
+7961da7f3120ea052c4a3d631d2a4b16fc0d72256cdaef3391fa97b5637d61ad  /home/designer/shared/cmos-riscv/build/openlane-stage2-eco/rodada-17.nkdwwR/design/runs/run/final/nl/cmos_stage2.nl.v
+PASS stage2: two official boots, 1026 cycles each, x4 and terminal loop verified by pins
+/home/designer/shared/cmos-riscv/tb/integration/tb_stage2.sv:87: $finish called at 20786000 (1ps)
