@@ -1,0 +1,314 @@
+PDK set to sky130A
+[17:13:35] INFO     Starting a new run of the 'Classic'' flow with   flow.py:654
+                    the tag 'run'.                                              
+[17:13:35] INFO     Starting…                                  sequential.py:339
+[17:13:35] INFO     Skipping step 'Verilator Lint'…            sequential.py:370
+[17:13:35] INFO     Skipping step 'Lint Timing Error Checker'… sequential.py:370
+[17:13:35] INFO     Skipping step 'Lint Errors Checker'…       sequential.py:370
+[17:13:35] INFO     Skipping step 'Lint Warnings Checker'…     sequential.py:370
+[17:13:35] INFO     Skipping step 'Generate JSON Header'…      sequential.py:370
+[17:13:35] INFO     Skipping step 'Synthesis'…                 sequential.py:370
+[17:13:35] INFO     Skipping step 'Unmapped Cells Checker'…    sequential.py:370
+[17:13:35] INFO     Skipping step 'Yosys Synth Checks'…        sequential.py:370
+[17:13:35] INFO     Skipping step 'Netlist Assign Statement    sequential.py:370
+                    Checker'…                                                   
+[17:13:35] INFO     Skipping step 'Check SDC Files'…           sequential.py:370
+[17:13:35] INFO     Skipping step 'Check Macro Instances'…     sequential.py:370
+[17:13:35] INFO     Skipping step 'STA (Pre-PnR)'…             sequential.py:370
+[17:13:35] INFO     Skipping step 'Floorplan Init'…            sequential.py:370
+[17:13:35] INFO     Skipping step 'Dump RC Values'…            sequential.py:370
+[17:13:35] INFO     Skipping step 'Check Antenna Properties of sequential.py:370
+                    Macros Pins in Their LEF Views'…                            
+[17:13:35] INFO     Skipping step 'Set Power Connections'…     sequential.py:370
+[17:13:35] INFO     Skipping step 'Manual Macro Placement'…    sequential.py:370
+[17:13:35] INFO     Skipping step 'Cut Rows'…                  sequential.py:370
+[17:13:35] INFO     Skipping step 'Tap/Decap Insertion'…       sequential.py:370
+[17:13:35] INFO     Skipping step 'Add PDN obstructions'…      sequential.py:370
+[17:13:35] INFO     Skipping step 'Generate PDN'…              sequential.py:370
+[17:13:35] INFO     Skipping step 'Remove PDN obstructions'…   sequential.py:370
+[17:13:35] INFO     Skipping step 'Add Obstructions'…          sequential.py:370
+[17:13:35] INFO     Skipping step 'Global Placement Skip IO'…  sequential.py:370
+[17:13:35] INFO     Skipping step 'I/O Placement'…             sequential.py:370
+[17:13:35] INFO     Skipping step 'Custom I/O Placement'…      sequential.py:370
+[17:13:35] INFO     Skipping step 'Apply DEF Template'…        sequential.py:370
+[17:13:35] INFO     Skipping step 'Global Placement'…          sequential.py:370
+[17:13:35] INFO     Skipping step 'Write Verilog Header'…      sequential.py:370
+[17:13:35] INFO     Skipping step 'Power Grid Violation        sequential.py:370
+                    Checker'…                                                   
+[17:13:35] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[17:13:35] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:370
+                    Placement)'…                                                
+[17:13:35] INFO     Skipping step 'Manual Global Placement'…   sequential.py:370
+[17:13:35] INFO     Skipping step 'Detailed Placement'…        sequential.py:370
+[17:13:35] INFO     Skipping step 'Clock Tree Synthesis'…      sequential.py:370
+[17:13:35] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[17:13:35] INFO     Skipping step 'Resizer Timing              sequential.py:370
+                    Optimizations (Post-Clock Tree                              
+                    Synthesis)'…                                                
+[17:13:35] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[17:13:35] INFO     Skipping step 'Global Routing'…            sequential.py:370
+[17:13:35] INFO     Skipping step 'Check Antennas'…            sequential.py:370
+[17:13:35] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:370
+                    Routing)'…                                                  
+[17:13:35] INFO     Skipping step 'Diodes on Ports'…           sequential.py:370
+[17:13:35] INFO     Gating variable for step                   sequential.py:362
+                    'Odb.HeuristicDiodeInsertion' set to                        
+                    'False'- the step will be skipped.                          
+[17:13:35] INFO     Skipping step 'Heuristic Diode Insertion'… sequential.py:370
+[17:13:35] INFO     Skipping step 'Antenna Repair'…            sequential.py:370
+[17:13:35] INFO     Skipping step 'Resizer Timing              sequential.py:370
+                    Optimizations (Post-Global Routing)'…                       
+[17:13:35] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[17:13:35] INFO     Skipping step 'Detailed Routing'…          sequential.py:370
+[17:13:35] INFO     Skipping step 'Insert ECO Buffers'…        sequential.py:370
+─────────────────────────────── Detailed Routing ───────────────────────────────
+[17:13:35] VERBOSE  Running 'OpenROAD.DetailedRouting-1' at         step.py:1138
+                    'build/openlane-stage2-eco/rodada-19.txLdUw/des             
+                    ign/runs/run/01-openroad-detailedrouting-1'…                
+[17:13:35] INFO     Running TritonRoute with 8 threads…         openroad.py:2000
+[17:13:35] VERBOSE  Logging subprocess to                           step.py:1338
+                    'build/openlane-stage2-eco/rodada-19.txLdUw/des             
+                    ign/runs/run/01-openroad-detailedrouting-1/open             
+                    road-detailedrouting-1.log'…                                
+Reading timing models for corner nom_tt_025C_1v80…                              
+Reading timing library for the 'nom_tt_025C_1v80' corner at                     
+'/opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.li
+b'…                                                                             
+Reading OpenROAD database at                                                    
+'/home/designer/shared/cmos-riscv/build/openlane-stage2-eco/rodada-19.txLdUw/eco
+/cmos_stage2.odb'…                                                              
+Reading design constraints file at                                              
+'/home/designer/shared/cmos-riscv/build/openlane-stage2-eco/rodada-19.txLdUw/des
+ign/openlane/cmos_stage2/constraints.sdc'…                                      
+[INFO] Using clock clk_i…                                                       
+[INFO] Setting output delay to: 20                                              
+[INFO] Setting input delay to: 20                                               
+[INFO] Setting load to: 0.02                                                    
+[INFO] Setting clock uncertainty to: 0.5                                        
+[INFO] Setting clock transition to: 0.2                                         
+[INFO] Setting timing derate to: 5%                                             
+[INFO] No information on clock propagation in input SDC file-- propagating all  
+clocks.                                                                         
+[INFO ORD-0030] Using 8 thread(s).                                              
++ detailed_route -droute_end_iter 64 -or_seed 42 -verbose 1 -output_drc         
+/home/designer/shared/cmos-riscv/build/openlane-stage2-eco/rodada-19.txLdUw/desi
+gn/runs/run/01-openroad-detailedrouting-1/drt-run-0/cmos_stage2.drc             
+[INFO DRT-0149] Reading tech and libs.                                          
+[17:13:36] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer mcon                   
+[17:13:36] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer mcon                   
+[17:13:36] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer via                    
+[17:13:36] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer via                    
+[17:13:36] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer via2                   
+[17:13:36] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer via2                   
+[17:13:36] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer via3                   
+[17:13:36] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer via3                   
+[17:13:36] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer via4                   
+[17:13:36] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:319
+                    is not supported. Skipping for layer via4                   
+                                                                                
+Units:                1000                                                      
+Number of layers:     13                                                        
+Number of macros:     441                                                       
+Number of vias:       29                                                        
+Number of viarulegen: 25                                                        
+                                                                                
+[INFO DRT-0150] Reading design.                                                 
+                                                                                
+Design:                   cmos_stage2                                           
+Die area:                 ( 0 0 ) ( 1276930 1287650 )                           
+Number of track patterns: 12                                                    
+Number of DEF vias:       0                                                     
+Number of components:     134324                                                
+Number of terminals:      7                                                     
+Number of snets:          2                                                     
+Number of nets:           110100                                                
+                                                                                
+[INFO DRT-0167] List of default vias:                                           
+  Layer via                                                                     
+    default via: M1M2_PR                                                        
+  Layer via2                                                                    
+    default via: M2M3_PR                                                        
+  Layer via3                                                                    
+    default via: M3M4_PR                                                        
+  Layer via4                                                                    
+    default via: M4M5_PR                                                        
+[INFO DRT-0162] Library cell analysis.                                          
+[INFO DRT-0163] Instance analysis.                                              
+  Complete 100000 instances.                                                    
+[INFO DRT-0164] Number of unique instances = 430.                               
+[INFO DRT-0168] Init region query.                                              
+[INFO DRT-0018]   Complete 100000 insts.                                        
+[INFO DRT-0024]   Complete FR_MASTERSLICE.                                      
+[INFO DRT-0024]   Complete licon.                                               
+[INFO DRT-0024]   Complete li1.                                                 
+[INFO DRT-0024]   Complete mcon.                                                
+[INFO DRT-0024]   Complete met1.                                                
+[INFO DRT-0024]   Complete via.                                                 
+[INFO DRT-0024]   Complete met2.                                                
+[INFO DRT-0024]   Complete via2.                                                
+[INFO DRT-0024]   Complete met3.                                                
+[INFO DRT-0024]   Complete via3.                                                
+[INFO DRT-0024]   Complete met4.                                                
+[INFO DRT-0024]   Complete via4.                                                
+[INFO DRT-0024]   Complete met5.                                                
+[INFO DRT-0033] FR_MASTERSLICE shape region query size = 0.                     
+[INFO DRT-0033] licon shape region query size = 0.                              
+[INFO DRT-0033] li1 shape region query size = 3232534.                          
+[INFO DRT-0033] mcon shape region query size = 0.                               
+[INFO DRT-0033] met1 shape region query size = 381702.                          
+[INFO DRT-0033] via shape region query size = 20970.                            
+[INFO DRT-0033] met2 shape region query size = 12582.                           
+[INFO DRT-0033] via2 shape region query size = 16776.                           
+[INFO DRT-0033] met3 shape region query size = 12587.                           
+[INFO DRT-0033] via3 shape region query size = 16776.                           
+[INFO DRT-0033] met4 shape region query size = 4392.                            
+[INFO DRT-0033] via4 shape region query size = 162.                             
+[INFO DRT-0033] met5 shape region query size = 198.                             
+[INFO DRT-0165] Start pin access.                                               
+[INFO DRT-0076]   Complete 1000 pins.                                           
+[INFO DRT-0076]   Complete 2000 pins.                                           
+[INFO DRT-0076]   Complete 3000 pins.                                           
+[INFO DRT-0078]   Complete 3578 pins.                                           
+[INFO DRT-0079]   Complete 100 unique inst patterns.                            
+[INFO DRT-0079]   Complete 200 unique inst patterns.                            
+[INFO DRT-0079]   Complete 300 unique inst patterns.                            
+[INFO DRT-0079]   Complete 400 unique inst patterns.                            
+[INFO DRT-0081]   Complete 430 unique inst patterns.                            
+[INFO DRT-0082]   Complete 10000 groups.                                        
+[INFO DRT-0082]   Complete 20000 groups.                                        
+[INFO DRT-0082]   Complete 30000 groups.                                        
+[INFO DRT-0082]   Complete 40000 groups.                                        
+[INFO DRT-0084]   Complete 48839 groups.                                        
+#scanned instances     = 134324                                                 
+#unique  instances     = 430                                                    
+#stdCellGenAp          = 13086                                                  
+#stdCellValidPlanarAp  = 105                                                    
+#stdCellValidViaAp     = 10044                                                  
+#stdCellPinNoAp        = 0                                                      
+#stdCellPinCnt         = 318346                                                 
+#instTermValidViaApCnt = 0                                                      
+#macroGenAp            = 0                                                      
+#macroValidPlanarAp    = 0                                                      
+#macroValidViaAp       = 0                                                      
+#macroNoAp             = 0                                                      
+[INFO DRT-0166] Complete pin access.                                            
+[INFO DRT-0267] cpu time = 01:04:56, elapsed time = 00:08:13, memory = 1107.05  
+(MB), peak = 1156.47 (MB)                                                       
+[INFO DRT-0156] guideIn read 100000 guides.                                     
+[INFO DRT-0156] guideIn read 200000 guides.                                     
+[INFO DRT-0156] guideIn read 300000 guides.                                     
+[INFO DRT-0156] guideIn read 400000 guides.                                     
+[INFO DRT-0156] guideIn read 500000 guides.                                     
+[INFO DRT-0156] guideIn read 600000 guides.                                     
+[INFO DRT-0156] guideIn read 700000 guides.                                     
+[INFO DRT-0156] guideIn read 800000 guides.                                     
+                                                                                
+[INFO DRT-0157] Number of guides:     827336                                    
+                                                                                
+[INFO DRT-0169] Post process guides.                                            
+[INFO DRT-0176] GCELLGRID X 0 DO 185 STEP 6900 ;                                
+[INFO DRT-0177] GCELLGRID Y 0 DO 186 STEP 6900 ;                                
+[INFO DRT-0026]   Complete 100000 origin guides.                                
+[INFO DRT-0026]   Complete 200000 origin guides.                                
+[INFO DRT-0026]   Complete 300000 origin guides.                                
+[INFO DRT-0026]   Complete 400000 origin guides.                                
+[INFO DRT-0026]   Complete 500000 origin guides.                                
+[INFO DRT-0026]   Complete 600000 origin guides.                                
+[INFO DRT-0026]   Complete 700000 origin guides.                                
+[INFO DRT-0026]   Complete 800000 origin guides.                                
+[INFO DRT-0028]   Complete FR_MASTERSLICE.                                      
+[INFO DRT-0028]   Complete licon.                                               
+[INFO DRT-0028]   Complete li1.                                                 
+[INFO DRT-0028]   Complete mcon.                                                
+[INFO DRT-0028]   Complete met1.                                                
+[INFO DRT-0028]   Complete via.                                                 
+[INFO DRT-0028]   Complete met2.                                                
+[INFO DRT-0028]   Complete via2.                                                
+[INFO DRT-0028]   Complete met3.                                                
+[INFO DRT-0028]   Complete via3.                                                
+[INFO DRT-0028]   Complete met4.                                                
+[INFO DRT-0028]   Complete via4.                                                
+[INFO DRT-0028]   Complete met5.                                                
+  complete 100000 nets.                                                         
+[INFO DRT-0178] Init guide query.                                               
+[INFO DRT-0029]   Complete 100000 nets (guide).                                 
+[INFO DRT-0035]   Complete FR_MASTERSLICE (guide).                              
+[INFO DRT-0035]   Complete licon (guide).                                       
+[INFO DRT-0035]   Complete li1 (guide).                                         
+[INFO DRT-0035]   Complete mcon (guide).                                        
+[INFO DRT-0035]   Complete met1 (guide).                                        
+[INFO DRT-0035]   Complete via (guide).                                         
+[INFO DRT-0035]   Complete met2 (guide).                                        
+[INFO DRT-0035]   Complete via2 (guide).                                        
+[INFO DRT-0035]   Complete met3 (guide).                                        
+[INFO DRT-0035]   Complete via3 (guide).                                        
+[INFO DRT-0035]   Complete met4 (guide).                                        
+[INFO DRT-0035]   Complete via4 (guide).                                        
+[INFO DRT-0035]   Complete met5 (guide).                                        
+[INFO DRT-0036] FR_MASTERSLICE guide region query size = 0.                     
+[INFO DRT-0036] licon guide region query size = 0.                              
+[INFO DRT-0036] li1 guide region query size = 281041.                           
+[INFO DRT-0036] mcon guide region query size = 0.                               
+[INFO DRT-0036] met1 guide region query size = 255310.                          
+[INFO DRT-0036] via guide region query size = 0.                                
+[INFO DRT-0036] met2 guide region query size = 138012.                          
+[INFO DRT-0036] via2 guide region query size = 0.                               
+[INFO DRT-0036] met3 guide region query size = 17584.                           
+[INFO DRT-0036] via3 guide region query size = 0.                               
+[INFO DRT-0036] met4 guide region query size = 5996.                            
+[INFO DRT-0036] via4 guide region query size = 0.                               
+[INFO DRT-0036] met5 guide region query size = 41.                              
+[INFO DRT-0179] Init gr pin query.                                              
+[INFO DRT-0267] cpu time = 00:00:05, elapsed time = 00:00:00, memory = 1420.55  
+(MB), peak = 1419.62 (MB)                                                       
+[INFO DRT-0245] skipped writing guide updates to database.                      
+[INFO DRT-0185] Post process initialize RPin region query.                      
+[INFO DRT-0181] Start track assignment.                                         
+[INFO DRT-0184] Done with 425049 vertical wires in 4 frboxes and 272935         
+horizontal wires in 4 frboxes.                                                  
+[INFO DRT-0186] Done with 72923 vertical wires in 4 frboxes and 103013          
+horizontal wires in 4 frboxes.                                                  
+[INFO DRT-0182] Complete track assignment.                                      
+[INFO DRT-0267] cpu time = 00:01:07, elapsed time = 00:00:22, memory = 2875.71  
+(MB), peak = 2959.84 (MB)                                                       
+[INFO DRT-0187] Start routing data preparation.                                 
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2875.72  
+(MB), peak = 2959.84 (MB)                                                       
+[INFO DRT-0194] Start detail routing.                                           
+[INFO DRT-0195] Start 0th optimization iteration.                               
+    Completing 10% with 0 violations.                                           
+    elapsed time = 00:00:06, memory = 3168.27 (MB).                             
+    Completing 20% with 0 violations.                                           
+    elapsed time = 00:00:13, memory = 3919.88 (MB).                             
+    Completing 30% with 7 violations.                                           
+    elapsed time = 00:00:22, memory = 4543.24 (MB).                             
+    Completing 40% with 7 violations.                                           
+    elapsed time = 00:00:29, memory = 4551.90 (MB).                             
+[17:22:53] ERROR    [DRT-1231] Pin _65857_/S0 does not have      openroad.py:317
+                    access point                                                
+    Completing 50% with 7 violations.                                           
+    elapsed time = 00:00:37, memory = 4704.62 (MB).                             
+Error: drt.tcl, 92 DRT-1231                                                     
+
+[17:23:00] WARNING  The following warnings were generated by the     flow.py:699
+                    flow:                                                       
+[17:23:00] WARNING  [OpenROAD.DetailedRouting-1] [DRT-0349]          flow.py:701
+                    LEF58_ENCLOSURE with no CUTCLASS is not                     
+                    supported. Skipping for layer mcon (and 9                   
+                    similar warnings)                                           
+[17:23:00] ERROR    The following error was encountered while    __main__.py:189
+                    running the flow:                                           
+                    OpenROAD.DetailedRouting-1 failed with the                  
+                    following errors:                                           
+                    [DRT-1231] Pin _65857_/S0 does not have                     
+                    access point                                                
+[17:23:00] ERROR    LibreLane will now quit.                     __main__.py:190
