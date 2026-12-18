@@ -3,6 +3,7 @@
 - [Relatório editável](relatorio.md): redação técnica nos seis tópicos do guia.
 - [Prévia PDF](relatorio-preliminar.pdf): versão preliminar, não pronta para submissão.
 - [Conferência dos requisitos](conformidade.md): exigência, página de origem e pendência.
+- [Vídeo de apresentação no YouTube](https://youtu.be/ySyDUqWoMPE): entregável do item 7 do guia (5–7 min).
 
 ## Situação em 13/12/2026
 

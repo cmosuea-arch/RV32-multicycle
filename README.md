@@ -4,6 +4,9 @@ Processador RISC-V de 32 bits, multiciclo, desenvolvido incrementalmente para a
 Fase 2 da ChampionCHIP. Este repositório reúne RTL, testbenches autoverificáveis,
 firmware próprio, automação Python/Make e documentação arquitetural.
 
+**Vídeo de apresentação da Fase 2:** [youtu.be/ySyDUqWoMPE](https://youtu.be/ySyDUqWoMPE)
+(arquitetura, funcionamento, simulação, firmware, OpenLane e layout final).
+
 **Perfil atual: 47/47 instruções (100%)**, com 14 testbenches unitários,
 20 de integração e lint dos três tops PASS. O CRC foi adequado ao
 [contrato oficial](docs/architecture/crc.md): rs1=dados, rs2=CRC anterior e bytes
