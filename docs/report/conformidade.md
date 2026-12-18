@@ -26,12 +26,12 @@ geral ou retificações que não estejam nesse arquivo.
 | R07 | §4, p. 3 | Diagrama por módulo feito no ChipInventor | §§4.1–4.2 | F02–F18 e F18-B pendentes, sob responsabilidade de outro colaborador |
 | R08 | §4, p. 3 | Testbenches individuais | §4 e código da entrega | 14 unitários e 20 de integração passaram em 03/12. Incluir os fontes no pacote |
 | R09 | §5, p. 4 | Área total e densidade após fluxo OpenLane | §5 | Die de 1,64424 mm² e ocupação final de 58,11% na sétima rodada |
-| R10 | §5, p. 4 | Imagem do GDSII final | §5 | F19 incluída na página 11. Confirmar a rodada de submissão |
+| R10 | §5, p. 4 | Imagem do GDSII final | §5 | [F19 da 19ª rodada](cmos-stage2-f19-rodada19.png) exportada em 18/12. Falta substituir a figura da 7ª no PDF |
 | R11 | §6, p. 4 | Waveforms comprovando execução do firmware de validação | §6 | F21 oficial no PDF; F20-A/B próprios preservados no repositório |
 | R12 | §6, p. 4 | Logs do TB mostrando conclusão sem erros | §6 | RTL com x4=0 e 252 commits. A GL de 11/12 completou dois boots de 1.026 ciclos cada |
-| R13 | §7, p. 4 | Vídeo de 5–7 min no YouTube cobrindo os seis temas indicados | Entregável separado | Pendente |
+| R13 | §7, p. 4 | Vídeo de 5–7 min no YouTube cobrindo os seis temas indicados | Entregável separado | Publicado em 18/12/2026: [youtu.be/ySyDUqWoMPE](https://youtu.be/ySyDUqWoMPE), 5 min 31 s |
 | R14 | §8, p. 4 | Relatório PDF contendo tópicos 1–6, máximo 20 páginas | PDF preliminar | 14/20 páginas com os seis tópicos. Faltam diagramas e revisão final |
-| R15 | §9, p. 4 | Relatório, GDSII, GL, config.json e todo o código, incluindo TBs | Pacote de submissão | GDSII, GL e configuração arquivados em 11/12. Faltam confirmar a candidata e reunir o pacote |
+| R15 | §9, p. 4 | Relatório, GDSII, GL, config.json e todo o código, incluindo TBs | Pacote de submissão | Candidata final: 19ª rodada. GDSII, GL e config.json no [pacote de entrega](../../results/experiments/stage2-rodada-19-20261217/entrega/README.md). Falta o relatório final |
 
 O guia menciona `results/final/verilog/gl`. No LibreLane usado na sétima
 rodada (`20261211T144510194176Z`), a [GL mapeada](../../results/experiments/stage2-cts5-wire200-slew25-20261211/run/final/nl/cmos_stage2.nl.v)
@@ -121,7 +121,7 @@ a ponto de comprometer a leitura para manter a contagem.
 - [x] Incluir waveform e logs oficiais: simulação RTL completa em 27/10, sem declaração de timing físico.
 - [ ] Vincular relatório, RTL, testes, firmware e resultados físicos ao commit de entrega.
 - [ ] Gerar PDF final, contar no máximo 20 páginas e revisar visualmente todas elas.
-- [ ] Produzir vídeo de 5–7 minutos no YouTube: arquitetura, funcionamento, simulação, firmware, OpenLane e layout.
+- [x] Produzir vídeo de 5–7 minutos no YouTube: arquitetura, funcionamento, simulação, firmware, OpenLane e layout. Publicado em 18/12/2026: [youtu.be/ySyDUqWoMPE](https://youtu.be/ySyDUqWoMPE).
 - [ ] Reunir relatório, GDSII, GL, config.json e todo o código/testbenches da mesma versão.
 
 DRC/LVS, timing, hashes, regressão contínua e tag de fechamento são controles de

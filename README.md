@@ -236,8 +236,9 @@ Para produzir os resultados físicos da Fase 2, siga a preparação em Ubuntu ou
 
 A conclusão do processador da competição mantém outra lista de requisitos:
 confirmar a interface do top com a organização e revisar o fluxo final conforme
-[AGENTS.md](AGENTS.md). Diagramas ChipInventor, fechamento
-do relatório preliminar e vídeo também permanecem entregáveis pendentes.
+[AGENTS.md](AGENTS.md). Diagramas ChipInventor e fechamento do relatório
+preliminar permanecem pendentes. O [vídeo da Fase 2](https://youtu.be/ySyDUqWoMPE)
+foi publicado no YouTube em 18/12/2026.
 
 Para receber as definições restantes, use o
 [formulário CRC](docs/architecture/crc_official_confirmation.md) e o
