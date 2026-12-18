@@ -10,6 +10,12 @@ A regra principal é:
 
 O processador deve crescer de forma incremental, mantendo regressão contínua e evitando uma integração “big bang” no final.
 
+**Ponto de passagem em 18/12/2026.** As 20 rodadas de síntese estão encerradas.
+A 19ª, commit `0a4cb6d`, é a candidata final para a entrega de 20/12/2026.
+A prioridade é o relatório, o vídeo e o pacote de submissão. Consulte a
+[decisão de fechamento e as evidências da candidata](#335-encerramento-das-20-rodadas-e-entrega-da-fase-2)
+antes de usar os roteiros físicos históricos abaixo.
+
 ---
 
 ## 2. Fontes de verdade
@@ -1361,12 +1367,17 @@ e a configuração da execução correspondente.
 
 ### Execução automática no NUC
 
+Os comandos a seguir registram o plano de busca e servem para reproduzir
+ou analisar o histórico de experimentos. Desde 18/12, siga a decisão
+de encerramento na [seção 33.5](#335-encerramento-das-20-rodadas-e-entrega-da-fase-2).
+
 O alvo `stage2-openlane-tune` do Makefile chama
 [scripts/openlane/tune_stage2.py](scripts/openlane/tune_stage2.py).
-**Decisão para a entrega.** Mantenha a automação atual. Use os relatórios
-de uma rodada completa para escolher o próximo ajuste, teste um parâmetro
-enquanto houver progresso e combine dois somente quando as medições
-isoladas justificarem o par. Valide toda candidata no fluxo completo.
+**Plano adotado em 13/12.** A automação usava os relatórios
+de uma rodada completa para escolher o próximo ajuste. O plano previa
+testar um parâmetro enquanto houvesse progresso e combinar dois somente
+quando as medições isoladas justificassem o par, validando cada candidata
+no fluxo completo.
 O script chama [run_simple.py](scripts/openlane/run_simple.py) com a etapa
 `full`, cria um diretório novo e roda o LibreLane desde a síntese mapeada
 até o roteamento e as checagens finais. O manifesto da síntese genérica
@@ -1437,11 +1448,10 @@ Use `Ctrl+B` seguido de `D` para sair da visualização e
 `tmux attach -t stage2-tune` para voltar. O comando permite até quatro
 rodadas, incluindo até uma tentativa combinada. `--max-runs 0` usa os
 limites de progresso e o espaço de ajustes previstos. Sem argumentos, o
-limite total é de três rodadas. Para esta entrega, escolha um limite
-finito que caiba na janela disponível. A 3 horas por rodada, quatro
-tentativas representam cerca de 12 horas de fluxo. Se houver tempo para
-uma única tentativa, use `--max-runs 1` e preserve a janela de preparação
-do pacote, revisão do relatório e envio até o prazo informado de 20/12/2026.
+limite total é de três rodadas. No planejamento histórico, a busca tinha
+limite finito para reservar tempo à preparação do pacote e à revisão do
+relatório. A 3 horas por rodada, quatro tentativas representariam cerca
+de 12 horas de fluxo. A campanha encerrou em 18/12, conforme seção 33.5.
 
 A busca começa com ajustes isolados. Após três rejeições consecutivas
 ou quando os ajustes isolados se esgotarem, ela pode combinar dois
@@ -1509,6 +1519,181 @@ Cada run deve registrar:
 - etapa alcançada;
 - GDSII gerado ou não;
 - ação seguinte.
+
+## 33.5 Encerramento das 20 rodadas e entrega da Fase 2
+
+**Estado em 18/12/2026.** A equipe encerrou as 20 rodadas numeradas de
+síntese e implementação física no NUC. As tentativas interrompidas e as
+retomadas por checkpoint fazem parte desse histórico. Todas as rodadas têm
+commits individuais. A prioridade agora é concluir o relatório técnico,
+o vídeo e o pacote da Fase 2 até **20/12/2026**, prazo informado pela equipe.
+Preserve os artefatos e os registros. Retome experimentos físicos somente
+mediante nova decisão da equipe.
+
+### Candidata final e origem dos resultados
+
+A **19ª síntese**, concluída em 17/12/2026, é a candidata escolhida para a
+entrega. Seu commit de evidências é `0a4cb6d` (`decima nona sintese`), com
+execução `build/openlane-stage2-eco/rodada-19.yExmKR`. A 20ª, concluída em
+18/12 e registrada em `78625cd` (`vigesima sintese`), encerra o histórico
+com a menor contagem de slew e uma nova violação de capacitância.
+A equipe escolheu a 19ª porque preservou capacitância e fanout zerados,
+todas as checagens físicas aprovadas e maior folga de hold.
+
+| Rodada | Slew | Capacitância | Fanout | Setup (ns) | Hold (ns) |
+|---|---:|---:|---:|---:|---:|
+| 1ª · 03/12 | 22.298 | 235 | 213 | +46,196 | −0,301 |
+| 7ª · 11/12 | 13.217 | 4 | 4 | +47,045 | +0,196 |
+| 15ª · fio 100 µm | 2.548 | 0 | 0 | +37,876 | +0,089 |
+| 16ª · fio 75 µm | 674 | 1 | 0 | +26,167 | +0,129 |
+| 17ª · fio 75 µm, ECO | 709 | 1 | 1 | +25,589 | +0,126 |
+| 18ª · fio 65 µm | 666 | 1 | 0 | +15,729 | +0,055 |
+| **19ª · candidata final** | **681** | **0** | **0** | **+15,902** | **+0,163** |
+| 20ª · margem de slew de 27% | 609 | 1 | 0 | +16,429 | +0,143 |
+
+As contagens elétricas são os máximos por canto, e as folgas são os mínimos
+nos nove cantos do STA. Da primeira à 19ª, o slew caiu 96,95%, com
+capacitância e fanout reduzidos a zero. Na 20ª, a capacitância em
+`_64476_/Y` passou a 17,368 fF para um limite de 15,574 fF. A comparação
+detalhada está nos [resultados da 19ª](results/experiments/stage2-rodada-19-20261217/summary.json)
+e nos [resultados da 20ª](results/experiments/stage2-rodada-20-20261218/summary.json).
+
+### Especificações físicas e funcionais da candidata
+
+| Item | Resultado da 19ª |
+|---|---|
+| Top físico e tecnologia | `cmos_stage2`, SKY130A (130 nm), `sky130_fd_sc_hd` |
+| Arquitetura | Processador RISC-V multiciclo de 32 bits, perfil RV32I, Zmmul e Xicrc |
+| Memórias físicas | IMEM 2 KiB em `0x00400000` e DMEM 1 KiB em `0x10010000` |
+| Período de projeto | 100 ns (10 MHz), com STA avaliado nesse período |
+| Dimensões do die | 1.276,93 × 1.287,65 µm |
+| **Área total do die** | **1,64424 mm²** (1.644.240 µm²) |
+| Área do núcleo físico | 1,60055 mm² |
+| Área de células padrão | 1,17239 mm² |
+| **Ocupação final do núcleo** | **73,249%** (`design__instance__utilization__stdcell`) |
+| Instâncias e células padrão | 207.101 instâncias no total, incluindo preenchimento, e 133.403 células padrão |
+| Comprimento total roteado | 4.027.636 µm |
+| Setup e hold | 0 violações nos nove cantos, com piores folgas +15,902 ns e +0,163 ns |
+| DRC, LVS e XOR | 0 erros no roteador, Magic e KLayout, 0 erros LVS e 0 diferenças XOR |
+| Antena, conectividade e rede de alimentação | 0 redes e pinos com violação de antena, 0 pinos desconectados e 0 violações de rede de alimentação reportadas |
+| Limites elétricos | 681 violações de slew no pior canto, 0 de capacitância e 0 de fanout |
+| Capacitância parasita de `clk_i` | SPEF máximo de 173,028 fF (ante 207,768 fF na 18ª) |
+| ROM e validação em nível de portas | Firmware oficial `edc7d599`, dois boots de 1.026 ciclos cada, término verificado pelos pinos |
+| Tempo da retomada física e GL | 2 h 50 min 54 s, desde o checkpoint anterior ao roteamento detalhado |
+
+Consulte as [métricas finais](results/experiments/stage2-rodada-19-20261217/run/final/metrics.json),
+[configuração resolvida](results/experiments/stage2-rodada-19-20261217/run/resolved.json),
+[STA nos nove cantos](results/experiments/stage2-rodada-19-20261217/run/12-openroad-stapostpnr/summary.rpt)
+e [log da GL](results/experiments/stage2-rodada-19-20261217/gate-level.log).
+A ocupação final é a razão da área de células padrão pela área do núcleo.
+Os alvos iniciais de floorplan (35%) e posicionamento (45%) são parâmetros do
+fluxo. Use a ocupação final medida no item 5 do relatório.
+
+A configuração da candidata preservou `SYNTH_STRATEGY=DELAY 0`,
+`CTS_SINK_CLUSTERING_SIZE=5`, `GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH=65` µm,
+`GRT_DESIGN_REPAIR_MAX_SLEW_PCT=25`, `GRT_DESIGN_REPAIR_MAX_CAP_PCT=20`,
+`GRT_RESIZER_HOLD_SLACK_MARGIN=0.35` ns, `DRT_ANTENNA_REPAIR_ITERS=5`,
+`DRT_OPT_ITERS=64`, `MAX_TRANSITION_CONSTRAINT=0.75` ns e
+`MAX_FANOUT_CONSTRAINT=10`. A preparação reaproveitou o reparo inicial de
+65 µm com `GRT_ADJUSTMENT=0.30` e o reparo de timing com `0.20`.
+A 19ª reaplicou nove guias de `clk_i` da rodada de 75 µm antes do primeiro
+roteamento detalhado, com posição e conectividade dos pinos conferidas.
+O fluxo posterior gerou o GDSII, extraiu parasitas novamente e validou a GL.
+
+O signoff físico segue **pendente** pelas 681 violações de slew, concentradas
+em `max_ss_100C_1v60`, e pela limitação da análise de IR drop sem
+`VSRC_LOC_FILES`. Descreva essas pendências no relatório. O STA registrou zero
+redes relevantes sem anotação após a filtragem. A simulação GL usou os
+modelos funcionais SKY130A com atraso zero e sem SDF, com timing físico
+avaliado pelo STA. Use as checagens como evidência de engenharia da equipe.
+
+### Adequação aos entregáveis oficiais da competição
+
+O [Guia de Submissão, versão 1.0/2026](Champion-chip-guia-fase-2.pdf), pp. 2–4
+físicas do PDF, define os seis tópicos do relatório e os entregáveis.
+O Block Guide ocupa as pp. 6–23. A revisão editorial deve seguir estas
+exigências, considerando as evidências disponíveis em 18/12.
+
+1. Na visão geral, descreva a arquitetura, funcionamento e módulos do processador.
+2. Para instruções suportadas, apresente a tabela de cobertura por categoria (47 esperadas e
+   47 implementadas, 100% de cobertura funcional sob o EEI CMOS), lista por
+   categoria e codificações opcode, funct3 e funct7 quando aplicáveis.
+   A [matriz ISA](docs/isa/coverage.csv) vincula os testes por instrução.
+   O firmware oficial exercitou 44 tipos. FENCE, ECALL e EBREAK têm testes
+   próprios sob o EEI CMOS.
+3. Para o datapath completo e a unidade de controle, use as figuras conferidas com
+   o RTL e incorpore as revisões dos colaboradores responsáveis.
+4. Na seção de módulos e testbenches, descreva cada módulo, complete seus diagramas
+   ChipInventor e reúna os TBs individuais. A
+   [regressão de 03/12](results/experiments/stage2-physical-20261203/regression/regression.json)
+   registrou 14 TBs unitários, 20 de integração e lint de três tops.
+5. Nos resultados OpenLane, informe área total, densidade e imagem do GDSII
+   final da 19ª. Registre o total de 20 rodadas e sintetize a evolução dos
+   ajustes, as tentativas interrompidas, os resultados comparáveis e as
+   pendências de signoff. Use os commits e métricas arquivadas como evidência.
+6. No firmware demo, evidencie a execução real do firmware oficial com
+   waveforms e logs de término. Use a
+   [captura RTL oficial](results/experiments/isa-47-20261027/official-success.png)
+   e o log GL da 19ª, identificando o nível de cada simulação. O firmware
+   publicado terminou com x4=0 e laço terminal verificado, e a GL passou nos
+   dois boots. O guia atribui 100% à categoria de firmware quando todas as
+   etapas são concluídas. Qualquer pontuação final depende da avaliação.
+
+O relatório deve conter os tópicos 1–6 em PDF de **no máximo 20 páginas**.
+O vídeo separado deve durar **5–7 minutos**, ser disponibilizado no YouTube
+e cobrir arquitetura, funcionamento, simulação, firmware, OpenLane e layout.
+O guia exige também o GDSII, a GL, o `config.json` da síntese e todo o código
+desenvolvido, incluindo testbenches. As métricas de signoff complementam a
+área, densidade e imagem requeridas expressamente no item 5.
+
+### Arquivos e próximos passos para o relatório de 20/12
+
+Para os resultados e arquivos da candidata de entrega, use a pasta
+[stage2-rodada-19-20261217](results/experiments/stage2-rodada-19-20261217/README.md)
+e confira o [manifesto SHA-256](results/experiments/stage2-rodada-19-20261217/SHA256SUMS).
+O [pacote integral da 19ª](results/experiments/stage2-rodada-19-20261217/entrega/README.md)
+reúne a execução concluída, as tentativas e os checkpoints em um arquivo
+compactado dividido em partes, com catálogo, hashes e instruções de restauração.
+
+| Entregável/evidência | Arquivo da candidata |
+|---|---|
+| Layout GDSII | [cmos_stage2.gds.gz](results/experiments/stage2-rodada-19-20261217/run/final/gds/cmos_stage2.gds.gz) |
+| Gate-level netlist | [cmos_stage2.nl.v](results/experiments/stage2-rodada-19-20261217/run/final/nl/cmos_stage2.nl.v) |
+| Configuração e restrições | [resolved.json](results/experiments/stage2-rodada-19-20261217/run/resolved.json), [SDC](results/experiments/stage2-rodada-19-20261217/run/final/sdc/cmos_stage2.sdc) e [script do checkpoint](openlane/cmos_stage2/rodada-19/rodar.sh) |
+| Métricas e timing | [metrics.json](results/experiments/stage2-rodada-19-20261217/run/final/metrics.json), [summary.rpt](results/experiments/stage2-rodada-19-20261217/run/12-openroad-stapostpnr/summary.rpt) e relatórios por canto |
+| Antena, DRC, LVS | [antena](results/experiments/stage2-rodada-19-20261217/run/03-openroad-checkantennas-1/reports/antenna_summary.rpt), [Magic](results/experiments/stage2-rodada-19-20261217/run/21-magic-drc/reports/drc.magic.rpt), [KLayout](results/experiments/stage2-rodada-19-20261217/run/22-klayout-drc/reports/drc.klayout.json), [LVS](results/experiments/stage2-rodada-19-20261217/run/27-netgen-lvs/reports/lvs.netgen.rpt) |
+| Validação funcional | [gate-level.log](results/experiments/stage2-rodada-19-20261217/gate-level.log) e [manifesto genérico](results/experiments/stage2-rodada-20-20261218/config/stage2_synth.json), comum ao checkpoint das duas rodadas |
+
+Descompacte o GDSII para a submissão e compare seu SHA-256 com o registrado
+em `summary.json`. A GL está em `run/final/nl/` no LibreLane instalado.
+O [config.json de entrega](results/experiments/stage2-rodada-19-20261217/entrega/config.json)
+registra os parâmetros efetivos de 65 µm, 25% de slew, 20% de capacitância
+e GRT 0,20. O caminho da ROM corresponde à montagem do clone pelo script
+do ambiente. Anexe a configuração resolvida e preserve o arquivo de entrada
+histórico em `config/source-before-overrides.json`. Documente o uso de 0,30 no
+reparo global inicial e a troca dos guias, preservando
+[guias-clk_i.txt](results/experiments/stage2-rodada-19-20261217/config/guias-clk_i.txt)
+e os registros dos checkpoints para rastrear a implementação real.
+
+- Em **18/12**, atualizar [relatorio.md](docs/report/relatorio.md), com prioridade
+  para situação da entrega e seções 1, 5 e 6, referências, README do
+  [relatório](docs/report/README.md) e [conformidade](docs/report/conformidade.md).
+  A prévia v0.10 tem 14 páginas e ainda usa a sétima rodada. Exportar uma imagem
+  F19 legível do GDSII da 19ª no KLayout, substituir a figura antiga e atualizar
+  sua legenda e identificação.
+- Em **19/12**, completar os diagramas ChipInventor, confirmar integrantes,
+  instituição, orientação e pendência de interface UART/GPIO
+  ([P04](docs/architecture/official_questions.md)). Revisar eventuais
+  instruções adicionais da plataforma, gerar o PDF final, revisar todas as
+  páginas e concluir o vídeo.
+- Em **20/12**, conferir o pacote com relatório PDF, GDSII descompactado, GL,
+  configuração, RTL e todos os TBs compatíveis com a candidata. Conferir o link
+  do vídeo, hashes e a identificação da rodada antes de submeter pelo canal
+  indicado pela competição.
+
+A entrega deve referenciar o commit que reúne a documentação final e os
+artefatos da candidata `0a4cb6d`. Preserve os vinte commits de síntese
+como histórico para a metodologia e comparação.
 
 ---
 

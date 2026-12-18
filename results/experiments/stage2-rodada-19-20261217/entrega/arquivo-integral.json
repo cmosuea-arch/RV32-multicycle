@@ -1,0 +1,12 @@
+{
+  "rodada": 19,
+  "commit_candidata": "0a4cb6d4940b0b17c66040d0ce784e7d964147a3",
+  "arquivo_integral": "rodada-19-completa.tar.zst",
+  "compressao": "zstd --long=29",
+  "partes": 14,
+  "bytes_comprimidos": 680607753,
+  "sha256": "46e634aa9c7b46279d8e44f39be92e0de38ac921a928b907ff0f618d664ef4e4",
+  "entradas_no_tar": 1111,
+  "comparacao_com_origem": "PASS (tar --compare)",
+  "observacao": "Arquivo integral dos quatro diretórios locais da rodada 19 e entradas do checkpoint referenciadas."
+}
