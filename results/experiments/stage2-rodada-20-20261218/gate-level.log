@@ -1,0 +1,7 @@
+PDK set to sky130A
+7d4b1441d06b0f2b9662befa675a0484d77149e04eb42a5f1fa2d4cfded7b2ce  /opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v
+fbf3b406a2ee7b47e4d28ab3f2ebf80e2a755a316fe8fb1f4b1873f71b563f3b  /opt/pdks/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v
+fe1307b28c5fd9333702ba44eb8c70d65dcec1d1092484dc2a97599e131ad5d1  /home/designer/shared/cmos-riscv/build/openlane-stage2-eco/rodada-20.WxWem0/design/runs/run/final/nl/cmos_stage2.nl.v
+187a885a96c72b1ef296368c435276bb45bb79552567b2c38fef3789eac19d18  /home/designer/shared/cmos-riscv/tb/integration/tb_stage2.sv
+PASS stage2: two official boots, 1026 cycles each, x4 and terminal loop verified by pins
+/home/designer/shared/cmos-riscv/tb/integration/tb_stage2.sv:87: $finish called at 20786000 (1ps)

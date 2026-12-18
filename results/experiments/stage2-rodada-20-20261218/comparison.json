@@ -1,0 +1,62 @@
+{
+  "design__max_slew_violation__count": {
+    "rodada_19": 681,
+    "rodada_20": 609
+  },
+  "design__max_cap_violation__count": {
+    "rodada_19": 0,
+    "rodada_20": 1
+  },
+  "design__max_fanout_violation__count": {
+    "rodada_19": 0,
+    "rodada_20": 0
+  },
+  "timing__setup__ws": {
+    "rodada_19": 15.901811872925201,
+    "rodada_20": 16.428835645798433
+  },
+  "timing__hold__ws": {
+    "rodada_19": 0.16330581793518717,
+    "rodada_20": 0.14296875199493206
+  },
+  "route__drc_errors": {
+    "rodada_19": 0,
+    "rodada_20": 0
+  },
+  "magic__drc_error__count": {
+    "rodada_19": 0,
+    "rodada_20": 0
+  },
+  "klayout__drc_error__count": {
+    "rodada_19": 0,
+    "rodada_20": 0
+  },
+  "design__xor_difference__count": {
+    "rodada_19": 0,
+    "rodada_20": 0
+  },
+  "design__lvs_error__count": {
+    "rodada_19": 0,
+    "rodada_20": 0
+  },
+  "antenna__violating__nets": {
+    "rodada_19": 0,
+    "rodada_20": 0
+  },
+  "antenna__violating__pins": {
+    "rodada_19": 0,
+    "rodada_20": 0
+  },
+  "design__disconnected_pin__count": {
+    "rodada_19": 0,
+    "rodada_20": 0
+  },
+  "design__critical_disconnected_pin__count": {
+    "rodada_19": 0,
+    "rodada_20": 0
+  },
+  "design__power_grid_violation__count": {
+    "rodada_19": 0,
+    "rodada_20": 0
+  }
+}
