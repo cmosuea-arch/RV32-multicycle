@@ -5,6 +5,22 @@
 - [Conferência dos requisitos](conformidade.md): exigência, página de origem e pendência.
 - [Vídeo de apresentação no YouTube](https://youtu.be/ySyDUqWoMPE): entregável do item 7 do guia (5–7 min).
 
+## Figura F19 da candidata final (18/12/2026)
+
+A [imagem da 19ª rodada](cmos-stage2-f19-rodada19.png) foi exportada
+diretamente do [GDSII da candidata](../../results/experiments/stage2-rodada-19-20261217/run/final/gds/cmos_stage2.gds.gz)
+do commit `0a4cb6d`, no KLayout 0.30.5. A imagem tem 1800 × 1815 pixels
+e mostra todo o die de 1.276,93 × 1.287,65 µm, com a hierarquia completa
+e os metais met1 a met5 (68/20 a 72/20). Os metais inferiores estão em tons
+de azul e os superiores em dourado. Textos e grade foram desabilitados.
+
+Use esta imagem como F19 na revisão final do relatório, identificando a
+19ª rodada e a área total de 1,64424 mm². A origem foi conferida pelo
+SHA-256 do GDSII registrado no
+[resumo da rodada](../../results/experiments/stage2-rodada-19-20261217/summary.json).
+A prévia v0.10 e a figura da sétima rodada continuam registrando os
+resultados da revisão de 13/12.
+
 ## Situação em 13/12/2026
 
 **Versão 0.10 · 14 de 20 páginas.** O relatório reúne os resultados das

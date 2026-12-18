@@ -1678,9 +1678,10 @@ e os registros dos checkpoints para rastrear a implementação real.
 - Em **18/12**, atualizar [relatorio.md](docs/report/relatorio.md), com prioridade
   para situação da entrega e seções 1, 5 e 6, referências, README do
   [relatório](docs/report/README.md) e [conformidade](docs/report/conformidade.md).
-  A prévia v0.10 tem 14 páginas e ainda usa a sétima rodada. Exportar uma imagem
-  F19 legível do GDSII da 19ª no KLayout, substituir a figura antiga e atualizar
-  sua legenda e identificação.
+  A prévia v0.10 tem 14 páginas e ainda usa a sétima rodada. A
+  [nova figura F19 da 19ª](docs/report/cmos-stage2-f19-rodada19.png) já foi
+  exportada do GDSII final no KLayout. Inserir essa figura no relatório e
+  atualizar sua legenda e identificação.
 - Em **19/12**, completar os diagramas ChipInventor, confirmar integrantes,
   instituição, orientação e pendência de interface UART/GPIO
   ([P04](docs/architecture/official_questions.md)). Revisar eventuais
